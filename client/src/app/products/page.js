@@ -25,12 +25,12 @@ function ProductCatalogContent() {
     try {
       setLoading(true);
       const queryParams = new URLSearchParams(searchParams.toString());
-      
+
       // Force limit of 60 items per page
       if (!queryParams.has('limit')) {
         queryParams.set('limit', '60');
       }
-      
+
       // Merge sortBy if set
       if (!queryParams.has('sortBy')) {
         queryParams.set('sortBy', sortBy);
@@ -97,17 +97,17 @@ function ProductCatalogContent() {
     router.push(`/products?${params.toString()}`);
   };
 
-  const hasActiveFilters = 
-    searchParams.has('category') || 
-    searchParams.has('minPrice') || 
-    searchParams.has('maxPrice') || 
-    searchParams.has('rating') || 
+  const hasActiveFilters =
+    searchParams.has('category') ||
+    searchParams.has('minPrice') ||
+    searchParams.has('maxPrice') ||
+    searchParams.has('rating') ||
     searchParams.has('customizable') ||
     searchParams.has('keyword');
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
-      
+
       {/* Title Header */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between border-b border-gray-100 pb-5 gap-4">
         <div>
@@ -121,7 +121,7 @@ function ProductCatalogContent() {
 
         {/* Sorting Dropdown & Mobile Filter Button */}
         <div className="flex items-center gap-2.5 self-end sm:self-auto">
-          
+
           {/* Mobile Filter Trigger */}
           <button
             onClick={() => setShowMobileFilters(true)}
@@ -137,7 +137,8 @@ function ProductCatalogContent() {
             <select
               value={sortBy}
               onChange={handleSortChange}
-              className="focus:outline-none bg-transparent cursor-pointer font-bold"
+              className="focus:outline-none bg-transparent cursor-pointer font-bold border-0 border-none outline-none ring-0 focus:ring-0 p-0 text-xs text-gray-705"
+              style={{ border: 'none', background: 'transparent', padding: '0', margin: '0', boxShadow: 'none', outline: 'none' }}
             >
               <option value="newest">Newest Arrival</option>
               <option value="priceAsc">Price: Low to High</option>
@@ -152,7 +153,7 @@ function ProductCatalogContent() {
 
       {/* Main Layout Grid */}
       <div className="grid grid-cols-1 md:grid-cols-4 gap-6 pt-6">
-        
+
         {/* Desktop Sidebar Filters */}
         <div className="hidden md:block col-span-1 sticky top-[136px] self-start max-h-[calc(100vh-166px)] overflow-y-auto pr-2">
           <ProductFilters />
@@ -160,7 +161,7 @@ function ProductCatalogContent() {
 
         {/* Product Grid Panel */}
         <div className="col-span-1 md:col-span-3 space-y-8">
-          
+
           {/* Active Filter Tags */}
           {hasActiveFilters && (
             <div className="flex flex-wrap gap-2 items-center text-xs">
@@ -229,7 +230,7 @@ function ProductCatalogContent() {
                 <ChevronLeft className="h-3.5 w-3.5" />
                 Previous
               </button>
-              
+
               {/* Page indicators */}
               {getPageNumbers().map((num, idx) => {
                 if (num === '...') {
@@ -244,11 +245,10 @@ function ProductCatalogContent() {
                   <button
                     key={idx}
                     onClick={() => handlePageChange(num)}
-                    className={`px-3.5 py-2 border rounded-lg transition-all cursor-pointer ${
-                      isCurrent
+                    className={`px-3.5 py-2 border rounded-lg transition-all cursor-pointer ${isCurrent
                         ? 'bg-pink-600 border-pink-600 text-white shadow-sm shadow-pink-500/10'
                         : 'border-gray-200 text-slate-600 hover:bg-gray-50'
-                    }`}
+                      }`}
                   >
                     {num}
                   </button>
@@ -273,14 +273,14 @@ function ProductCatalogContent() {
       {/* Mobile Sidebar Modal Overlay */}
       {showMobileFilters && (
         <div className="fixed inset-0 z-50 overflow-hidden md:hidden">
-          <div 
+          <div
             className="absolute inset-0 bg-black/40 backdrop-blur-sm"
             onClick={() => setShowMobileFilters(false)}
           />
           <div className="absolute right-0 top-0 bottom-0 w-80 bg-white shadow-xl flex flex-col z-50">
             <div className="p-4 border-b border-gray-50 flex items-center justify-between">
               <span className="text-sm font-bold text-gray-800">Filter Selection</span>
-              <button 
+              <button
                 onClick={() => setShowMobileFilters(false)}
                 className="text-xs font-bold text-gray-400 hover:text-gray-600"
               >

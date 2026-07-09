@@ -2,6 +2,8 @@ import User from '../models/User.js';
 import SellerProfile from '../models/SellerProfile.js';
 import Cart from '../models/Cart.js';
 import generateToken from '../utils/generateToken.js';
+import crypto from 'crypto';
+import sendEmail from '../utils/sendEmail.js';
 
 // @desc    Register a new user
 // @route   POST /api/auth/register
@@ -451,6 +453,106 @@ export const removeFromWishlist = async (req, res) => {
     await user.save();
     
     res.status(200).json({ message: 'Removed from wishlist', wishlist: user.wishlist });
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
+};
+
+// @desc    Forgot Password - Request password reset email
+// @route   POST /api/auth/forgot-password
+// @access  Public
+export const forgotPassword = async (req, res) => {
+  const { email } = req.body;
+  try {
+    const user = await User.findOne({ email: email.trim().toLowerCase() });
+    if (!user) {
+      return res.status(404).json({ message: 'There is no user registered with that email address.' });
+    }
+
+    // Generate token
+    const resetToken = crypto.randomBytes(20).toString('hex');
+
+    // Hash token and set to resetPasswordToken field
+    user.resetPasswordToken = crypto
+      .createHash('sha256')
+      .update(resetToken)
+      .digest('hex');
+
+    // Set expire (10 minutes)
+    user.resetPasswordExpire = Date.now() + 10 * 60 * 1000;
+
+    await user.save({ validateBeforeSave: false });
+
+    // Create reset url
+    const frontendUrl = process.env.FRONTEND_URL || 'http://localhost:3000';
+    const resetUrl = `${frontendUrl}/reset-password?token=${resetToken}`;
+
+    const htmlMessage = `
+      <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; border: 1px solid #f0f0f0; border-radius: 8px;">
+        <h2 style="color: #ec4899; text-align: center;">Evrly Password Reset</h2>
+        <p>Hello ${user.name},</p>
+        <p>You requested a password reset for your account. Please click the button below to set a new password. This link is valid for 10 minutes:</p>
+        <div style="text-align: center; margin: 25px 0;">
+          <a href="${resetUrl}" style="background-color: #ec4899; color: white; padding: 12px 24px; text-decoration: none; font-weight: bold; border-radius: 8px; display: inline-block;">
+            Reset Password
+          </a>
+        </div>
+        <p>If you did not request this, please ignore this email and your password will remain unchanged.</p>
+        <hr style="border: none; border-top: 1px solid #eee; margin: 20px 0;" />
+        <p style="font-size: 10px; color: #888;">This is an automated notification. Please do not reply directly to this mail.</p>
+      </div>
+    `;
+
+    try {
+      await sendEmail({
+        email: user.email,
+        subject: 'Evrly Password Reset Request',
+        html: htmlMessage,
+      });
+
+      res.status(200).json({ message: 'Password reset link sent to your email.' });
+    } catch (err) {
+      user.resetPasswordToken = undefined;
+      user.resetPasswordExpire = undefined;
+      await user.save({ validateBeforeSave: false });
+
+      console.error('Nodemailer send email failure:', err);
+      return res.status(500).json({ message: 'Email could not be sent. Please check SMTP app credentials.' });
+    }
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
+};
+
+// @desc    Reset Password - Commit new password
+// @route   POST /api/auth/reset-password/:token
+// @access  Public
+export const resetPassword = async (req, res) => {
+  const { password } = req.body;
+  try {
+    // Hash token
+    const resetPasswordToken = crypto
+      .createHash('sha256')
+      .update(req.params.token)
+      .digest('hex');
+
+    const user = await User.findOne({
+      resetPasswordToken,
+      resetPasswordExpire: { $gt: Date.now() },
+    });
+
+    if (!user) {
+      return res.status(400).json({ message: 'Invalid or expired password reset token.' });
+    }
+
+    // Set new password (will be hashed automatically by userSchema pre-save hook)
+    user.password = password;
+    user.resetPasswordToken = undefined;
+    user.resetPasswordExpire = undefined;
+
+    await user.save();
+
+    res.status(200).json({ message: 'Password reset successfully. You can now log in.' });
   } catch (error) {
     res.status(500).json({ message: error.message });
   }

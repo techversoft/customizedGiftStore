@@ -3,6 +3,7 @@ import "./globals.css";
 import Providers from "../components/common/Providers";
 import Navbar from "../components/common/Navbar";
 import Footer from "../components/common/Footer";
+import PwaShellWrapper from "../components/common/PwaShellWrapper";
 import { Suspense } from "react";
 import Script from "next/script";
 
@@ -16,9 +17,14 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+export const viewport = {
+  themeColor: "#ec4899",
+};
+
 export const metadata = {
   title: "Evrly - Your Customized GiftStore | Premium Customized Gifts & Personalized Surprises",
   description: "India\'s leading multi-vendor marketplace for personalized birthday mugs, anniversary photo frames, corporate gift journals, and customized surprise boxes.",
+  manifest: "/manifest.json",
   icons: {
     icon: "/logo.png",
     shortcut: "/logo.png",
@@ -31,8 +37,9 @@ export default function RootLayout({ children }) {
     <html
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      suppressHydrationWarning
     >
-      <body className="min-h-full flex flex-col bg-gray-50/30 text-gray-800">
+      <body className="min-h-full flex flex-col bg-gray-50/30 text-gray-800" suppressHydrationWarning>
         {/* Conditional Google Analytics */}
         {process.env.NEXT_PUBLIC_GA_ID && (
           <>
@@ -86,11 +93,29 @@ export default function RootLayout({ children }) {
           <Suspense fallback={<div className="h-20 bg-white border-b border-gray-100 shadow-sm" />}>
             <Navbar />
           </Suspense>
-          <main className="flex-grow w-full">
-            {children}
-          </main>
+          <PwaShellWrapper>
+            <main className="flex-grow w-full">
+              {children}
+            </main>
+          </PwaShellWrapper>
           <Footer />
         </Providers>
+        <Script id="register-sw" strategy="afterInteractive">
+          {`
+            if ('serviceWorker' in navigator) {
+              window.addEventListener('load', function() {
+                navigator.serviceWorker.register('/sw.js').then(
+                  function(registration) {
+                    console.log('Service Worker registered with scope: ', registration.scope);
+                  },
+                  function(err) {
+                    console.log('Service Worker registration failed: ', err);
+                  }
+                );
+              });
+            }
+          `}
+        </Script>
       </body>
     </html>
   );

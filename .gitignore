@@ -37,3 +37,7 @@ Thumbs.db
 .idea/
 .vscode/
 .gemini/
+
+# Testing credentials
+credentials.md
+

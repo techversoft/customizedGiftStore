@@ -252,7 +252,7 @@ export default function ProfilePage() {
       <div className="flex flex-col md:flex-row gap-8">
         
         {/* Left Side: Sidebar navigation */}
-        <div className="w-full md:w-64 bg-white border border-gray-100 rounded-3xl p-5 shadow-sm h-fit space-y-6">
+        <div className="w-full md:w-64 card-custom-system h-fit space-y-6 text-left">
           <div className="text-center space-y-2 border-b border-gray-50 pb-5">
             <div className="w-16 h-16 rounded-full bg-gradient-to-tr from-pink-500 to-indigo-600 text-white flex items-center justify-center text-xl font-bold mx-auto shadow-md">
               {session?.user?.name?.charAt(0).toUpperCase()}
@@ -289,7 +289,7 @@ export default function ProfilePage() {
         </div>
 
         {/* Right Side: Tab Contents */}
-        <div className="flex-grow bg-white border border-gray-100 rounded-3xl p-6 sm:p-8 shadow-sm">
+        <div className="flex-grow card-custom-system text-left">
           
           {/* Tab 1: Profile Management */}
           {activeTab === 'profile' && (
@@ -372,7 +372,7 @@ export default function ProfilePage() {
                 <button
                   type="submit"
                   disabled={profileLoading}
-                  className="px-6 py-2.5 bg-gradient-to-r from-pink-500 to-indigo-600 text-white rounded-xl text-xs font-bold shadow-md hover:opacity-95 flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-55"
+                  className="btn-primary-system h-11"
                 >
                   {profileLoading ? (
                     <>
@@ -381,7 +381,7 @@ export default function ProfilePage() {
                     </>
                   ) : (
                     <>
-                      <Save className="h-4 w-4" />
+                      <Save className="h-4 w-4 text-white" />
                       Save Settings
                     </>
                   )}
@@ -400,9 +400,9 @@ export default function ProfilePage() {
                 </div>
                 <button
                   onClick={() => { resetAddressForm(); setShowAddressModal(true); }}
-                  className="px-4 py-2 border border-pink-500 text-pink-600 hover:bg-pink-50/50 rounded-xl text-xs font-bold flex items-center gap-1 cursor-pointer transition-all"
+                  className="btn-secondary-system h-11 text-pink-600 border-pink-500"
                 >
-                  <Plus className="h-4 w-4" />
+                  <Plus className="h-4 w-4 text-pink-600" />
                   Add Address
                 </button>
               </div>

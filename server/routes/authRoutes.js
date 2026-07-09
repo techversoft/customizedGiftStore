@@ -12,7 +12,9 @@ import {
   deleteUserAddress,
   getWishlist,
   addToWishlist,
-  removeFromWishlist
+  removeFromWishlist,
+  forgotPassword,
+  resetPassword
 } from '../controllers/authController.js';
 import { protect } from '../middlewares/authMiddleware.js';
 import { authLimiter } from '../middlewares/rateLimiter.js';
@@ -22,6 +24,8 @@ const router = express.Router();
 router.post('/register', authLimiter, registerUser);
 router.post('/login', authLimiter, authUser);
 router.post('/google-login', authLimiter, googleLogin);
+router.post('/forgot-password', authLimiter, forgotPassword);
+router.post('/reset-password/:token', authLimiter, resetPassword);
 router.get('/me', protect, getUserProfile);
 router.post('/become-seller', protect, becomeSeller);
 

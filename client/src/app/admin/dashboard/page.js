@@ -114,7 +114,7 @@ export default function AdminDashboardPage() {
         ].map((card, idx) => {
           const Icon = card.icon;
           return (
-            <div key={idx} className="bg-white border border-gray-100 rounded-2xl p-5 shadow-sm space-y-4">
+            <div key={idx} className="card-custom-system space-y-4">
               <div className="flex justify-between items-center">
                 <span className="text-[10px] font-extrabold text-gray-400 uppercase tracking-wider">{card.label}</span>
                 <div className={`p-2 rounded-xl border ${card.color}`}>
@@ -157,7 +157,7 @@ export default function AdminDashboardPage() {
         ].map((card, idx) => {
           const Icon = card.icon;
           return (
-            <div key={idx} className="bg-white border border-gray-100 rounded-2xl p-5 shadow-sm space-y-4">
+            <div key={idx} className="card-custom-system space-y-4">
               <div className="flex justify-between items-center">
                 <span className="text-[10px] font-extrabold text-gray-400 uppercase tracking-wider">{card.label}</span>
                 <div className={`p-2 rounded-xl border ${card.color}`}>
@@ -174,7 +174,7 @@ export default function AdminDashboardPage() {
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         
         {/* Moderation links */}
-        <div className="bg-white border border-gray-100 rounded-3xl p-5 shadow-sm space-y-4">
+        <div className="card-custom-system space-y-4">
           <h3 className="text-sm font-bold text-gray-800 border-b border-gray-50 pb-3">Moderation Pipelines</h3>
           
           <div className="space-y-3">
@@ -251,7 +251,7 @@ export default function AdminDashboardPage() {
         </div>
 
         {/* Recent Order activities logs */}
-        <div className="bg-white border border-gray-100 rounded-3xl p-5 shadow-sm space-y-4">
+        <div className="card-custom-system space-y-4">
           <h3 className="text-sm font-bold text-gray-800 border-b border-gray-50 pb-3">Recent Sales</h3>
           
           {stats.recentOrders?.length === 0 ? (

@@ -8,7 +8,20 @@ import ProductCard from '../components/product/ProductCard';
 import { ProductGridSkeleton } from '../components/common/Skeleton';
 
 export default function Home() {
-  const [categories, setCategories] = useState([]);
+  const [categories, setCategories] = useState([
+    { _id: '1', name: 'Birthday Gifts', slug: 'birthday-gifts', image: 'https://images.unsplash.com/photo-1513201099705-a9746e1e201f?auto=format&fit=crop&q=80&w=300' },
+    { _id: '2', name: 'Anniversary Gifts', slug: 'anniversary-gifts', image: 'https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?auto=format&fit=crop&q=80&w=300' },
+    { _id: '3', name: 'Corporate Gifts', slug: 'corporate-gifts', image: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&q=80&w=300' },
+    { _id: '4', name: 'Personalized Mugs', slug: 'personalized-mugs', image: 'https://images.unsplash.com/photo-1572195577046-2f25894c06fc?auto=format&fit=crop&q=80&w=300' },
+    { _id: '5', name: 'Custom Frames', slug: 'custom-frames', image: 'https://images.unsplash.com/photo-1543157148-f68f2ead53be?auto=format&fit=crop&q=80&w=300' },
+    { _id: '6', name: 'Surprise Boxes', slug: 'surprise-boxes', image: 'https://images.unsplash.com/photo-1549465220-1a8b9238cd48?auto=format&fit=crop&q=80&w=300' },
+    { _id: '7', name: 'Custom Keychains', slug: 'custom-keychains', image: 'https://images.unsplash.com/photo-1582139329536-e7284fece509?auto=format&fit=crop&q=80&w=300' },
+    { _id: '8', name: 'Photo Cushions', slug: 'photo-cushions', image: 'https://images.unsplash.com/photo-1584100936595-c0654b55a2e2?auto=format&fit=crop&q=80&w=300' },
+    { _id: '9', name: 'Wooden Plaques', slug: 'wooden-plaques', image: 'https://images.unsplash.com/photo-1560185007-c5ca9d2c014d?auto=format&fit=crop&q=80&w=300' },
+    { _id: '10', name: 'Chocolate Hampers', slug: 'chocolate-hampers', image: 'https://images.unsplash.com/photo-1549007994-cb92ca817bc7?auto=format&fit=crop&q=80&w=300' },
+    { _id: '11', name: 'Magic LED Lamps', slug: 'magic-led-lamps', image: 'https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&q=80&w=300' },
+    { _id: '12', name: 'Handmade Cards', slug: 'handmade-cards', image: 'https://images.unsplash.com/photo-1513151233558-d860c5398176?auto=format&fit=crop&q=80&w=300' }
+  ]);
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
   const [expandedFaq, setExpandedFaq] = useState(null);
@@ -40,18 +53,11 @@ export default function Home() {
       {/* 1. Circular Discovery Category Bar (Meesho/Amazon Style) */}
       <section className="bg-white border-b border-gray-100 py-4 shadow-sm -mt-2">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between gap-6 overflow-x-auto scrollbar-hide py-1">
-            {loading ? (
-              Array(6).fill(0).map((_, i) => (
-                <div key={i} className="flex flex-col items-center gap-2 flex-shrink-0 animate-pulse">
-                  <div className="w-14 h-14 sm:w-16 sm:h-16 bg-gray-200 rounded-full" />
-                  <div className="w-16 h-3 bg-gray-200 rounded" />
-                </div>
-              ))
-            ) : (
+          <div className="flex items-center lg:justify-center gap-6 overflow-x-auto scrollbar-hide py-1 w-full">
+            {categories && categories.length > 0 ? (
               categories.map((cat) => (
                 <Link
-                  key={cat._id}
+                  key={cat._id || cat.slug}
                   href={`/products?category=${cat.slug}`}
                   className="flex flex-col items-center gap-2 flex-shrink-0 group text-center cursor-pointer min-w-[80px]"
                 >
@@ -67,47 +73,118 @@ export default function Home() {
                   </span>
                 </Link>
               ))
+            ) : (
+              Array(6).fill(0).map((_, i) => (
+                <div key={i} className="flex flex-col items-center gap-2 flex-shrink-0 animate-pulse">
+                  <div className="w-14 h-14 sm:w-16 sm:h-16 bg-gray-200 rounded-full" />
+                  <div className="w-16 h-3 bg-gray-200 rounded" />
+                </div>
+              ))
             )}
           </div>
         </div>
       </section>
 
       {/* 2. Premium Hero Section */}
-      <section className="relative overflow-hidden bg-gradient-to-r from-slate-900 via-slate-800 to-indigo-950 text-white py-20 px-6 sm:px-12 lg:px-16 shadow-xl -mt-12 sm:-mt-16">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(236,72,153,0.12),transparent_45%)]" />
+      <section className="relative overflow-hidden bg-gradient-to-br from-slate-950 via-slate-900 to-indigo-950 text-white py-10 sm:py-20 lg:py-24 px-6 sm:px-12 lg:px-16 shadow-2xl border-b border-white/5 -mt-12 sm:-mt-16">
+        {/* Glow Spheres */}
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(236,72,153,0.15),transparent_45%)]" />
         <div className="absolute -bottom-24 -left-20 w-80 h-80 bg-indigo-500/10 rounded-full blur-3xl" />
+        <div className="absolute top-1/2 left-1/3 w-96 h-96 bg-pink-500/5 rounded-full blur-3xl" />
 
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative space-y-6">
-          <div className="inline-flex items-center gap-1.5 px-3.5 py-1.5 bg-white/10 backdrop-blur-md rounded-full text-xs font-bold text-pink-300">
-            <Sparkles className="h-3.5 w-3.5" />
-            100% Personalization Available
-          </div>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            
+            {/* Left Column: Text Content & Actions */}
+            <div className="lg:col-span-7 space-y-6 text-left">
+              <div className="inline-flex items-center gap-1.5 px-4 py-1.5 bg-white/5 backdrop-blur-md rounded-full text-xs font-bold text-pink-400 border border-white/10 shadow-sm">
+                <Sparkles className="h-3.5 w-3.5 text-pink-400" />
+                100% Personalization Available
+              </div>
 
-          <h1 className="text-3xl sm:text-5xl font-black tracking-tight leading-tight">
-            Gift Memories With{' '}
-            <span className="bg-gradient-to-r from-pink-400 via-rose-300 to-indigo-300 bg-clip-text text-transparent">
-              Customized Details
-            </span>
-          </h1>
+              <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-tight">
+                Gift Memories With{' '}
+                <span className="bg-gradient-to-r from-pink-500 via-pink-400 to-rose-300 bg-clip-text text-transparent">
+                  Customized Details
+                </span>
+              </h1>
 
-          <p className="text-xs sm:text-sm text-slate-300 max-w-lg leading-relaxed font-medium">
-            Create unforgettable surprises using name engravings, custom messages, and custom instructions. Handcrafted by specialized sellers with quick delivery across India.
-          </p>
+              <p className="text-xs sm:text-sm lg:text-base text-slate-300 max-w-xl leading-relaxed font-medium">
+                Create unforgettable surprises using name engravings, custom messages, and custom instructions. Handcrafted by specialized gifting experts with quick delivery across India.
+              </p>
 
-          <div className="flex flex-wrap gap-4 pt-2">
-            <Link
-              href="/products"
-              className="px-6 py-3 bg-gradient-to-r from-pink-500 to-rose-500 text-xs font-bold text-white rounded-full hover:shadow-lg hover:shadow-pink-500/20 hover:opacity-95 transition-all flex items-center gap-2 cursor-pointer"
-            >
-              Browse Gifting Catalog
-              <ArrowRight className="h-4 w-4" />
-            </Link>
-            <Link
-              href="/register?role=seller"
-              className="px-6 py-3 bg-white/10 hover:bg-white/15 border border-white/20 text-xs font-bold text-white rounded-full transition-all cursor-pointer"
-            >
-              Become a Gift Vendor
-            </Link>
+              <div className="flex flex-wrap gap-4 pt-2">
+                <Link
+                  href="/products"
+                  className="px-6 py-3 bg-gradient-to-r from-pink-500 to-rose-500 hover:from-pink-600 hover:to-rose-600 text-xs font-bold text-white rounded-full hover:shadow-lg hover:shadow-pink-500/20 hover:scale-[1.02] active:scale-95 transition-all flex items-center gap-2 cursor-pointer"
+                >
+                  Browse Gifting Catalog
+                  <ArrowRight className="h-4 w-4" />
+                </Link>
+              </div>
+            </div>
+
+            {/* Right Column: Premium Showcase Fanned Cards */}
+            <div className="lg:col-span-5 relative flex justify-center items-center min-h-[260px] sm:min-h-[380px] lg:min-h-[450px]">
+              <div className="relative w-full max-w-[200px] sm:max-w-[280px] h-[220px] sm:h-[350px]">
+                
+                {/* Card 1: Bottom/Left Card (Mug) */}
+                <div className="absolute top-0 left-0 w-full h-full rounded-2xl bg-white/5 border border-white/10 p-2.5 shadow-xl backdrop-blur-sm transition-transform duration-500 ease-out origin-bottom hover:scale-[1.05] hover:z-30 hover:-translate-y-4 cursor-pointer rotate-[-12deg] -translate-x-6 sm:-translate-x-10 translate-y-4">
+                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent z-10 rounded-2xl" />
+                  <div className="w-full h-full rounded-xl overflow-hidden bg-slate-800">
+                    <img
+                      src="https://images.unsplash.com/photo-1572195577046-2f25894c06fc?auto=format&fit=crop&q=80&w=600"
+                      alt="Custom Ceramic Mug"
+                      className="w-full h-full object-cover"
+                    />
+                  </div>
+                  <div className="absolute bottom-4 left-4 right-4 z-20 text-left">
+                    <span className="inline-block px-2 py-0.5 bg-pink-500/80 backdrop-blur-xs rounded-full text-[8px] font-black tracking-wide uppercase text-white mb-1.5">
+                      ♥ Custom Mug
+                    </span>
+                    <h3 className="text-xs font-black text-white leading-tight">Personalized Mug</h3>
+                  </div>
+                </div>
+
+                {/* Card 2: Middle Card (Photo Art Frame) */}
+                <div className="absolute top-0 left-0 w-full h-full rounded-2xl bg-white/5 border border-white/10 p-2.5 shadow-2xl backdrop-blur-sm transition-transform duration-500 ease-out origin-bottom hover:scale-[1.05] hover:z-30 hover:-translate-y-4 cursor-pointer rotate-[-3deg] z-10 scale-[1.02] -translate-y-1">
+                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent z-10 rounded-2xl" />
+                  <div className="w-full h-full rounded-xl overflow-hidden bg-slate-800">
+                    <img
+                      src="https://images.unsplash.com/photo-1543157148-f68f2ead53be?auto=format&fit=crop&q=80&w=600"
+                      alt="Custom Photo Frame"
+                      className="w-full h-full object-cover"
+                    />
+                  </div>
+                  <div className="absolute bottom-4 left-4 right-4 z-20 text-left">
+                    <span className="inline-block px-2 py-0.5 bg-amber-500/80 backdrop-blur-xs rounded-full text-[8px] font-black tracking-wide uppercase text-white mb-1.5">
+                      ★ Handcrafted Art
+                    </span>
+                    <h3 className="text-xs font-black text-white leading-tight">Custom Photo Frames</h3>
+                  </div>
+                </div>
+
+                {/* Card 3: Top/Right Card (Surprise Gift Box) */}
+                <div className="absolute top-0 left-0 w-full h-full rounded-2xl bg-white/5 border border-white/10 p-2.5 shadow-2xl backdrop-blur-sm transition-transform duration-500 ease-out origin-bottom hover:scale-[1.05] hover:z-30 hover:-translate-y-4 cursor-pointer rotate-[8deg] translate-x-6 sm:translate-x-10 translate-y-3 z-20 scale-[1.04]">
+                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent z-10 rounded-2xl" />
+                  <div className="w-full h-full rounded-xl overflow-hidden bg-slate-800">
+                    <img
+                      src="https://images.unsplash.com/photo-1549465220-1a8b9238cd48?auto=format&fit=crop&q=80&w=600"
+                      alt="Custom Surprise Box"
+                      className="w-full h-full object-cover"
+                    />
+                  </div>
+                  <div className="absolute bottom-4 left-4 right-4 z-20 text-left">
+                    <span className="inline-block px-2 py-0.5 bg-rose-500/80 backdrop-blur-xs rounded-full text-[8px] font-black tracking-wide uppercase text-white mb-1.5">
+                      ✿ Surprise Box
+                    </span>
+                    <h3 className="text-xs font-black text-white leading-tight">Deluxe Gift Box</h3>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+
           </div>
         </div>
       </section>
@@ -506,27 +583,33 @@ export default function Home() {
           </section>
 
           {/* Premium Newsletter Sign-up Section */}
-          <section className="bg-gradient-to-br from-pink-600 via-purple-900 to-indigo-950 rounded-3xl p-6 sm:p-10 text-white text-center shadow-lg relative overflow-hidden flex flex-col justify-center">
-            <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(255,255,255,0.1),transparent_40%)]" />
+          <section className="bg-gradient-to-br from-slate-950 via-slate-900 to-indigo-950 border border-white/10 rounded-3xl p-8 sm:p-12 text-white text-center shadow-2xl relative overflow-hidden flex flex-col items-center justify-center">
+            <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(236,72,153,0.08),transparent_50%)]" />
+            <div className="absolute -bottom-32 -right-32 w-80 h-80 bg-pink-500/10 rounded-full blur-3xl" />
 
-            <div className="relative max-w-xl mx-auto space-y-6">
+            <div className="max-w-2xl mx-auto space-y-6 relative z-10">
               <div className="space-y-2">
-                <h2 className="text-xl sm:text-3xl font-black tracking-tight">Join the Evrly - Your Customized GiftStore Elite Club</h2>
-                <p className="text-xs sm:text-sm text-pink-100/90 max-w-md mx-auto leading-relaxed">
+                <h2 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight">
+                  Join the Evrly Elite Club
+                </h2>
+                <p className="text-xs sm:text-sm text-slate-300 leading-relaxed font-medium max-w-lg mx-auto">
                   Subscribe to get early notifications on new custom frames, exclusive surprise box deals, and get <strong>10% OFF</strong> your first personalized order.
                 </p>
               </div>
 
-              {/* Added subscriber benefits/information */}
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-left max-w-lg mx-auto py-3 border-t border-b border-white/10 text-[10px] sm:text-xs font-bold text-pink-100/80">
-                <div className="flex items-center gap-1.5 justify-center sm:justify-start">
-                  <span className="text-pink-300">✓</span> Free Custom Audits
+              {/* Added subscriber benefits list */}
+              <div className="flex flex-wrap gap-4 sm:gap-6 justify-center py-1 text-[10px] sm:text-xs font-bold text-pink-300">
+                <div className="flex items-center gap-1.5">
+                  <span className="flex items-center justify-center w-4 h-4 bg-pink-500/15 border border-pink-500/30 rounded-full text-pink-400 text-[10px]">✓</span> 
+                  Free Customizations
                 </div>
-                <div className="flex items-center gap-1.5 justify-center sm:justify-start">
-                  <span className="text-pink-300">✓</span> Priority Dispatch
+                <div className="flex items-center gap-1.5">
+                  <span className="flex items-center justify-center w-4 h-4 bg-pink-500/15 border border-pink-500/30 rounded-full text-pink-400 text-[10px]">✓</span> 
+                  Priority Dispatch
                 </div>
-                <div className="flex items-center gap-1.5 justify-center sm:justify-start">
-                  <span className="text-pink-300">✓</span> Vendor Deals & Coupons
+                <div className="flex items-center gap-1.5">
+                  <span className="flex items-center justify-center w-4 h-4 bg-pink-500/15 border border-pink-500/30 rounded-full text-pink-400 text-[10px]">✓</span> 
+                  Special Coupons
                 </div>
               </div>
 
@@ -535,17 +618,19 @@ export default function Home() {
                   e.preventDefault();
                   alert('Thank you for subscribing! Check your email for your 10% coupon code.');
                 }}
-                className="flex flex-col sm:flex-row gap-2 max-w-md mx-auto bg-white/10 backdrop-blur-md p-1.5 rounded-2xl sm:rounded-full border border-white/20"
+                className="flex flex-col sm:flex-row gap-2.5 max-w-md mx-auto bg-white/5 backdrop-blur-md p-2 rounded-2xl sm:rounded-full border border-white/10 shadow-lg focus-within:border-pink-500/50 transition-all duration-300"
               >
                 <input
                   type="email"
                   required
                   placeholder="Enter your email address"
-                  className="flex-1 bg-transparent px-5 py-3 text-white placeholder-white/60 text-xs sm:text-sm font-medium focus:outline-none w-full border-0"
+                  className="flex-1 bg-transparent px-4 py-2.5 text-white placeholder-slate-400 text-xs sm:text-sm font-medium focus:outline-none w-full border-none focus:ring-0 focus:border-transparent outline-none"
+                  style={{ border: 'none', background: 'transparent', boxShadow: 'none', outline: 'none', color: 'white', padding: '10px 16px' }}
                 />
                 <button
                   type="submit"
-                  className="px-6 py-3 bg-white hover:bg-pink-50 text-slate-900 text-xs font-black rounded-xl sm:rounded-full cursor-pointer shadow-md transition-all whitespace-nowrap border-0"
+                  className="px-6 py-3 bg-pink-500 hover:bg-pink-600 active:scale-95 text-white text-xs font-black rounded-xl sm:rounded-full cursor-pointer shadow-md transition-all whitespace-nowrap border-none border-0"
+                  style={{ border: 'none', outline: 'none' }}
                 >
                   Get 10% Coupon
                 </button>

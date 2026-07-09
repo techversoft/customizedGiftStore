@@ -369,7 +369,7 @@ export default function CheckoutPage() {
           <div className="pt-2">
             <button 
               onClick={() => router.push('/products')}
-              className="px-8 py-3 bg-gradient-to-r from-pink-500 to-indigo-600 text-white text-xs font-bold rounded-xl shadow-md cursor-pointer hover:opacity-95 transition-all"
+              className="px-8 py-3 btn-primary-system"
             >
               View Gift Catalog
             </button>
@@ -419,7 +419,7 @@ export default function CheckoutPage() {
         </div>
       </div>
 
-      <div className={`max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 ${activeStep === 4 ? 'py-4' : 'py-8'}`}>
+      <div className={`max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col justify-center min-h-[75vh] ${activeStep === 4 ? 'py-4' : 'py-8'}`}>
         {activeStep < 4 && (
           <h1 className="text-xl sm:text-2xl font-black text-slate-800 tracking-tight border-b border-slate-100 pb-4 text-left">
             Checkout
@@ -435,7 +435,7 @@ export default function CheckoutPage() {
         {activeStep < 4 ? (
           <form 
             onSubmit={handleCheckoutSubmit}
-            className="grid grid-cols-1 lg:grid-cols-3 gap-8 pt-6"
+            className="grid grid-cols-1 lg:grid-cols-3 gap-8 pt-6 items-start"
           >
             
             {/* Left Column: Shipping Address Form (Step 2) OR Payment Section (Step 3) */}
@@ -715,7 +715,7 @@ export default function CheckoutPage() {
                   <button
                     type="button"
                     onClick={handleProceedToPayment}
-                    className="w-full py-4 bg-gradient-to-r from-pink-500 to-indigo-600 text-white text-sm font-bold rounded-xl shadow-lg shadow-pink-500/10 hover:shadow-xl hover:opacity-95 transition-all flex items-center justify-center gap-1.5 cursor-pointer font-black"
+                    className="w-full btn-primary-system h-12"
                   >
                     Proceed to Payment
                   </button>
@@ -723,7 +723,7 @@ export default function CheckoutPage() {
                   <button
                     type="submit"
                     disabled={loading}
-                    className="w-full py-4 bg-gradient-to-r from-pink-500 to-indigo-600 text-white text-sm font-bold rounded-xl shadow-lg shadow-pink-500/10 hover:shadow-xl hover:opacity-95 transition-all flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-55 disabled:cursor-not-allowed font-black"
+                    className="w-full btn-primary-system h-12"
                   >
                     {loading ? (
                       <>
@@ -732,7 +732,7 @@ export default function CheckoutPage() {
                       </>
                     ) : paymentMethod === 'razorpay' ? (
                       <>
-                        <ShieldCheck className="h-5 w-5" />
+                        <ShieldCheck className="h-5 w-5 text-white" />
                         Secure Online Pay
                       </>
                     ) : (
@@ -746,91 +746,110 @@ export default function CheckoutPage() {
           </form>
         ) : (
           /* Step 4: Order Summary Screen */
-          <div className="pt-0">
+          <div className="pt-2 w-full text-left space-y-6">
             {createdOrderDetails && (
-              <div className="max-w-3xl mx-auto bg-white border border-gray-150 rounded-3xl p-6 sm:p-8 shadow-sm space-y-6 text-left">
-                <div className="text-center space-y-3 pb-6 border-b border-gray-100">
-                  <div className="w-16 h-16 bg-emerald-50 text-emerald-500 rounded-full flex items-center justify-center mx-auto border border-emerald-100">
-                    <CheckCircle2 className="h-9 w-9 animate-bounce" />
+              <div className="space-y-6">
+                
+                {/* Success Banner */}
+                <div className="bg-emerald-50/50 border border-emerald-100/80 rounded-3xl p-6 text-center space-y-3">
+                  <div className="w-16 h-16 bg-emerald-5050 text-white bg-emerald-500 rounded-full flex items-center justify-center mx-auto border-4 border-emerald-100 shadow-md animate-bounce">
+                    <CheckCircle2 className="h-9 w-9" />
                   </div>
-                  <h2 className="text-xl font-black text-gray-800">Order Placed Successfully!</h2>
-                  <p className="text-xs text-gray-400 font-semibold max-w-sm mx-auto">
-                    Thank you for shopping with Evrly. Your order has been registered and is being processed by our custom sellers.
+                  <h2 className="text-xl sm:text-2xl font-black text-slate-800 animate-fade-in">Order Placed Successfully!</h2>
+                  <p className="text-xs sm:text-sm text-slate-500 font-semibold max-w-xl mx-auto leading-relaxed">
+                    Thank you for shopping with Evrly. Your customized order has been registered and is being processed by our specialized sellers.
                   </p>
                 </div>
 
-                {/* Order Details Grid */}
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2">
+                {/* Grid Layout (Same as Step 2/3) */}
+                <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
                   
-                  {/* Items Summary */}
-                  <div className="space-y-3.5">
-                    <h4 className="text-xs font-bold text-gray-400 uppercase tracking-wider">Purchased Items</h4>
-                    <div className="space-y-3 divide-y divide-gray-50 max-h-60 overflow-y-auto pr-1">
+                  {/* Left Column: Purchased Items list */}
+                  <div className="lg:col-span-2 bg-white border border-slate-100 rounded-3xl p-5 sm:p-6 shadow-sm space-y-4">
+                    <h3 className="text-xs sm:text-sm font-black text-slate-400 uppercase tracking-wider border-b border-slate-50 pb-3">
+                      Purchased Items Summary
+                    </h3>
+                    <div className="space-y-3 divide-y divide-slate-100">
                       {createdOrderDetails.items?.map((item, idx) => (
-                        <div key={item._id || idx} className={`flex justify-between items-center text-xs ${idx > 0 ? 'pt-3.5' : ''}`}>
-                          <div className="flex items-center gap-3">
+                        <div key={item._id || idx} className={`flex justify-between items-center text-xs sm:text-sm ${idx > 0 ? 'pt-3.5' : ''}`}>
+                          <div className="flex items-center gap-3.5">
                             {item.images?.[0] && (
-                              <div className="w-10 h-10 rounded-lg overflow-hidden bg-gray-55 border border-gray-100 shrink-0">
+                              <div className="w-12 h-12 rounded-xl overflow-hidden bg-slate-50 border border-slate-100 shrink-0">
                                 <img src={item.images[0]} alt={item.name} className="w-full h-full object-cover" />
                               </div>
                             )}
-                            <span className="text-gray-700 font-bold truncate max-w-[150px]">
-                              {item.name} <strong className="text-gray-400 font-semibold">x{item.quantity}</strong>
-                            </span>
+                            <div className="space-y-0.5">
+                              <span className="text-slate-800 font-extrabold block">
+                                {item.name}
+                              </span>
+                              <span className="text-[10px] text-slate-400 font-bold block">
+                                Quantity: {item.quantity} × {formatPrice(item.price)}
+                              </span>
+                            </div>
                           </div>
-                          <span className="font-extrabold text-gray-800">{formatPrice(item.price * item.quantity)}</span>
+                          <span className="font-black text-slate-850 text-sm">{formatPrice(item.price * item.quantity)}</span>
                         </div>
                       ))}
                     </div>
                   </div>
 
-                  {/* Shipping & Payment Summary */}
-                  <div className="space-y-4 md:border-l md:pl-6 md:border-gray-100">
-                    <div className="space-y-1.5">
-                      <h4 className="text-xs font-bold text-gray-400 uppercase tracking-wider">Shipping Destination</h4>
-                      <div className="text-xs text-gray-600 space-y-1 pl-1 font-semibold">
-                        <p className="font-extrabold text-gray-800">{createdOrderDetails.shippingAddress?.name}</p>
-                        <p className="text-gray-500">{createdOrderDetails.shippingAddress?.phone}</p>
-                        <p className="leading-relaxed text-gray-700 font-medium">
+                  {/* Right Column: Address and Payment Cards */}
+                  <div className="col-span-1 space-y-6">
+                    
+                    {/* Shipping Destination */}
+                    <div className="bg-white border border-slate-100 rounded-3xl p-5 sm:p-6 shadow-sm space-y-3">
+                      <h4 className="text-xs font-black text-slate-400 uppercase tracking-wider border-b border-slate-50 pb-2">
+                        Shipping Destination
+                      </h4>
+                      <div className="text-xs sm:text-sm text-slate-650 space-y-1.5 font-medium pl-0.5">
+                        <p className="font-black text-slate-800">{createdOrderDetails.shippingAddress?.name}</p>
+                        <p className="text-slate-500 font-bold">{createdOrderDetails.shippingAddress?.phone}</p>
+                        <p className="leading-relaxed text-slate-600 font-medium">
                           {createdOrderDetails.shippingAddress?.street}, {createdOrderDetails.shippingAddress?.city}, {createdOrderDetails.shippingAddress?.state} - {createdOrderDetails.shippingAddress?.zipCode}
                         </p>
                       </div>
                     </div>
 
-                    <div className="space-y-1.5 pt-2">
-                      <h4 className="text-xs font-bold text-gray-400 uppercase tracking-wider">Payment Info</h4>
-                      <div className="text-xs pl-1 space-y-1.5 font-semibold">
+                    {/* Payment Info */}
+                    <div className="bg-white border border-slate-100 rounded-3xl p-5 sm:p-6 shadow-sm space-y-3">
+                      <h4 className="text-xs font-black text-slate-400 uppercase tracking-wider border-b border-slate-50 pb-2">
+                        Payment Summary
+                      </h4>
+                      <div className="text-xs sm:text-sm pl-0.5 space-y-2 font-medium text-slate-600">
                         <div className="flex justify-between">
-                          <span className="text-gray-500 font-semibold">Method:</span>
-                          <span className="font-bold text-gray-850 uppercase">{createdOrderDetails.paymentMethod}</span>
+                          <span className="text-slate-400 font-bold">Method:</span>
+                          <span className="font-extrabold text-slate-800 uppercase">{createdOrderDetails.paymentMethod}</span>
                         </div>
-                        <div className="flex justify-between">
-                          <span className="text-gray-500 font-semibold">Amount:</span>
-                          <span className="font-bold text-pink-600">{formatPrice(createdOrderDetails.totalAmount)}</span>
+                        <div className="flex justify-between border-t border-slate-50 pt-2 text-sm sm:text-base font-black text-slate-800">
+                          <span className="text-slate-500">Amount Paid:</span>
+                          <span className="text-pink-650 text-pink-600">{formatPrice(createdOrderDetails.totalAmount)}</span>
                         </div>
                       </div>
                     </div>
+
                   </div>
 
                 </div>
 
-                {/* CTA Actions */}
-                <div className="pt-6 border-t border-gray-100 flex flex-col sm:flex-row gap-3">
+                {/* Bottom Action CTAs */}
+                <div className="pt-6 border-t border-slate-100 flex flex-col sm:flex-row gap-4 max-w-md mx-auto">
                   <button
                     type="button"
                     onClick={() => router.push(`/orders/${createdOrderDetails._id}`)}
-                    className="flex-1 py-3.5 bg-gradient-to-r from-pink-500 to-indigo-600 hover:opacity-95 text-white text-xs font-bold rounded-xl shadow-lg transition-all text-center cursor-pointer font-black"
+                    className="flex-1 py-3 bg-pink-500 hover:bg-pink-600 text-white text-xs font-black rounded-xl shadow-lg shadow-pink-500/10 transition-all text-center cursor-pointer border-none"
+                    style={{ border: 'none', outline: 'none' }}
                   >
                     Track Order Status
                   </button>
                   <button
                     type="button"
                     onClick={() => router.push('/products')}
-                    className="py-3.5 px-6 border border-gray-200 hover:bg-gray-50 text-gray-600 text-xs font-bold rounded-xl transition-all text-center cursor-pointer"
+                    className="py-3 px-6 border border-slate-200 hover:bg-slate-50 text-slate-650 text-xs font-bold rounded-xl transition-all text-center cursor-pointer bg-white"
                   >
                     Continue Shopping
                   </button>
                 </div>
+
               </div>
             )}
           </div>

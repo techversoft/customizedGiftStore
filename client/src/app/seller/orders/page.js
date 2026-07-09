@@ -103,7 +103,7 @@ export default function SellerOrdersPage() {
           {orders.map((order) => (
             <div 
               key={order._id}
-              className="bg-white border border-gray-100 rounded-3xl p-5 shadow-sm space-y-5 hover:border-gray-200 transition-all"
+              className="card-custom-system space-y-5 text-left bg-white"
             >
               
               {/* Order Header info */}

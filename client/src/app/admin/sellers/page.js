@@ -299,6 +299,7 @@ export default function AdminSellersPage() {
                     <th className="p-4 pl-6">Store Details</th>
                     <th className="p-4">Seller Info</th>
                     <th className="p-4">Commission Rate (%)</th>
+                    <th className="p-4">Products</th>
                     <th className="p-4">Listing Status</th>
                     <th className="p-4 pr-6 text-center">Fulfill Control</th>
                   </tr>
@@ -346,6 +347,11 @@ export default function AdminSellersPage() {
                             Save
                           </button>
                         </div>
+                      </td>
+
+                      {/* Products Count Column */}
+                      <td className="p-4">
+                        <span className="font-bold text-gray-800">{sel.productCount || 0}</span> Products
                       </td>
 
                       {/* Status Column */}

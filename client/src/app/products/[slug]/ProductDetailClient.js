@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
+import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useSession } from 'next-auth/react';
 import { useCart } from '../../../context/CartContext';
@@ -9,7 +10,7 @@ import api from '../../../utils/api';
 import { formatPrice } from '../../../utils/format';
 import CustomizationForm from '../../../components/product/CustomizationForm';
 import ProductCard from '../../../components/product/ProductCard';
-import { Star, ShoppingBag, Truck, RotateCcw, AlertTriangle, Check, Loader2, Award, ArrowRight, ShieldCheck, Heart } from 'lucide-react';
+import { Star, ShoppingBag, ShoppingCart, ChevronsRight, Truck, RotateCcw, AlertTriangle, Check, Loader2, Award, ArrowRight, ShieldCheck, Heart } from 'lucide-react';
 
 export default function ProductDetailClient({ initialProduct, initialReviews, initialShopName, slug }) {
   const router = useRouter();
@@ -257,202 +258,221 @@ export default function ProductDetailClient({ initialProduct, initialReviews, in
     : 0;
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-12 pb-24 md:pb-8">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6 pb-24 md:pb-8">
       
+      {/* 1. Breadcrumbs (Meesho Style) */}
+      <div className="text-[11px] sm:text-xs text-slate-400 font-bold flex items-center gap-1.5 pb-2 text-left">
+        <Link href="/" className="hover:text-pink-500 transition-colors">Home</Link>
+        <span>/</span>
+        <Link href={`/products?category=${product.category?.slug}`} className="hover:text-pink-500 transition-colors capitalize">
+          {product.category?.name?.toLowerCase()}
+        </Link>
+        <span>/</span>
+        <span className="text-slate-650 truncate max-w-[200px] sm:max-w-xs">{product.name}</span>
+      </div>
+
       {/* Dynamic Grid: Image list vs Details */}
-      <div className="grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-12">
+      <div className="grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-10">
         
-        {/* Left Side: Professional Multi-Image Gallery */}
-        <div className="md:col-span-6 flex flex-col-reverse lg:flex-row gap-4">
-          {/* Thumbnails Sidebar */}
-          {product.images?.length > 1 && (
-            <div className="flex lg:flex-col gap-2.5 overflow-x-auto lg:overflow-x-visible py-1 lg:w-20 w-full flex-shrink-0 scrollbar-hide">
-              {product.images.map((img, idx) => (
-                <button
-                  key={idx}
-                  onClick={() => setActiveImage(img)}
-                  className={`w-16 h-16 lg:w-20 lg:h-20 rounded-xl overflow-hidden border bg-white flex-shrink-0 transition-all ${
-                    activeImage === img 
-                      ? 'border-pink-500 ring-2 ring-pink-500/10' 
-                      : 'border-gray-200 hover:border-gray-300'
-                  }`}
-                >
-                  <img src={img} alt="" className="w-full h-full object-cover" />
-                </button>
-              ))}
+        {/* Left Side: Image Gallery & Buy CTAs */}
+        <div className="md:col-span-6 space-y-4">
+          <div className="flex flex-col-reverse lg:flex-row gap-3">
+            {/* Thumbnails Sidebar */}
+            {product.images?.length > 1 && (
+              <div className="flex lg:flex-col gap-2 overflow-x-auto lg:overflow-x-visible py-1 lg:w-20 w-full flex-shrink-0 scrollbar-hide">
+                {product.images.map((img, idx) => (
+                  <button
+                    key={idx}
+                    onClick={() => setActiveImage(img)}
+                    className={`w-14 h-14 lg:w-20 lg:h-20 rounded-lg overflow-hidden border bg-white flex-shrink-0 transition-all ${
+                      activeImage === img 
+                        ? 'border-pink-500 ring-2 ring-pink-500/10' 
+                        : 'border-slate-200 hover:border-slate-300'
+                    }`}
+                  >
+                    <img src={img} alt="" className="w-full h-full object-cover" />
+                  </button>
+                ))}
+              </div>
+            )}
+
+            {/* Main Visual Display Card */}
+            <div className="flex-1 w-full bg-white border border-slate-200 rounded-xl overflow-hidden aspect-square relative shadow-xs">
+              <img
+                src={activeImage || 'https://images.unsplash.com/photo-1549465220-1a8b9238cd48?w=800'}
+                alt={product.name}
+                className="w-full h-full object-cover"
+              />
+            </div>
+          </div>
+
+          {/* Left Side Buttons (Add to Cart / Buy Now) */}
+          {product.stock > 0 ? (
+            <div className="flex gap-3 w-full pt-1.5">
+              <button
+                onClick={handleAddToCart}
+                disabled={addingToCart}
+                style={{ borderColor: '#f43397', color: '#f43397', borderWidth: '1.5px' }}
+                className="flex-1 h-12 bg-white rounded-lg font-bold hover:bg-pink-50/10 transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-55 disabled:cursor-not-allowed text-xs sm:text-sm"
+              >
+                {addingToCart ? (
+                  <Loader2 className="h-4.5 w-4.5 animate-spin text-pink-500" />
+                ) : (
+                  <ShoppingCart className="h-4.5 w-4.5" />
+                )}
+                Add to Cart
+              </button>
+              <button
+                onClick={handleAddToCart}
+                disabled={addingToCart}
+                style={{ backgroundColor: '#f43397' }}
+                className="flex-1 h-12 text-white rounded-lg font-bold hover:opacity-95 transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-55 disabled:cursor-not-allowed text-xs sm:text-sm shadow-sm"
+              >
+                <ChevronsRight className="h-4.5 w-4.5 text-white" />
+                Buy Now
+              </button>
+            </div>
+          ) : (
+            <div className="py-3.5 mt-2 w-full text-center border border-red-200 bg-red-50 text-red-700 text-xs font-bold rounded-lg shadow-sm">
+              Out of Stock
             </div>
           )}
 
-          {/* Main Visual Display */}
-          <div className="flex-1 w-full max-w-[420px] sm:max-w-[480px] mx-auto bg-white border border-gray-200/60 rounded-3xl overflow-hidden shadow-sm aspect-square max-h-[420px] sm:max-h-[480px] relative flex items-center justify-center p-4">
-            <img
-              src={activeImage || 'https://images.unsplash.com/photo-1549465220-1a8b9238cd48?w=800'}
-              alt={product.name}
-              className="max-w-full max-h-full w-auto h-auto object-contain rounded-2xl"
-            />
-            {discount > 0 && (
-              <span className="absolute top-3 right-3 px-2.5 py-1 bg-pink-500 text-[10px] font-black text-white rounded-lg shadow-md z-10">
-                {discount}% OFF
-              </span>
-            )}
-          </div>
+          {/* Similar Products Section */}
+          {relatedProducts.length > 0 && (
+            <div className="border-t border-slate-200 mt-6 pt-4 w-full text-left">
+              <h3 className="text-xs sm:text-sm font-bold text-slate-800 mb-3">
+                {relatedProducts.length} Similar Product{relatedProducts.length > 1 ? 's' : ''}
+              </h3>
+              <div className="flex flex-wrap gap-3">
+                {/* Active Current Product Thumbnail */}
+                <div className="w-16 h-20 rounded-lg overflow-hidden border-2 border-[#f43397] bg-white flex-shrink-0 cursor-default relative">
+                  <img src={product.images?.[0]} alt="" className="w-full h-full object-cover" />
+                </div>
+                {/* Related Recommendations Thumbnails */}
+                {relatedProducts.map((prod) => (
+                  <Link
+                    key={prod._id}
+                    href={`/products/${prod.slug}`}
+                    className="w-16 h-20 rounded-lg overflow-hidden border border-slate-200 hover:border-[#9f206c] bg-white flex-shrink-0 cursor-pointer block transition-colors"
+                  >
+                    <img src={prod.images?.[0]} alt={prod.name} className="w-full h-full object-cover" />
+                  </Link>
+                ))}
+              </div>
+            </div>
+          )}
         </div>
 
-        {/* Right Side: Product specifications */}
-        <div className="md:col-span-6 space-y-6">
-          <div className="space-y-2">
-            <div className="flex flex-wrap items-center gap-2 text-[10.5px] font-bold text-slate-400">
-              <span className="bg-slate-100 text-slate-600 px-2.5 py-0.5 rounded-full capitalize">
-                {product.category?.name}
-              </span>
-            </div>
-            
-            <h1 className="text-2xl lg:text-3xl font-black text-slate-800 tracking-tight leading-snug">
+        {/* Right Side: Specifications Stacks (Meesho Style) */}
+        <div className="md:col-span-6 space-y-4">
+          
+          {/* Card 1: Product Header */}
+          <div className="bg-white border border-slate-200 rounded-xl p-4 sm:p-5 text-left space-y-3 shadow-xs">
+            <h1 className="text-base sm:text-lg font-bold text-slate-705 leading-snug">
               {product.name}
             </h1>
+            <div className="flex items-baseline gap-2 pt-1">
+              <span className="text-xl sm:text-2xl font-black text-slate-900">{formatPrice(product.price)}</span>
+              {product.compareAtPrice > product.price && (
+                <>
+                  <span className="text-xs sm:text-sm text-slate-400 line-through font-semibold">{formatPrice(product.compareAtPrice)}</span>
+                  <span className="text-[13px] text-emerald-655 font-extrabold">{discount}% off</span>
+                </>
+              )}
+            </div>
             
-            <div className="flex items-center gap-2 pt-1">
-              <div className="flex items-center text-amber-400">
-                {Array(5)
-                  .fill(0)
-                  .map((_, i) => (
-                    <Star
-                      key={i}
-                      className={`h-4 w-4 ${
-                        i < Math.round(product.rating || 4.5) 
-                          ? 'fill-amber-400 stroke-amber-400' 
-                          : 'text-gray-200'
-                      }`}
-                    />
-                  ))}
+            <div className="flex items-center gap-2 pt-0.5">
+              <div className="flex items-center gap-0.5 bg-emerald-600 text-white px-2 py-0.5 rounded-full text-[11px] font-extrabold shadow-sm">
+                <span>{product.rating ? product.rating.toFixed(1) : '4.5'}</span>
+                <Star className="h-2.5 w-2.5 fill-white stroke-none" />
               </div>
-              <span className="text-xs font-bold text-slate-600">
-                {product.rating ? product.rating.toFixed(1) : '4.5'}
-              </span>
-              <span className="text-xs text-slate-400 font-medium">({reviews.length} customer reviews)</span>
+              <span className="text-xs text-slate-400 font-bold">{reviews.length} Ratings, {reviews.length} Reviews</span>
             </div>
           </div>
 
-          {/* Pricing tag Box */}
-          <div className="p-4 bg-slate-50 border border-slate-100 rounded-2xl flex items-center justify-between shadow-sm">
-            <div className="space-y-0.5">
-              <p className="text-[10px] text-slate-400 font-extrabold uppercase tracking-wider">Special Price</p>
-              <div className="flex items-baseline gap-2">
-                <span className="text-3xl font-black text-slate-900">{formatPrice(product.price)}</span>
-                {product.compareAtPrice > product.price && (
-                  <span className="text-sm text-slate-400 line-through font-semibold">
-                    {formatPrice(product.compareAtPrice)}
-                  </span>
-                )}
+          {/* Card 2: Sizing, Customization Details & Quantity */}
+          <div className="bg-white border border-slate-200 rounded-xl p-4 sm:p-5 text-left space-y-4 shadow-xs">
+            <div>
+              <h3 className="text-xs sm:text-sm font-bold text-slate-800">Select Size</h3>
+              <div className="mt-2 flex gap-2">
+                <span className="inline-block px-4 py-1.5 border-2 border-pink-500 bg-pink-50 text-pink-655 text-xs font-extrabold rounded-full">
+                  Free Size
+                </span>
               </div>
             </div>
-            {discount > 0 && (
-              <span className="px-3 py-1.5 bg-emerald-50 text-emerald-700 text-xs font-black rounded-xl border border-emerald-100">
-                You Save {formatPrice(product.compareAtPrice - product.price)} ({discount}%)
-              </span>
+
+            {/* Customization details form */}
+            {product.customizationFields?.length > 0 && (
+              <div className="border-t border-slate-100 pt-3.5 space-y-3">
+                <h3 className="text-xs sm:text-sm font-bold text-slate-800">
+                  Personalization Fields
+                </h3>
+                <CustomizationForm 
+                  fields={product.customizationFields} 
+                  onChange={setCustomizationValues} 
+                  nameError={nameError}
+                  messageError={messageError}
+                />
+              </div>
             )}
-          </div>
 
-          {/* Description */}
-          <div className="space-y-2 border-t border-b border-gray-100 py-4">
-            <h4 className="text-xs font-extrabold text-slate-400 uppercase tracking-wider">Gift Information</h4>
-            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-semibold">{product.description}</p>
-          </div>
-
-          {/* Customization Inputs form container */}
-          {product.customizationFields?.length > 0 && (
-            <CustomizationForm 
-              fields={product.customizationFields} 
-              onChange={setCustomizationValues} 
-              nameError={nameError}
-              messageError={messageError}
-            />
-          )}
-
-          {/* Add-to-cart operations */}
-          <div className="space-y-4 pt-2">
-            <div className="flex flex-wrap items-center gap-4">
-              {product.stock > 0 && (
-                <div className="flex items-center border border-gray-200 rounded-xl overflow-hidden h-12 bg-white shadow-sm">
+            {/* Quantity Selector inside Card */}
+            {product.stock > 0 && (
+              <div className="border-t border-slate-100 pt-3.5 flex items-center justify-between">
+                <span className="text-xs sm:text-sm font-bold text-slate-800">Quantity</span>
+                <div className="flex items-center border border-slate-200 rounded-lg overflow-hidden h-9 bg-white shadow-xs">
                   <button
                     onClick={() => setQuantity(Math.max(1, quantity - 1))}
-                    className="px-4 hover:bg-gray-50 font-extrabold text-gray-500 text-lg transition-colors cursor-pointer"
+                    className="px-3 hover:bg-gray-50 font-extrabold text-slate-400 text-base cursor-pointer"
                   >
                     -
                   </button>
-                  <span className="px-4 font-bold text-sm text-slate-800 select-none w-12 text-center">
+                  <span className="px-3 font-bold text-xs text-slate-850 select-none w-9 text-center">
                     {quantity}
                   </span>
                   <button
                     onClick={() => setQuantity(Math.min(product.stock, quantity + 1))}
-                    className="px-4 hover:bg-gray-50 font-extrabold text-gray-500 text-lg transition-colors cursor-pointer"
+                    className="px-3 hover:bg-gray-50 font-extrabold text-slate-400 text-base cursor-pointer"
                   >
                     +
                   </button>
                 </div>
-              )}
+              </div>
+            )}
+          </div>
 
-              {product.stock > 0 ? (
-                <div className="flex-1 flex gap-2">
-                  <button
-                    onClick={handleAddToCart}
-                    disabled={addingToCart}
-                    className="flex-grow h-12 bg-gradient-to-r from-pink-500 to-indigo-600 text-white rounded-xl shadow-lg shadow-pink-500/10 font-bold hover:opacity-95 hover:shadow-xl transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-55 disabled:cursor-not-allowed"
-                  >
-                    {addingToCart ? (
-                      <Loader2 className="h-5 w-5 animate-spin text-white" />
-                    ) : (
-                      <ShoppingBag className="h-5 w-5" />
-                    )}
-                    Add to Cart
-                  </button>
-                  <button
-                    onClick={toggleWishlist}
-                    className={`px-4 h-12 border rounded-xl flex items-center justify-center transition-all cursor-pointer ${
-                      inWishlist 
-                        ? 'border-pink-500 bg-pink-50 text-pink-500 shadow-sm' 
-                        : 'border-gray-200 text-gray-400 hover:text-gray-600 hover:border-gray-300'
-                    }`}
-                    title="Toggle Wishlist"
-                  >
-                    <Heart className={`h-5 w-5 ${inWishlist ? 'fill-pink-500' : ''}`} />
-                  </button>
-                </div>
-              ) : (
-                <div className="flex-grow flex gap-2">
-                  <div className="flex-1 py-3.5 text-center border border-red-200 bg-red-50 text-red-700 text-xs font-bold rounded-xl shadow-sm flex items-center justify-center">
-                    Out of Stock
-                  </div>
-                  <button
-                    onClick={toggleWishlist}
-                    className={`px-4 h-12 border rounded-xl flex items-center justify-center transition-all cursor-pointer ${
-                      inWishlist 
-                        ? 'border-pink-500 bg-pink-50 text-pink-500 shadow-sm' 
-                        : 'border-gray-200 text-gray-400 hover:text-gray-600 hover:border-gray-300'
-                    }`}
-                    title="Toggle Wishlist"
-                  >
-                    <Heart className={`h-5 w-5 ${inWishlist ? 'fill-pink-500' : ''}`} />
-                  </button>
-                </div>
-              )}
+          {/* Card 3: Product Highlights */}
+          <div className="bg-white border border-slate-200 rounded-xl p-4 sm:p-5 text-left space-y-3.5 shadow-xs">
+            <h3 className="text-xs sm:text-sm font-bold text-slate-800">Product Highlights</h3>
+            <div className="grid grid-cols-2 gap-y-3 gap-x-4 text-xs font-semibold text-left">
+              <div>
+                <p className="text-slate-400 text-[10px] uppercase font-bold tracking-wider">Type</p>
+                <p className="text-slate-700 mt-0.5 capitalize">{product.category?.name || 'Custom Gifts'}</p>
+              </div>
+              <div>
+                <p className="text-slate-400 text-[10px] uppercase font-bold tracking-wider">Dispatch Time</p>
+                <p className="text-slate-700 mt-0.5">Within 24-48 Hours</p>
+              </div>
+              <div>
+                <p className="text-slate-400 text-[10px] uppercase font-bold tracking-wider">Gifting Occasion</p>
+                <p className="text-slate-700 mt-0.5">Birthday, Anniversary, Festive</p>
+              </div>
+              <div>
+                <p className="text-slate-400 text-[10px] uppercase font-bold tracking-wider">Shipping Charges</p>
+                <p className="text-slate-700 mt-0.5 font-bold text-emerald-600">Free Shipping above ₹500</p>
+              </div>
             </div>
-
-            {/* Delivery/Shipping details */}
-            <div className="grid grid-cols-2 gap-4 border-t border-gray-100 pt-4 text-[11px] text-slate-400 font-bold">
-              <div className="flex items-center gap-2">
-                <Truck className="h-4 w-4 text-indigo-500" />
-                <span>Dispatch within 3 Days</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <RotateCcw className="h-4 w-4 text-indigo-500" />
-                <span>No returns for personalized items</span>
-              </div>
+            <div className="border-t border-slate-100 pt-3 text-xs leading-relaxed font-semibold">
+              <h4 className="font-bold text-slate-800">Description:</h4>
+              <p className="mt-1 text-slate-505 font-semibold leading-relaxed">{product.description}</p>
             </div>
           </div>
 
-        </div>
+
       </div>
+    </div>
+
 
       {/* Related recommendations */}
       {relatedProducts.length > 0 && (

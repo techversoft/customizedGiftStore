@@ -40,7 +40,7 @@ export default function ProductFilters() {
 
   const applyFilters = (updates = {}) => {
     const params = new URLSearchParams(searchParams.toString());
-    
+
     const catVal = updates.category !== undefined ? updates.category : selectedCategory;
     const minVal = updates.minPrice !== undefined ? updates.minPrice : minPrice;
     const maxVal = updates.maxPrice !== undefined ? updates.maxPrice : maxPrice;
@@ -97,7 +97,7 @@ export default function ProductFilters() {
 
   return (
     <div className="bg-white border border-gray-200/60 rounded-2xl p-5 space-y-6 shadow-sm">
-      
+
       {/* Header */}
       <div className="flex items-center justify-between border-b border-gray-100 pb-4">
         <span className="flex items-center gap-2 text-sm font-bold text-slate-800">
@@ -119,11 +119,10 @@ export default function ProductFilters() {
         <div className="flex flex-col gap-1.5">
           <button
             onClick={() => handleCategorySelect('')}
-            className={`text-left text-xs py-2 px-3 rounded-xl transition-all ${
-              selectedCategory === ''
+            className={`text-left text-xs py-2 px-3 rounded-xl transition-all ${selectedCategory === ''
                 ? 'bg-pink-50 text-pink-600 font-bold'
                 : 'text-slate-600 hover:bg-slate-50 font-semibold'
-            }`}
+              }`}
           >
             All Categories
           </button>
@@ -131,11 +130,10 @@ export default function ProductFilters() {
             <button
               key={cat._id}
               onClick={() => handleCategorySelect(cat.slug)}
-              className={`text-left text-xs py-2 px-3 rounded-xl transition-all ${
-                selectedCategory === cat.slug
+              className={`text-left text-xs py-2 px-3 rounded-xl transition-all ${selectedCategory === cat.slug
                   ? 'bg-pink-50 text-pink-600 font-bold'
                   : 'text-slate-600 hover:bg-slate-50 font-semibold'
-              }`}
+                }`}
             >
               {cat.name}
             </button>
@@ -148,11 +146,10 @@ export default function ProductFilters() {
         <h4 className="text-xs font-extrabold text-slate-400 uppercase tracking-wider">Customizable Gifts</h4>
         <button
           onClick={handleCustomizableToggle}
-          className={`w-full text-center py-2.5 text-xs font-bold rounded-xl border transition-all cursor-pointer ${
-            customizable === 'true'
+          className={`w-full text-center py-2.5 text-xs font-bold rounded-xl border transition-all cursor-pointer ${customizable === 'true'
               ? 'bg-gradient-to-r from-pink-500 to-indigo-600 text-white border-transparent shadow-sm'
               : 'border-gray-200 text-slate-600 hover:bg-gray-50'
-          }`}
+            }`}
         >
           Yes, Customizable
         </button>
@@ -195,11 +192,10 @@ export default function ProductFilters() {
             <button
               key={num}
               onClick={() => handleRatingSelect(num)}
-              className={`flex items-center gap-2 text-xs py-2 px-3 rounded-xl transition-all text-left ${
-                rating === String(num)
+              className={`flex items-center gap-2 text-xs py-2 px-3 rounded-xl transition-all text-left ${rating === String(num)
                   ? 'bg-pink-50 text-pink-600 font-bold'
                   : 'text-slate-600 hover:bg-slate-50 font-semibold'
-              }`}
+                }`}
             >
               <div className="flex gap-0.5 text-amber-400">
                 {Array(5)

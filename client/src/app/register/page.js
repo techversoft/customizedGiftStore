@@ -121,20 +121,18 @@ function RegisterContent() {
   };
 
   return (
-    <div className="max-w-md mx-auto my-8 bg-white border border-gray-100 rounded-3xl p-6 sm:p-8 shadow-xl space-y-6">
+    <div className="max-w-md mx-auto my-8 card-custom-system space-y-6 text-left">
       
       {/* Brand Header */}
       <div className="text-center space-y-2">
-        <div className="inline-flex w-12 h-12 rounded-2xl overflow-hidden bg-white shadow-md border border-gray-100 flex items-center justify-center mx-auto">
+        <div className="inline-flex w-12 h-12 rounded-2xl overflow-hidden bg-white shadow-sm border border-slate-200 flex items-center justify-center mx-auto">
           <img src="/logo.png" alt="Evrly - Your Customized GiftStore Logo" className="w-full h-full object-cover" />
         </div>
-        <h2 className="text-xl sm:text-2xl font-black text-gray-800">
-          {isCustomerLoggedIn ? 'Become a Seller Partner' : 'Create Account'}
+        <h2 className="text-lg sm:text-xl font-extrabold text-slate-800">
+          Create Account
         </h2>
-        <p className="text-xs text-gray-400">
-          {isCustomerLoggedIn 
-            ? 'Upgrade your account to start selling custom gifts'
-            : 'Join our customized gifting community'}
+        <p className="text-xs text-slate-400">
+          Join our customized gifting community
         </p>
       </div>
 
@@ -145,36 +143,6 @@ function RegisterContent() {
         </div>
       )}
 
-      {/* Role Selection Toggles (Only show if not logged in) */}
-      {!isCustomerLoggedIn && (
-        <div className="grid grid-cols-2 gap-3 p-1 bg-gray-100 rounded-2xl">
-          <button
-            type="button"
-            onClick={() => setRole('customer')}
-            className={`py-2 text-xs font-bold rounded-xl flex items-center justify-center gap-1.5 cursor-pointer transition-all ${
-              role === 'customer'
-                ? 'bg-white text-gray-800 shadow-sm'
-                : 'text-gray-400 hover:text-gray-600'
-            }`}
-          >
-            <User className="h-4 w-4 text-pink-500" />
-            Customer
-          </button>
-          <button
-            type="button"
-            onClick={() => setRole('seller')}
-            className={`py-2 text-xs font-bold rounded-xl flex items-center justify-center gap-1.5 cursor-pointer transition-all ${
-              role === 'seller'
-                ? 'bg-white text-gray-800 shadow-sm'
-                : 'text-gray-400 hover:text-gray-600'
-            }`}
-          >
-            <Store className="h-4 w-4 text-indigo-500" />
-            Seller Shop
-          </button>
-        </div>
-      )}
-
       <form onSubmit={handleSubmit} className="space-y-4">
         
         {/* Standard Signup Fields (Hidden if upgrading) */}
@@ -182,100 +150,66 @@ function RegisterContent() {
           <>
             {/* Full Name */}
             <div className="space-y-1.5">
-              <label className="text-xs font-bold text-gray-700">Full Name</label>
+              <label className="text-xs font-bold text-slate-600">Full Name</label>
               <input
                 type="text"
                 required
                 placeholder="John Doe"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                className="w-full px-4 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-sm focus:bg-white focus:ring-2 focus:ring-pink-500/20 focus:border-pink-500 focus:outline-none"
+                className="w-full px-4 py-2 text-sm focus:outline-none"
               />
             </div>
 
             {/* Email */}
             <div className="space-y-1.5">
-              <label className="text-xs font-bold text-gray-700">Email Address</label>
+              <label className="text-xs font-bold text-slate-600">Email Address</label>
               <div className="relative">
-                <Mail className="absolute left-3 top-3.5 h-4 w-4 text-gray-400" />
+                <Mail className="absolute left-3 top-3 h-4 w-4 text-slate-400" />
                 <input
                   type="email"
                   required
                   placeholder="you@example.com"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="w-full pl-10 pr-4 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-sm focus:bg-white focus:ring-2 focus:ring-pink-500/20 focus:border-pink-500 focus:outline-none"
+                  className="w-full pl-10 pr-4 py-2 text-sm focus:outline-none"
                 />
               </div>
             </div>
 
             {/* Password */}
             <div className="space-y-1.5">
-              <label className="text-xs font-bold text-gray-700">Password</label>
+              <label className="text-xs font-bold text-slate-600">Password</label>
               <div className="relative">
-                <Lock className="absolute left-3 top-3.5 h-4 w-4 text-gray-400" />
+                <Lock className="absolute left-3 top-3 h-4 w-4 text-slate-400" />
                 <input
                   type="password"
                   required
                   placeholder="••••••••"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  className="w-full pl-10 pr-4 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-sm focus:bg-white focus:ring-2 focus:ring-pink-500/20 focus:border-pink-500 focus:outline-none"
+                  className="w-full pl-10 pr-4 py-2 text-sm focus:outline-none"
                 />
               </div>
             </div>
           </>
         )}
 
-        {/* Seller Shop Info Form Block (Shown if registering as seller or if logged-in customer is upgrading) */}
-        {(role === 'seller' || isCustomerLoggedIn) && (
-          <div className="pt-2 border-t border-gray-100 space-y-4 animate-fade-in">
-            
-            <div className="space-y-1.5">
-              <label className="text-xs font-bold text-gray-700">Shop Name</label>
-              <input
-                type="text"
-                required
-                placeholder="E.g., Gifts & Prints Boutique"
-                value={shopName}
-                onChange={(e) => setShopName(e.target.value)}
-                className="w-full px-4 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-sm focus:bg-white focus:ring-2 focus:ring-pink-500/20 focus:border-pink-500 focus:outline-none"
-              />
-            </div>
-
-            <div className="space-y-1.5">
-              <label className="text-xs font-bold text-gray-700">Shop Description</label>
-              <textarea
-                placeholder="Describe your customized gifting items..."
-                value={shopDescription}
-                rows={3}
-                onChange={(e) => setShopDescription(e.target.value)}
-                className="w-full px-4 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-sm focus:bg-white focus:ring-2 focus:ring-pink-500/20 focus:border-pink-500 focus:outline-none"
-              />
-            </div>
-
-          </div>
-        )}
-
         {/* Submit */}
         <button
           type="submit"
           disabled={loading}
-          className="w-full py-3.5 bg-gradient-to-r from-pink-500 to-indigo-600 hover:opacity-95 text-white text-sm font-bold rounded-xl shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-55"
+          className="w-full btn-primary-system h-11"
         >
-          {loading ? (
-            isCustomerLoggedIn ? 'Upgrading Account...' : 'Creating Account...'
-          ) : (
-            isCustomerLoggedIn ? 'Upgrade to Seller Partner' : 'Create Account'
-          )}
-          <ArrowRight className="h-4.5 w-4.5" />
+          {loading ? 'Creating Account...' : 'Create Account'}
+          <ArrowRight className="h-4 w-4 text-white" />
         </button>
 
       </form>
 
       {/* Footer */}
       {!isCustomerLoggedIn && (
-        <div className="text-center text-xs text-gray-500 font-semibold pt-2">
+        <div className="text-center text-xs text-slate-500 font-semibold pt-1">
           Already have an account?{' '}
           <Link href="/login" className="text-pink-600 font-bold hover:underline">
             Log In here

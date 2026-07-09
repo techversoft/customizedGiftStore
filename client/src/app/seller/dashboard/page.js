@@ -90,20 +90,20 @@ export default function SellerDashboardPage() {
         <div className="flex flex-wrap gap-3">
           <Link
             href="/seller/products"
-            className="px-4 py-2.5 bg-gradient-to-r from-pink-500 to-indigo-600 text-xs font-bold rounded-xl text-white shadow-md hover:shadow-lg transition-all flex items-center gap-1.5"
+            className="btn-primary-system"
           >
-            <PlusCircle className="h-4 w-4" />
+            <PlusCircle className="h-4 w-4 text-white" />
             Add Gift Product
           </Link>
           <Link
             href="/seller/orders"
-            className="px-4 py-2.5 bg-white/10 hover:bg-white/15 border border-white/20 text-xs font-bold rounded-xl text-white transition-all flex items-center gap-1"
+            className="btn-secondary-system !bg-slate-800 hover:!bg-slate-900 !text-white !border-transparent"
           >
             Manage Orders
           </Link>
           <Link
             href="/seller/payments"
-            className="px-4 py-2.5 bg-pink-600/90 hover:bg-pink-600 border border-pink-500/30 text-xs font-bold rounded-xl text-white transition-all flex items-center gap-1"
+            className="btn-secondary-system"
           >
             Payouts & Earnings
           </Link>
@@ -157,7 +157,7 @@ export default function SellerDashboardPage() {
         ].map((card, idx) => {
           const Icon = card.icon;
           const cardContent = (
-            <div className={`bg-white border rounded-2xl p-5 shadow-sm space-y-4 hover:border-pink-200 transition-all h-full`}>
+            <div className={`card-custom-system space-y-4 h-full`}>
               <div className="flex justify-between items-center">
                 <span className="text-[11px] font-extrabold text-gray-400 uppercase tracking-wider">{card.label}</span>
                 <div className={`p-2 rounded-xl border ${card.color}`}>

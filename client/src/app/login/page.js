@@ -87,15 +87,15 @@ function LoginContent() {
   };
 
   return (
-    <div className="max-w-md mx-auto my-8 bg-white border border-gray-100 rounded-3xl p-6 sm:p-8 shadow-xl space-y-6">
+    <div className="max-w-md mx-auto my-8 card-custom-system space-y-6 text-left">
       
       {/* Header Brand */}
       <div className="text-center space-y-2">
-        <div className="inline-flex w-12 h-12 rounded-2xl overflow-hidden bg-white shadow-md border border-gray-100 flex items-center justify-center mx-auto">
+        <div className="inline-flex w-12 h-12 rounded-2xl overflow-hidden bg-white shadow-sm border border-slate-200 flex items-center justify-center mx-auto">
           <img src="/logo.png" alt="Evrly - Your Customized GiftStore Logo" className="w-full h-full object-cover" />
         </div>
-        <h2 className="text-xl sm:text-2xl font-black text-gray-800">Welcome Back</h2>
-        <p className="text-xs text-gray-400">Log in to track orders or customize gifts</p>
+        <h2 className="text-lg sm:text-xl font-extrabold text-slate-800">Welcome Back</h2>
+        <p className="text-xs text-slate-400">Log in to track orders or customize gifts</p>
       </div>
 
       {successMsg && (
@@ -117,16 +117,16 @@ function LoginContent() {
         
         {/* Email */}
         <div className="space-y-1.5">
-          <label className="text-xs font-bold text-gray-700">Email Address</label>
+          <label className="text-xs font-bold text-slate-600">Email Address</label>
           <div className="relative">
-            <Mail className="absolute left-3 top-3.5 h-4 w-4 text-gray-400" />
+            <Mail className="absolute left-3 top-3 h-4 w-4 text-slate-400" />
             <input
               type="email"
               required
               placeholder="E.g., you@example.com"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="w-full pl-10 pr-4 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-sm focus:bg-white focus:ring-2 focus:ring-pink-500/20 focus:border-pink-500 focus:outline-none transition-all"
+              className="w-full pl-10 pr-4 py-2 text-sm focus:outline-none transition-all"
             />
           </div>
         </div>
@@ -134,17 +134,23 @@ function LoginContent() {
         {/* Password */}
         <div className="space-y-1.5">
           <div className="flex justify-between items-center">
-            <label className="text-xs font-bold text-gray-700">Password</label>
+            <label className="text-xs font-bold text-slate-600">Password</label>
+            <Link
+              href="/forgot-password"
+              className="text-[10px] font-black text-pink-500 hover:text-pink-600 transition-colors cursor-pointer"
+            >
+              Forgot Password?
+            </Link>
           </div>
           <div className="relative">
-            <Lock className="absolute left-3 top-3.5 h-4 w-4 text-gray-400" />
+            <Lock className="absolute left-3 top-3 h-4 w-4 text-slate-400" />
             <input
               type="password"
               required
               placeholder="••••••••"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="w-full pl-10 pr-4 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-sm focus:bg-white focus:ring-2 focus:ring-pink-500/20 focus:border-pink-500 focus:outline-none transition-all"
+              className="w-full pl-10 pr-4 py-2 text-sm focus:outline-none transition-all"
             />
           </div>
         </div>
@@ -153,17 +159,17 @@ function LoginContent() {
         <button
           type="submit"
           disabled={loading}
-          className="w-full py-3 bg-gradient-to-r from-pink-500 to-indigo-600 hover:opacity-95 text-white text-sm font-bold rounded-xl shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-55"
+          className="w-full btn-primary-system h-11"
         >
           {loading ? 'Logging in...' : 'Sign In'}
-          <ArrowRight className="h-4.5 w-4.5" />
+          <ArrowRight className="h-4 w-4 text-white" />
         </button>
 
       </form>
 
       {/* Divider */}
-      <div className="relative flex items-center justify-center border-t border-gray-100 py-2">
-        <span className="absolute px-3 bg-white text-[10px] font-extrabold text-gray-400 uppercase tracking-widest">
+      <div className="relative flex items-center justify-center border-t border-slate-100 py-2">
+        <span className="absolute px-3 bg-white text-[10px] font-extrabold text-slate-400 uppercase tracking-widest">
           Or Continue With
         </span>
       </div>
@@ -171,7 +177,7 @@ function LoginContent() {
       {/* Google Login Trigger */}
       <button
         onClick={handleGoogleSignIn}
-        className="w-full py-3 bg-white border border-gray-200 hover:bg-gray-50 text-gray-700 text-xs font-bold rounded-xl flex items-center justify-center gap-2 cursor-pointer transition-colors shadow-sm"
+        className="w-full btn-secondary-system h-11"
       >
         <svg className="h-4 w-4" viewBox="0 0 24 24" width="24" height="24" xmlns="http://www.w3.org/2000/svg">
           <g transform="matrix(1, 0, 0, 1, 0, 0)">
@@ -185,8 +191,8 @@ function LoginContent() {
       </button>
 
       {/* Footer */}
-      <div className="text-center text-xs text-gray-500 font-semibold pt-2">
-        Don\'t have an account?{' '}
+      <div className="text-center text-xs text-slate-500 font-semibold pt-1">
+        Don't have an account?{' '}
         <Link href="/register" className="text-pink-600 font-bold hover:underline">
           Register Here
         </Link>

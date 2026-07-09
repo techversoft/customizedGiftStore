@@ -396,8 +396,21 @@ export const rejectPayoutRequest = async (req, res) => {
 // @access  Private/Admin
 export const getSellers = async (req, res) => {
   try {
-    const sellers = await SellerProfile.find({}).populate('user', 'name email');
-    res.json(sellers);
+    const sellers = await SellerProfile.find({}).populate('user', 'name email').lean();
+    
+    // Calculate product counts for each seller
+    const sellersWithProductCount = await Promise.all(
+      sellers.map(async (seller) => {
+        const userId = seller.user?._id || seller.user;
+        const productCount = userId ? await Product.countDocuments({ seller: userId }) : 0;
+        return {
+          ...seller,
+          productCount,
+        };
+      })
+    );
+
+    res.json(sellersWithProductCount);
   } catch (error) {
     res.status(500).json({ message: error.message });
   }

@@ -27,7 +27,8 @@ body {
 /* Custom Spacing & Container alignment */
 .container-custom {
   width: 100%;
-  max-width: 80rem; /* 1280px */
+  max-width: 80rem;
+  /* 1280px */
   margin-left: auto;
   margin-right: auto;
   padding-left: 1rem;
@@ -93,6 +94,7 @@ body {
 .scrollbar-hide::-webkit-scrollbar {
   display: none;
 }
+
 .scrollbar-hide {
   -ms-overflow-style: none;
   scrollbar-width: none;
@@ -170,6 +172,7 @@ nextjs-portal {
     transform: translateY(1rem) scale(0.95);
     opacity: 0;
   }
+
   to {
     transform: translateY(0) scale(1);
     opacity: 1;
@@ -185,6 +188,7 @@ nextjs-portal {
     transform: scale(0.95);
     opacity: 0;
   }
+
   to {
     transform: scale(1);
     opacity: 1;
@@ -199,6 +203,7 @@ nextjs-portal {
   from {
     opacity: 0;
   }
+
   to {
     opacity: 1;
   }
@@ -208,6 +213,109 @@ nextjs-portal {
   animation: fade-in 0.2s ease-out forwards;
 }
 
+/* DESIGN SYSTEM STYLES */
 
+/* Inputs & Form Controls override */
+@layer base {
+  input[type="text"],
+  input[type="email"],
+  input[type="password"],
+  input[type="number"],
+  input[type="tel"],
+  textarea,
+  select {
+    width: 100%;
+    padding: 0.625rem 0.875rem;
+    background-color: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 0.5rem; /* 8px */
+    font-size: 0.875rem; /* 14px */
+    color: #334155;
+    font-weight: 500;
+    transition: all 0.15s ease-in-out;
+    outline: none;
+  }
+}
 
+input:focus,
+textarea:focus,
+select:focus {
+  border-color: #f43397;
+  box-shadow: 0 0 0 3px rgba(244, 51, 151, 0.12);
+}
 
+/* Primary Button Design */
+.btn-primary-system {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.625rem 1.25rem;
+  background: #f43397 !important;
+  color: #ffffff !important;
+  font-weight: 700 !important;
+  font-size: 0.8125rem !important; /* 13px */
+  border-radius: 0.5rem !important;
+  border: 1px solid transparent !important;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  box-shadow: 0 2px 4px rgba(244, 51, 151, 0.1);
+}
+
+.btn-primary-system:hover {
+  opacity: 0.95;
+  box-shadow: 0 4px 12px rgba(244, 51, 151, 0.2);
+}
+
+.btn-primary-system:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* Secondary Button Design */
+.btn-secondary-system {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.625rem 1.25rem;
+  background: #ffffff !important;
+  color: #475569 !important;
+  font-weight: 700 !important;
+  font-size: 0.8125rem !important;
+  border-radius: 0.5rem !important;
+  border: 1px solid #cbd5e1 !important;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.btn-secondary-system:hover {
+  background-color: #f8fafc !important;
+  color: #0f172a !important;
+  border-color: #94a3b8 !important;
+}
+
+/* Card Component Design */
+.card-custom-system {
+  background-color: #ffffff !important;
+  border: 1px solid #e2e8f0 !important;
+  border-radius: 0.75rem !important; /* 12px */
+  padding: 1.25rem !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05) !important;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card-custom-system:hover {
+  border-color: #cbd5e1 !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04) !important;
+}
+
+/* Table Card Wrapper */
+.table-wrapper-system {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid #e2e8f0 !important;
+  border-radius: 0.75rem !important;
+  background-color: #ffffff !important;
+}

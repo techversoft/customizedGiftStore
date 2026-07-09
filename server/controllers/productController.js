@@ -23,7 +23,7 @@ export const getProducts = async (req, res) => {
 
     // Search Keyword
     if (req.query.keyword) {
-      query.$text = { $search: req.query.keyword };
+      query.name = { $regex: req.query.keyword, $options: 'i' };
     }
 
     // Category Filter (can be category slug or category ID)
@@ -231,13 +231,48 @@ export const updateProduct = async (req, res) => {
       return res.status(403).json({ message: 'Not authorized to update this product' });
     }
 
-    // Image upload handling (new images appended)
-    const imageUrls = [...(product.images || [])];
+    // Image upload handling (support existing images list & new uploads with placeholder matching)
+    let imageUrls = [];
+    
+    // 1. Upload new files
+    const uploadedUrls = [];
     if (req.files && req.files.length > 0) {
       for (const file of req.files) {
         const url = await uploadToCloudinary(file.buffer, 'surprizo/products');
-        imageUrls.push(url);
+        uploadedUrls.push(url);
       }
+    }
+
+    // 2. Parse existingImages or fallback to original product images
+    if (req.body.existingImages) {
+      let placeholders = [];
+      try {
+        placeholders = typeof req.body.existingImages === 'string'
+          ? JSON.parse(req.body.existingImages)
+          : req.body.existingImages;
+      } catch (err) {
+        placeholders = [...(product.images || [])];
+      }
+
+      // Map placeholders to uploaded URLs
+      let fileIdx = 0;
+      imageUrls = placeholders.map(item => {
+        if (item === '__NEW_COVER__' || item === '__NEW_GALLERY__') {
+          if (fileIdx < uploadedUrls.length) {
+            return uploadedUrls[fileIdx++];
+          }
+          return null; // fallback if file missing
+        }
+        return item;
+      }).filter(Boolean);
+
+      // Append any remaining uploaded files that weren't mapped
+      while (fileIdx < uploadedUrls.length) {
+        imageUrls.push(uploadedUrls[fileIdx++]);
+      }
+    } else {
+      // If no existingImages list is passed, just keep existing and append new ones
+      imageUrls = [...(product.images || []), ...uploadedUrls];
     }
 
     product.name = name || product.name;

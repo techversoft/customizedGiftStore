@@ -49,7 +49,13 @@ export default function SellerProductsPage() {
   const [compareAtPrice, setCompareAtPrice] = useState('');
   const [stock, setStock] = useState('');
   const [category, setCategory] = useState('');
-  const [images, setImages] = useState([]); // File objects
+  const [coverImage, setCoverImage] = useState(null);
+  const [galleryImages, setGalleryImages] = useState([]);
+  
+  // Editing Product Images State
+  const [editCoverImage, setEditCoverImage] = useState(null);
+  const [editGalleryImages, setEditGalleryImages] = useState([]);
+  const [existingImages, setExistingImages] = useState([]);
   
   // Customization builder state
   const [customizationFields, setCustomizationFields] = useState([]);
@@ -121,6 +127,9 @@ export default function SellerProductsPage() {
     setEditCategory(prod.category?._id || prod.category || '');
     setEditCustomizationFields(prod.customizationFields || []);
     setEditIsActive(prod.isActive !== undefined ? prod.isActive : true);
+    setExistingImages(prod.images || []);
+    setEditCoverImage(null);
+    setEditGalleryImages([]);
   };
 
   const handleAddEditField = () => {
@@ -154,6 +163,27 @@ export default function SellerProductsPage() {
       formData.append('category', editCategory);
       formData.append('customizationFields', JSON.stringify(editCustomizationFields));
       formData.append('isActive', editIsActive);
+
+      // Build the final order of images using placeholders mapped to backend uploads array
+      const remainingExisting = [...existingImages];
+      
+      if (editCoverImage) {
+        // If replacing the cover, remove the old first image and insert placeholder at start
+        if (remainingExisting.length > 0) {
+          remainingExisting.shift();
+        }
+        remainingExisting.unshift('__NEW_COVER__');
+        formData.append('images', editCoverImage);
+      }
+      
+      if (editGalleryImages.length > 0) {
+        editGalleryImages.forEach(file => {
+          remainingExisting.push('__NEW_GALLERY__');
+          formData.append('images', file);
+        });
+      }
+
+      formData.append('existingImages', JSON.stringify(remainingExisting));
 
       await api.put(`/products/${editingProduct._id}`, formData, {
         headers: {
@@ -196,10 +226,21 @@ export default function SellerProductsPage() {
       formData.append('categoryName', category); // category ID passed
       formData.append('customizationFields', JSON.stringify(customizationFields));
 
-      // Append image files
-      images.forEach((file) => {
-        formData.append('images', file);
-      });
+      // Append Cover image (Required)
+      if (coverImage) {
+        formData.append('images', coverImage);
+      } else {
+        alert('Primary Cover Image is required.');
+        setSubmitLoading(false);
+        return;
+      }
+
+      // Append additional gallery images
+      if (galleryImages.length > 0) {
+        galleryImages.forEach((file) => {
+          formData.append('images', file);
+        });
+      }
 
       await api.post('/products', formData, {
         headers: {
@@ -370,18 +411,34 @@ export default function SellerProductsPage() {
                 </select>
               </div>
 
-              <div className="space-y-1.5">
-                <label className="text-xs font-bold text-gray-700">Image Files (Max 5)</label>
-                <input
-                  type="file"
-                  multiple
-                  accept="image/*"
-                  onChange={handleImageChange}
-                  className="w-full text-xs text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-xs file:font-semibold file:bg-pink-50 file:text-pink-700 hover:file:bg-pink-100 cursor-pointer"
-                />
-                <span className="text-[10px] text-gray-400 block font-semibold leading-normal">
-                  Upload crisp photos showing print/gift details. Multi-files will be saved directly on Cloudinary storage.
-                </span>
+              <div className="space-y-3">
+                <div className="space-y-1">
+                  <label className="text-xs font-bold text-slate-700">Cover Image (Required - Primary display image)</label>
+                  <input
+                    type="file"
+                    accept="image/*"
+                    required
+                    onChange={(e) => setCoverImage(e.target.files[0])}
+                    className="w-full text-xs text-slate-500 file:mr-2 file:py-1.5 file:px-3 file:rounded-full file:border-0 file:text-[10px] file:font-semibold file:bg-pink-50 file:text-pink-700 cursor-pointer"
+                  />
+                  {coverImage && (
+                    <p className="text-[10px] text-emerald-600 font-bold">Selected Cover: {coverImage.name}</p>
+                  )}
+                </div>
+
+                <div className="space-y-1">
+                  <label className="text-xs font-bold text-slate-700">Gallery Images (Optional - Up to 4)</label>
+                  <input
+                    type="file"
+                    multiple
+                    accept="image/*"
+                    onChange={(e) => setGalleryImages(Array.from(e.target.files).slice(0, 4))}
+                    className="w-full text-xs text-slate-500 file:mr-2 file:py-1.5 file:px-3 file:rounded-full file:border-0 file:text-[10px] file:font-semibold file:bg-pink-50 file:text-pink-700 cursor-pointer"
+                  />
+                  {galleryImages.length > 0 && (
+                    <p className="text-[10px] text-pink-600 font-bold">{galleryImages.length} additional image(s) selected</p>
+                  )}
+                </div>
               </div>
             </div>
 
@@ -460,18 +517,18 @@ export default function SellerProductsPage() {
           </div>
 
           {/* Submit Action */}
-          <div className="flex justify-end gap-3 border-t border-gray-100 pt-4">
+          <div className="flex justify-end gap-3 border-t border-slate-100 pt-4">
             <button
               type="button"
               onClick={() => setShowAddForm(false)}
-              className="px-5 py-2.5 border border-gray-200 rounded-xl text-xs font-bold text-gray-500 hover:bg-gray-50 cursor-pointer"
+              className="btn-secondary-system h-11"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={submitLoading}
-              className="px-6 py-2.5 bg-gradient-to-r from-pink-500 to-indigo-600 hover:opacity-95 text-white text-xs font-bold rounded-xl shadow-md flex items-center justify-center gap-2 cursor-pointer disabled:opacity-55"
+              className="btn-primary-system h-11"
             >
               {submitLoading ? (
                 <>
@@ -488,7 +545,7 @@ export default function SellerProductsPage() {
       )}
 
       {/* Inventory Listings Table */}
-      <div className="bg-white border border-gray-100 rounded-3xl overflow-hidden shadow-sm">
+      <div className="table-wrapper-system">
         
         {products.length === 0 ? (
           <div className="p-12 text-center text-xs text-gray-400 font-medium italic">
@@ -681,7 +738,7 @@ export default function SellerProductsPage() {
                   </select>
                 </div>
 
-                <div className="flex items-center gap-2 pt-2">
+                <div className="flex items-center gap-2 pt-2 pb-2">
                   <input
                     type="checkbox"
                     id="edit_isActive"
@@ -693,6 +750,62 @@ export default function SellerProductsPage() {
                     Listed / Active on Shop
                   </label>
                 </div>
+
+                {/* Existing Images preview & Upload New */}
+                <div className="space-y-3.5 border-t border-slate-100 pt-3 text-left">
+                  <label className="text-xs font-bold text-slate-700 block">Manage Product Images</label>
+                  
+                  {existingImages.length > 0 && (
+                    <div className="grid grid-cols-3 gap-2">
+                      {existingImages.map((url, idx) => (
+                        <div key={idx} className="relative aspect-square border border-slate-200 rounded-lg overflow-hidden bg-slate-50">
+                          <img src={url} alt="" className="w-full h-full object-cover" />
+                          <button
+                            type="button"
+                            onClick={() => setExistingImages(existingImages.filter((_, i) => i !== idx))}
+                            className="absolute top-1 right-1 bg-red-500 hover:bg-red-600 text-white rounded-full w-5 h-5 flex items-center justify-center text-[10px] font-black focus:outline-none cursor-pointer animate-fade-in"
+                            title="Remove image"
+                          >
+                            ✕
+                          </button>
+                          {idx === 0 && (
+                            <span className="absolute bottom-0 left-0 right-0 bg-slate-800/80 text-[8px] text-white font-extrabold text-center py-0.5 uppercase tracking-wide">
+                              Cover
+                            </span>
+                          )}
+                        </div>
+                      ))}
+                    </div>
+                  )}
+
+                  <div className="space-y-1.5 pt-2">
+                    <label className="text-[10px] font-extrabold text-slate-500 block uppercase tracking-wide">Replace Cover Image</label>
+                    <input
+                      type="file"
+                      accept="image/*"
+                      onChange={(e) => setEditCoverImage(e.target.files[0])}
+                      className="w-full text-xs text-slate-500 file:mr-2 file:py-1 file:px-2 file:rounded-full file:border-0 file:text-[9px] file:font-semibold file:bg-pink-50 file:text-pink-700 cursor-pointer"
+                    />
+                    {editCoverImage && (
+                      <p className="text-[10px] text-emerald-600 font-bold">New Cover: {editCoverImage.name}</p>
+                    )}
+                  </div>
+
+                  <div className="space-y-1.5">
+                    <label className="text-[10px] font-extrabold text-slate-500 block uppercase tracking-wide">Add Gallery Images</label>
+                    <input
+                      type="file"
+                      multiple
+                      accept="image/*"
+                      onChange={(e) => setEditGalleryImages(Array.from(e.target.files))}
+                      className="w-full text-xs text-slate-500 file:mr-2 file:py-1 file:px-2 file:rounded-full file:border-0 file:text-[9px] file:font-semibold file:bg-pink-50 file:text-pink-700 cursor-pointer"
+                    />
+                    {editGalleryImages.length > 0 && (
+                      <p className="text-[10px] text-pink-600 font-bold">{editGalleryImages.length} file(s) selected</p>
+                    )}
+                  </div>
+                </div>
+
               </div>
 
             </div>

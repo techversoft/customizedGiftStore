@@ -165,10 +165,10 @@ export default function CartPage() {
           <div className="pt-2">
             <Link
               href="/products"
-              className="inline-flex items-center gap-2 px-8 py-3 bg-gradient-to-r from-pink-500 to-indigo-600 text-white text-xs font-bold rounded-xl shadow-md cursor-pointer hover:opacity-95 hover:shadow-lg transition-all"
+              className="inline-flex btn-primary-system px-8 py-3"
             >
               Explore Gifting Collection
-              <ArrowRight className="h-3.5 w-3.5" />
+              <ArrowRight className="h-3.5 w-3.5 text-white" />
             </Link>
           </div>
         </div>
@@ -501,11 +501,11 @@ export default function CartPage() {
             <button
               onClick={handleCheckoutRedirect}
               disabled={processingItemId !== null}
-              className="w-full hidden lg:flex py-4 bg-gradient-to-r from-pink-500 to-indigo-600 text-white text-sm font-bold rounded-2xl shadow-lg shadow-pink-500/10 hover:shadow-xl hover:opacity-95 transition-all items-center justify-center gap-2 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+              className="w-full hidden lg:flex btn-primary-system py-3.5 h-12"
             >
-              <Lock className="h-4.5 w-4.5 shrink-0" />
+              <Lock className="h-4.5 w-4.5 shrink-0 text-white" />
               Continue to Address
-              <ArrowRight className="h-4 w-4" />
+              <ArrowRight className="h-4 w-4 text-white" />
             </button>
 
             {/* Secure Payments indicators */}
@@ -548,7 +548,7 @@ export default function CartPage() {
         <button
           onClick={handleCheckoutRedirect}
           disabled={processingItemId !== null}
-          className="px-10 py-3 bg-gradient-to-r from-pink-500 to-indigo-600 text-white rounded-xl text-xs font-black shadow-md hover:opacity-95 transition-opacity disabled:opacity-50 disabled:cursor-not-allowed"
+          className="px-10 py-3 btn-primary-system"
         >
           Continue
         </button>
