@@ -35,6 +35,12 @@ const orderItemSchema = new mongoose.Schema({
     enum: ['pending_payment', 'paid', 'confirmed', 'processing', 'packed', 'shipped', 'delivered', 'cancelled', 'returned', 'refunded'],
     default: 'pending_payment',
   },
+  statusHistory: [
+    {
+      status: { type: String },
+      timestamp: { type: Date, default: Date.now }
+    }
+  ]
 });
 
 const orderSchema = new mongoose.Schema(

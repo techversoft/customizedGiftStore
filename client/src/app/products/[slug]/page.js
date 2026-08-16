@@ -109,7 +109,7 @@ export default async function ProductDetailPage({ params: paramsPromise }) {
       '@type': 'Brand',
       name: 'Evrly - Your Customized GiftStore',
     },
-    aggregateRating: reviews?.length > 0 ? {
+    aggregateRating: (reviews && Array.isArray(reviews) && reviews.length > 0) ? {
       '@type': 'AggregateRating',
       ratingValue: product.rating || 4.5,
       reviewCount: reviews.length,

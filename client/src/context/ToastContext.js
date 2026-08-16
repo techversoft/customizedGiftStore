@@ -35,7 +35,7 @@ export const ToastProvider = ({ children }) => {
           }[toast.type] || Info;
 
           const styles = {
-            success: 'bg-gradient-to-r from-pink-50/90 to-indigo-50/90 border border-pink-200/60 shadow-lg shadow-pink-500/5 text-slate-850',
+            success: 'bg-pink-50 border border-pink-100 text-pink-950 shadow-xs',
             warning: 'bg-amber-50 border border-amber-200 text-amber-950 shadow-md shadow-amber-500/5',
             error: 'bg-rose-50 border border-rose-200 text-rose-950 shadow-md shadow-rose-500/5',
             info: 'bg-indigo-50 border border-indigo-200 text-indigo-950 shadow-md shadow-indigo-500/5'

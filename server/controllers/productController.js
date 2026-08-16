@@ -4,12 +4,19 @@ import Category from '../models/Category.js';
 import Review from '../models/Review.js';
 import SellerProfile from '../models/SellerProfile.js';
 import { uploadToCloudinary } from '../services/cloudinaryService.js';
+import cacheService from '../services/cacheService.js';
 
 // @desc    Get all products (with search, filters, pagination, sorting)
 // @route   GET /api/products
 // @access  Public
 export const getProducts = async (req, res) => {
   try {
+    const cacheKey = `products_list:${JSON.stringify(req.query)}`;
+    const cachedResult = cacheService.get(cacheKey);
+    if (cachedResult) {
+      return res.json(cachedResult);
+    }
+
     const pageSize = Number(req.query.limit) || 12;
     const page = Number(req.query.page) || 1;
 
@@ -56,6 +63,17 @@ export const getProducts = async (req, res) => {
       query.customizationFields = { $size: 0 };
     }
 
+    // Collection Rule Filter (Featured, Trending, Best Seller)
+    if (req.query.rule) {
+      if (req.query.rule === 'featured') {
+        query.rating = { $gte: 4 };
+      } else if (req.query.rule === 'trending') {
+        query.customizationFields = { $exists: true, $not: { $size: 0 } };
+      } else if (req.query.rule === 'best-seller') {
+        query.rating = { $gte: 4.5 };
+      }
+    }
+
     // Sorting
     let sort = { createdAt: -1 }; // default newest
     if (req.query.sortBy) {
@@ -70,9 +88,14 @@ export const getProducts = async (req, res) => {
       }
     }
 
-    // Get active (approved and non-suspended) sellers
-    const activeSellers = await mongoose.model('SellerProfile').find({ isApproved: true, isSuspended: false }).select('user');
-    const activeSellerIds = activeSellers.map(s => s.user);
+    // Get active (approved and non-suspended) sellers (cache list query for 30 seconds)
+    const activeSellersCacheKey = 'active_sellers_ids';
+    let activeSellerIds = cacheService.get(activeSellersCacheKey);
+    if (!activeSellerIds) {
+      const activeSellers = await mongoose.model('SellerProfile').find({ isApproved: true, isSuspended: false }).select('user');
+      activeSellerIds = activeSellers.map(s => s.user);
+      cacheService.set(activeSellersCacheKey, activeSellerIds, 30);
+    }
     query.seller = { $in: activeSellerIds };
 
     const count = await Product.countDocuments(query);
@@ -83,12 +106,15 @@ export const getProducts = async (req, res) => {
       .limit(pageSize)
       .skip(pageSize * (page - 1));
 
-    res.json({
+    const responseResult = {
       products,
       page,
       pages: Math.ceil(count / pageSize),
       total: count,
-    });
+    };
+
+    cacheService.set(cacheKey, responseResult, 5); // cache product search results for 5 seconds
+    res.json(responseResult);
   } catch (error) {
     res.status(500).json({ message: error.message });
   }
@@ -155,7 +181,7 @@ export const createProduct = async (req, res) => {
     const imageUrls = [];
     if (req.files && req.files.length > 0) {
       for (const file of req.files) {
-        const url = await uploadToCloudinary(file.buffer, 'surprizo/products');
+        const url = await uploadToCloudinary(file.buffer, 'evrly/products');
         imageUrls.push(url);
       }
     } else if (req.body.images && Array.isArray(req.body.images)) {
@@ -238,7 +264,7 @@ export const updateProduct = async (req, res) => {
     const uploadedUrls = [];
     if (req.files && req.files.length > 0) {
       for (const file of req.files) {
-        const url = await uploadToCloudinary(file.buffer, 'surprizo/products');
+        const url = await uploadToCloudinary(file.buffer, 'evrly/products');
         uploadedUrls.push(url);
       }
     }
@@ -398,7 +424,7 @@ export const uploadImage = async (req, res) => {
     if (!req.file) {
       return res.status(400).json({ message: 'No file uploaded' });
     }
-    const url = await uploadToCloudinary(req.file.buffer, 'surprizo/custom-uploads');
+    const url = await uploadToCloudinary(req.file.buffer, 'evrly/custom-uploads');
     res.json({ url });
   } catch (error) {
     console.error('File upload error:', error);

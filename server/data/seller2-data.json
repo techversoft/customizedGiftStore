@@ -1,0 +1,795 @@
+{
+  "sellerInfo": {
+    "shopName": "Elysian Woodworks",
+    "name": "Ananya Sen",
+    "email": "ananya@elysianwoodworks.in",
+    "phoneNumber": "+919123456789",
+    "address": {
+      "street": "Plot No. 45, Sector 5, Salt Lake City",
+      "city": "Kolkata",
+      "state": "West Bengal",
+      "zipCode": "700091",
+      "country": "India"
+    },
+    "gstin": "19BCDFG5678H2Z9",
+    "shopDescription": "Elysian Woodworks crafts exquisite handcrafted wooden plaques, engraved photo frames, and customized home decor products. Utilizing sustainably sourced high-grade timber, we turn your cherished photographs and messages into beautiful, permanent laser-engraved art, custom name boards, and elegant office desk organizers.",
+    "profileImage": "https://images.unsplash.com/photo-1544816155-12df9643f363?w=300",
+    "shopBanner": "https://images.unsplash.com/photo-1461360370896-922624d12aa1?w=1200"
+  },
+  "credentials": {
+    "email": "ananya@elysianwoodworks.in",
+    "password": "ElysianWood2026!"
+  },
+  "products": [
+    {
+      "name": "Engraved Beechwood Photo Frame",
+      "description": "Beautiful natural beechwood tabletop frame, laser-engraved with your custom wording, names, or anniversary wishes. This elegant frame holds a standard 5x7 photo and features a sturdy easel stand and glass protection cover.",
+      "price": 699,
+      "compareAtPrice": 899,
+      "stock": 40,
+      "sku": "EW-FRM-01",
+      "tags": [
+        "wooden frame",
+        "photo frame",
+        "laser engraved",
+        "anniversary gift"
+      ],
+      "features": [
+        "Sustainably sourced natural solid beechwood",
+        "Deep dark-burn laser-engraved lettering",
+        "Dual-orientation easel stand for horizontal/vertical display",
+        "Includes high-clarity protective real glass insert"
+      ],
+      "status": "Active",
+      "deliveryTime": "4-6 business days",
+      "customizationAvailable": true,
+      "slug": "engraved-beechwood-photo-frame",
+      "customizationFields": [
+        {
+          "fieldName": "Name to be engraved",
+          "fieldType": "text",
+          "isRequired": true,
+          "placeholder": "Enter name or short message"
+        },
+        {
+          "fieldName": "Upload Photo",
+          "fieldType": "image",
+          "isRequired": true,
+          "placeholder": "Select photograph to insert"
+        }
+      ],
+      "images": [
+        "/images/products/beechwood_photo_frame.png"
+      ]
+    },
+    {
+      "name": "LED Backlit Wooden Photo Frame",
+      "description": "Premium pine wood tabletop photo frame featuring a built-in warm LED light strip inside. The light diffuses gently behind a high-quality customized acrylic photo print, casting a cozy golden glow. Perfect as a bedside night light.",
+      "price": 1199,
+      "compareAtPrice": 1599,
+      "stock": 20,
+      "sku": "EW-LEDF-02",
+      "tags": [
+        "led frame",
+        "glowing frame",
+        "wooden led",
+        "personalized nightlight"
+      ],
+      "features": [
+        "Solid natural pine wood frame block",
+        "Energy-efficient warm white USB-powered LEDs",
+        "Includes standard USB cable with inline On/Off switch",
+        "Edge-to-edge high definition acrylic photo panel"
+      ],
+      "status": "Active",
+      "deliveryTime": "5-7 business days",
+      "customizationAvailable": true,
+      "slug": "led-backlit-wooden-photo-frame",
+      "customizationFields": [
+        {
+          "fieldName": "Name to be engraved",
+          "fieldType": "text",
+          "isRequired": false,
+          "placeholder": "Enter text for border engraving"
+        },
+        {
+          "fieldName": "Upload Photo",
+          "fieldType": "image",
+          "isRequired": true,
+          "placeholder": "Choose your best photo"
+        }
+      ],
+      "images": [
+        "/images/products/beechwood_photo_frame.png"
+      ]
+    },
+    {
+      "name": "Custom Wooden Family Name Plate",
+      "description": "Weatherproof polished teakwood house name plate designed for front doors or gate entrances. Laser-carved with your family name, titles, and apartment/house number. Finished with dual coats of marine varnish for outdoor protection.",
+      "price": 1499,
+      "compareAtPrice": 1999,
+      "stock": 15,
+      "sku": "EW-NAME-03",
+      "tags": [
+        "wooden nameplate",
+        "door sign",
+        "teak wood nameboard",
+        "house warming gift"
+      ],
+      "features": [
+        "Premium solid natural teakwood board",
+        "Deep 3D laser-routed engraving letters",
+        "UV and moisture resistant outdoor polyurethane finish",
+        "Includes rear keyhole hangers and brass mounting screws"
+      ],
+      "status": "Active",
+      "deliveryTime": "6-8 business days",
+      "customizationAvailable": true,
+      "slug": "custom-wooden-family-name-plate",
+      "customizationFields": [
+        {
+          "fieldName": "Name to be engraved",
+          "fieldType": "text",
+          "isRequired": true,
+          "placeholder": "Enter family names (e.g., The Sharmas)"
+        },
+        {
+          "fieldName": "Engraving text",
+          "fieldType": "text",
+          "isRequired": true,
+          "placeholder": "Enter House/Flat Number"
+        }
+      ],
+      "images": [
+        "/images/products/wooden_name_plate.png"
+      ]
+    },
+    {
+      "name": "Wooden Live Edge Wall Clock",
+      "description": "Artisan wall clock crafted from a solid slice of natural live-edge acacia wood. Features a quiet, non-ticking sweep movement mechanism. Personalized with laser-engraved family initials or monogram at the center.",
+      "price": 1799,
+      "compareAtPrice": 2499,
+      "stock": 10,
+      "sku": "EW-CLCK-04",
+      "tags": [
+        "wooden clock",
+        "live edge clock",
+        "wall decor",
+        "custom wood clock"
+      ],
+      "features": [
+        "Unique natural wood grain slice - no two are identical",
+        "High-torque silent quartz sweep movement (AA battery not incl.)",
+        "Hand-polished with organic beeswax finish",
+        "Engraved roman numerals and center initials"
+      ],
+      "status": "Active",
+      "deliveryTime": "5-7 business days",
+      "customizationAvailable": true,
+      "slug": "wooden-live-edge-wall-clock",
+      "customizationFields": [
+        {
+          "fieldName": "Name to be engraved",
+          "fieldType": "text",
+          "isRequired": true,
+          "placeholder": "Enter Family Initials (e.g. R & A)"
+        }
+      ],
+      "images": [
+        "https://images.unsplash.com/photo-1563861826100-9cb868fdcd1d?w=800"
+      ]
+    },
+    {
+      "name": "Perpetual Wooden Desk Calendar",
+      "description": "An eco-friendly, block-shifting perpetual desk calendar handmade from white pine wood. Features laser-engraved movable blocks for month, day of week, and date digits. Custom engraved with your name on the front stand panel.",
+      "price": 499,
+      "compareAtPrice": 699,
+      "stock": 85,
+      "sku": "EW-CAL-05",
+      "tags": [
+        "wooden calendar",
+        "desk calendar",
+        "office accessory",
+        "custom calendar"
+      ],
+      "features": [
+        "Completely reusable calendar that lasts forever",
+        "Sustainably harvested lightweight pine wood blocks",
+        "Compact size perfect for work desk or study table",
+        "Laser-etched name details on the base frame"
+      ],
+      "status": "Active",
+      "deliveryTime": "3-5 business days",
+      "customizationAvailable": true,
+      "slug": "perpetual-wooden-desk-calendar",
+      "customizationFields": [
+        {
+          "fieldName": "Name to be engraved",
+          "fieldType": "text",
+          "isRequired": true,
+          "placeholder": "Enter name to print on base"
+        }
+      ],
+      "images": [
+        "https://images.unsplash.com/photo-1506784983877-45594efa4cbe?w=800"
+      ]
+    },
+    {
+      "name": "Laser Engraved Wooden Temple Frame",
+      "description": "Exquisite wall-mountable home temple panel featuring a highly detailed laser-etched divine deity silhouette (Lord Ganesha, Radha Krishna, or Shiv Parvati) onto premium maple wood, personalized with family name/prayer details.",
+      "price": 899,
+      "compareAtPrice": 1299,
+      "stock": 30,
+      "sku": "EW-TMP-06",
+      "tags": [
+        "temple frame",
+        "wooden deity",
+        "pooja room decor",
+        "engraved wood temple"
+      ],
+      "features": [
+        "Top-tier multi-layered premium maple veneer panel",
+        "High-density laser engraving with gradient shadows",
+        "Comes with pre-installed wall mount hangers",
+        "Personalized traditional shloka or family name at bottom"
+      ],
+      "status": "Active",
+      "deliveryTime": "4-6 business days",
+      "customizationAvailable": true,
+      "slug": "laser-engraved-wooden-temple-frame",
+      "customizationFields": [
+        {
+          "fieldName": "Name to be engraved",
+          "fieldType": "text",
+          "isRequired": true,
+          "placeholder": "Enter family name (e.g. Sharma Family)"
+        },
+        {
+          "fieldName": "Engraving text",
+          "fieldType": "text",
+          "isRequired": false,
+          "placeholder": "Enter short prayer text or custom message"
+        }
+      ],
+      "images": [
+        "/images/products/beechwood_photo_frame.png"
+      ]
+    },
+    {
+      "name": "Custom Wooden Couple Heart Plaque",
+      "description": "A beautiful tabletop heart-shaped plaque carved from premium solid maple. Laser engraved with interlocking hearts, the couple's names, and their special wedding/anniversary date. Includes a slotted dark walnut wood display stand.",
+      "price": 799,
+      "compareAtPrice": 1099,
+      "stock": 50,
+      "sku": "EW-PLQ-07",
+      "tags": [
+        "wooden plaque",
+        "couple plaque",
+        "heart plaque",
+        "wedding gift"
+      ],
+      "features": [
+        "Premium grade hard maple wood heart plate",
+        "Rich contrasting walnut wood table stand base",
+        "Detailed vector engraving of romantic motifs",
+        "Packaged in a neat craft card box"
+      ],
+      "status": "Active",
+      "deliveryTime": "3-5 business days",
+      "customizationAvailable": true,
+      "slug": "custom-wooden-couple-heart-plaque",
+      "customizationFields": [
+        {
+          "fieldName": "Name to be engraved",
+          "fieldType": "text",
+          "isRequired": true,
+          "placeholder": "Enter couple names (e.g., Amit & Ritu)"
+        },
+        {
+          "fieldName": "Engraving text",
+          "fieldType": "text",
+          "isRequired": true,
+          "placeholder": "Enter anniversary date (e.g., 14th Feb 2024)"
+        }
+      ],
+      "images": [
+        "/images/products/wooden_name_plate.png"
+      ]
+    },
+    {
+      "name": "Personalized Wooden Mobile Stand",
+      "description": "Ergonomic two-piece interlocking desktop stand for smartphones and mini tablets. Crafted from sturdy birch wood, featuring a convenient routing slot for charging cables. Personalized with your initials or a short quote.",
+      "price": 299,
+      "compareAtPrice": 449,
+      "stock": 110,
+      "sku": "EW-MOB-08",
+      "tags": [
+        "mobile stand",
+        "phone holder",
+        "desk stand",
+        "engraved mobile stand"
+      ],
+      "features": [
+        "Sturdy 6mm high-grade birch plywood",
+        "Interlocking flat-pack design for portability",
+        "Wide base slot fits devices with thick cases",
+        "Laser-carved name engraving on the front lip"
+      ],
+      "status": "Active",
+      "deliveryTime": "2-4 business days",
+      "customizationAvailable": true,
+      "slug": "personalized-wooden-mobile-stand",
+      "customizationFields": [
+        {
+          "fieldName": "Name to be engraved",
+          "fieldType": "text",
+          "isRequired": true,
+          "placeholder": "Enter initials or name"
+        }
+      ],
+      "images": [
+        "/images/products/wooden_name_plate.png"
+      ]
+    },
+    {
+      "name": "Wooden Office Desk Organizer Set",
+      "description": "All-in-one desktop organizer hand-crafted from sustainable pine wood. Features slots for writing pens, smartphone, business cards, sticky notes, and paperclips. Personalized with your name or corporate logo on the front face.",
+      "price": 999,
+      "compareAtPrice": 1399,
+      "stock": 25,
+      "sku": "EW-ORG-09",
+      "tags": [
+        "desk organizer",
+        "wooden organizer",
+        "office set",
+        "custom penstand"
+      ],
+      "features": [
+        "Premium solid pine wood blocks structure",
+        "Anti-scratch rubber feet pads on bottom",
+        "Includes dedicated charging cord slot for phone",
+        "Precision laser etching for crisp corporate logos"
+      ],
+      "status": "Active",
+      "deliveryTime": "4-6 business days",
+      "customizationAvailable": true,
+      "slug": "wooden-office-desk-organizer-set",
+      "customizationFields": [
+        {
+          "fieldName": "Name to be engraved",
+          "fieldType": "text",
+          "isRequired": true,
+          "placeholder": "Enter name or company designation"
+        }
+      ],
+      "images": [
+        "/images/products/wooden_name_plate.png"
+      ]
+    },
+    {
+      "name": "Customized Wooden Pen Holder",
+      "description": "Classic square wooden pen stand made of rich steam-beech wood. Finished to a silky smooth feel and coated with wax polish. Customized with laser engraving on one side, perfect for teachers, students, or colleagues.",
+      "price": 249,
+      "compareAtPrice": 349,
+      "stock": 140,
+      "sku": "EW-PNH-10",
+      "tags": [
+        "pen stand",
+        "pencil holder",
+        "desk cup",
+        "personalized pen stand"
+      ],
+      "features": [
+        "Sturdy steam-beech solid wood body",
+        "Velvet lining inside base to protect pen tips",
+        "Spacious 3x3 inch storage cylinder hole",
+        "Laser-carved dark contrast text engraving"
+      ],
+      "status": "Active",
+      "deliveryTime": "3-5 business days",
+      "customizationAvailable": true,
+      "slug": "customized-wooden-pen-holder",
+      "customizationFields": [
+        {
+          "fieldName": "Name to be engraved",
+          "fieldType": "text",
+          "isRequired": true,
+          "placeholder": "Enter name or quote"
+        }
+      ],
+      "images": [
+        "/images/products/wooden_name_plate.png"
+      ]
+    },
+    {
+      "name": "Anniversary Wooden Photo Collage Plaque",
+      "description": "Large MDF wooden panel featuring a customized high-definition sublimation print of a 9-photo grid collage, surrounding a central anniversary message. Glossy surface finish highlights fine photo details. Includes wall mounts.",
+      "price": 1599,
+      "compareAtPrice": 2199,
+      "stock": 15,
+      "sku": "EW-COL-11",
+      "tags": [
+        "photo collage",
+        "wooden collage",
+        "anniversary plaque",
+        "picture collage"
+      ],
+      "features": [
+        "Waterproof and fade-resistant high-gloss print layer",
+        "Thick 9mm medium-density fiberboard base",
+        "Comes with pre-installed wall nails hanging template",
+        "Customized central quote with couple names"
+      ],
+      "status": "Active",
+      "deliveryTime": "5-7 business days",
+      "customizationAvailable": true,
+      "slug": "anniversary-wooden-photo-collage-plaque",
+      "customizationFields": [
+        {
+          "fieldName": "Name to be engraved",
+          "fieldType": "text",
+          "isRequired": true,
+          "placeholder": "Enter couple names and central message"
+        },
+        {
+          "fieldName": "Upload Photo",
+          "fieldType": "image",
+          "isRequired": true,
+          "placeholder": "Select photos to print"
+        }
+      ],
+      "images": [
+        "/images/products/beechwood_photo_frame.png"
+      ]
+    },
+    {
+      "name": "Custom Laser Engraved Wooden Trophy",
+      "description": "A premium shield-shaped solid beechwood trophy mounted on a dark-tinted heavy wooden pedestal base. Customized with your event details, award title, recipient name, and corporate logo. Great for office award ceremonies.",
+      "price": 599,
+      "compareAtPrice": 799,
+      "stock": 60,
+      "sku": "EW-TRP-12",
+      "tags": [
+        "wooden trophy",
+        "custom award",
+        "corporate trophy",
+        "laser award"
+      ],
+      "features": [
+        "Natural beechwood shield and heavy-duty base block",
+        "Deep contrast dual-tone laser engraving graphics",
+        "Optional golden acrylic trim attachments",
+        "Includes protective bubble wrap packaging box"
+      ],
+      "status": "Active",
+      "deliveryTime": "4-6 business days",
+      "customizationAvailable": true,
+      "slug": "custom-laser-engraved-wooden-trophy",
+      "customizationFields": [
+        {
+          "fieldName": "Name to be engraved",
+          "fieldType": "text",
+          "isRequired": true,
+          "placeholder": "Enter awardee name & award description"
+        }
+      ],
+      "images": [
+        "/images/products/product_placeholder.webp"
+      ]
+    },
+    {
+      "name": "Wooden Key Holder for Wall",
+      "description": "Charming pine wood wall-mounted letter and key organizer. Features 5 heavy-duty metal hooks for keys, a small shelf for letters/wallet, and your family name beautifully engraved on the top header board.",
+      "price": 449,
+      "compareAtPrice": 599,
+      "stock": 75,
+      "sku": "EW-KEYH-13",
+      "tags": [
+        "key holder",
+        "wall organizer",
+        "wooden key stand",
+        "home entryway decor"
+      ],
+      "features": [
+        "Solid white pine wood construction with rustic stain",
+        "5 sturdy antique brass alloy key hooks",
+        "Top utility slot for mails, sunglasses, and phones",
+        "Hidden keyhole slots on back for flush wall hanging"
+      ],
+      "status": "Active",
+      "deliveryTime": "3-5 business days",
+      "customizationAvailable": true,
+      "slug": "wooden-key-holder-for-wall",
+      "customizationFields": [
+        {
+          "fieldName": "Name to be engraved",
+          "fieldType": "text",
+          "isRequired": true,
+          "placeholder": "Enter text (e.g. Welcome to The Vermas)"
+        }
+      ],
+      "images": [
+        "/images/products/product_placeholder.webp"
+      ]
+    },
+    {
+      "name": "Personalized Wooden Baby Name Plate",
+      "description": "A cute, colorful custom name plate for baby nurseries or children's bedroom doors. Crafted from layered pine plywood, custom laser-cut with cartoon characters (elephants, clouds, stars) and baby's name & birth details.",
+      "price": 849,
+      "compareAtPrice": 1199,
+      "stock": 35,
+      "sku": "EW-BABY-14",
+      "tags": [
+        "baby nameplate",
+        "nursery decor",
+        "childrens room sign",
+        "baby shower gift"
+      ],
+      "features": [
+        "Multi-layered 3D laser cut plywood design",
+        "Finished with non-toxic, child-safe acrylic paints",
+        "Includes double-sided heavy duty mounting tape",
+        "Custom engraved birth date, weight, and height details"
+      ],
+      "status": "Active",
+      "deliveryTime": "5-7 business days",
+      "customizationAvailable": true,
+      "slug": "personalized-wooden-baby-name-plate",
+      "customizationFields": [
+        {
+          "fieldName": "Name to be engraved",
+          "fieldType": "text",
+          "isRequired": true,
+          "placeholder": "Enter baby's name"
+        },
+        {
+          "fieldName": "Engraving text",
+          "fieldType": "text",
+          "isRequired": false,
+          "placeholder": "Enter birth details (date, weight, time)"
+        }
+      ],
+      "images": [
+        "/images/products/wooden_name_plate.png"
+      ]
+    },
+    {
+      "name": "Engraved Wooden Love Letter Plaque",
+      "description": "Surprise your partner with a permanent wooden love letter. Your handwritten note, poem, or wedding vows are meticulously laser-engraved onto a beautiful sheet of cherry wood veneer, complete with a display stand.",
+      "price": 649,
+      "compareAtPrice": 899,
+      "stock": 40,
+      "sku": "EW-LTR-15",
+      "tags": [
+        "love letter plaque",
+        "wooden letter",
+        "anniversary plaque",
+        "valentine gift"
+      ],
+      "features": [
+        "Fine-grain natural cherry wood veneer sheet",
+        "High-resolution laser transcription of text",
+        "Includes matching cherry wood easel display stand",
+        "Elegant envelope gift box presentation packaging"
+      ],
+      "status": "Active",
+      "deliveryTime": "3-5 business days",
+      "customizationAvailable": true,
+      "slug": "engraved-wooden-love-letter-plaque",
+      "customizationFields": [
+        {
+          "fieldName": "Engraving text",
+          "fieldType": "textarea",
+          "isRequired": true,
+          "placeholder": "Enter your love letter message here (Max 300 words)"
+        }
+      ],
+      "images": [
+        "/images/products/wooden_name_plate.png"
+      ]
+    },
+    {
+      "name": "Handcrafted Wooden Coasters Set of 6",
+      "description": "Set of 6 circular tea/coffee coasters with a matching square storage box holder. Crafted from mango wood and laser engraved with classic mandala patterns, personalized with your family initials in the center.",
+      "price": 399,
+      "compareAtPrice": 599,
+      "stock": 90,
+      "sku": "EW-CST-16",
+      "tags": [
+        "wooden coasters",
+        "coaster set",
+        "dining decor",
+        "custom coasters"
+      ],
+      "features": [
+        "Set of 6 handcrafted seasoned mango wood coasters",
+        "Waterproof clear coat protects coasters from hot cups",
+        "Felt pads underneath prevent dining table scratches",
+        "Central family crest or monogram engraving option"
+      ],
+      "status": "Active",
+      "deliveryTime": "3-4 business days",
+      "customizationAvailable": true,
+      "slug": "handcrafted-wooden-coasters-set-of-6",
+      "customizationFields": [
+        {
+          "fieldName": "Name to be engraved",
+          "fieldType": "text",
+          "isRequired": true,
+          "placeholder": "Enter Family Initial (e.g. S)"
+        }
+      ],
+      "images": [
+        "/images/products/wooden_name_plate.png"
+      ]
+    },
+    {
+      "name": "Custom Wooden Beer Bottle Caddy",
+      "description": "A rustic wooden caddy to carry 6 standard beer bottles, crafted from pine wood. Features a built-in heavy metal bottle opener on the side panel, and your custom text/name engraved on the opposite side.",
+      "price": 1299,
+      "compareAtPrice": 1799,
+      "stock": 18,
+      "sku": "EW-CAD-17",
+      "tags": [
+        "beer caddy",
+        "wooden carrier",
+        "beer opener",
+        "mens custom gift"
+      ],
+      "features": [
+        "Sturdy white pine panels with a dark walnut stain",
+        "Includes cast-iron wall style bottle opener",
+        "Spacious bottle chambers fit craft beers or sodas",
+        "Comfortable round-dowel wood handle grip"
+      ],
+      "status": "Active",
+      "deliveryTime": "4-6 business days",
+      "customizationAvailable": true,
+      "slug": "custom-wooden-beer-bottle-caddy",
+      "customizationFields": [
+        {
+          "fieldName": "Name to be engraved",
+          "fieldType": "text",
+          "isRequired": true,
+          "placeholder": "Enter name or custom quote (e.g. Papa's Brew)"
+        }
+      ],
+      "images": [
+        "/images/products/wooden_name_plate.png"
+      ]
+    },
+    {
+      "name": "Personalized Wooden Jewelry Box",
+      "description": "Elegant storage chest for jewelry, handmade from seasoned mahogany wood. Features a soft velvet fabric lining inside, a small mirrors on the inner lid, and a customized initials monogram laser engraved on the top lid.",
+      "price": 1899,
+      "compareAtPrice": 2499,
+      "stock": 12,
+      "sku": "EW-BOX-18",
+      "tags": [
+        "jewelry box",
+        "wooden chest",
+        "mahogany box",
+        "wedding trunk"
+      ],
+      "features": [
+        "Solid seasoned mahogany wood construction",
+        "Padded royal red velvet compartmental dividers",
+        "High-shine brass hinge joints and latch lock",
+        "Laser-routed script monogram on the lid"
+      ],
+      "status": "Active",
+      "deliveryTime": "5-7 business days",
+      "customizationAvailable": true,
+      "slug": "personalized-wooden-jewelry-box",
+      "customizationFields": [
+        {
+          "fieldName": "Name to be engraved",
+          "fieldType": "text",
+          "isRequired": true,
+          "placeholder": "Enter name or initials"
+        }
+      ],
+      "images": [
+        "/images/products/wooden_name_plate.png"
+      ]
+    },
+    {
+      "name": "Geometric Forest Silhouette Wall Art",
+      "description": "Modern multi-panel wall art featuring a laser-cut forest pine landscape silhouette. Crafted from high-density walnut veneer wood. Adds a beautiful rustic natural vibe to any home living room or hallway.",
+      "price": 1199,
+      "compareAtPrice": 1699,
+      "stock": 25,
+      "sku": "EW-WALL-19",
+      "tags": [
+        "silhouette wall art",
+        "forest panel",
+        "laser cut wood",
+        "wood carving"
+      ],
+      "features": [
+        "Set of 3 vertical rectangular forest silhouette panels",
+        "High quality dark walnut veneer wood sheet",
+        "Precision laser cutout with smooth charcoal edges",
+        "Includes back double sided adhesive tape spacers"
+      ],
+      "status": "Active",
+      "deliveryTime": "4-6 business days",
+      "customizationAvailable": false,
+      "slug": "geometric-forest-silhouette-wall-art",
+      "customizationFields": [],
+      "images": [
+        "/images/products/wooden_name_plate.png"
+      ]
+    },
+    {
+      "name": "Customized Wooden Playing Cards Box",
+      "description": "Handcrafted wooden storage box designed to hold two standard decks of playing cards. Engraved with a classic spades/hearts pattern and your name on the lid. Perfect gift for card game enthusiasts or family game nights.",
+      "price": 349,
+      "compareAtPrice": 499,
+      "stock": 80,
+      "sku": "EW-CARD-20",
+      "tags": [
+        "card box",
+        "playing card holder",
+        "game night box",
+        "personalized game gift"
+      ],
+      "features": [
+        "Made of seasoned rosewood with brass hinges",
+        "Divided double-deck compartment sizing",
+        "Secure lid latch clasp prevents accidental opening",
+        "Laser engraved custom cards emblem on top"
+      ],
+      "status": "Active",
+      "deliveryTime": "3-5 business days",
+      "customizationAvailable": true,
+      "slug": "customized-wooden-playing-cards-box",
+      "customizationFields": [
+        {
+          "fieldName": "Name to be engraved",
+          "fieldType": "text",
+          "isRequired": true,
+          "placeholder": "Enter name (e.g. Rohit's Cards)"
+        }
+      ],
+      "images": [
+        "/images/products/wooden_name_plate.png"
+      ]
+    },
+    {
+      "name": "Wooden Inspirational Quote Block Set",
+      "description": "A mini pine wood tabletop base holder, accompanying 5 double-sided engraved wood cards containing motivational and inspiring quotes. Custom engrave the base holder with your name or corporate dedication.",
+      "price": 449,
+      "compareAtPrice": 599,
+      "stock": 100,
+      "sku": "EW-QT-21",
+      "tags": [
+        "quote block",
+        "desktop standee",
+        "motivational gift",
+        "custom office block"
+      ],
+      "features": [
+        "Includes slotted base holder and 5 wood cards",
+        "10 different pre-engraved daily quotes",
+        "Sturdy pine holder stand block with name engraving",
+        "Compact footprint fits neatly on any small office desk"
+      ],
+      "status": "Active",
+      "deliveryTime": "3-5 business days",
+      "customizationAvailable": true,
+      "slug": "wooden-inspirational-quote-block-set",
+      "customizationFields": [
+        {
+          "fieldName": "Name to be engraved",
+          "fieldType": "text",
+          "isRequired": true,
+          "placeholder": "Enter name for base standee"
+        }
+      ],
+      "images": [
+        "/images/products/wooden_name_plate.png"
+      ]
+    }
+  ]
+}

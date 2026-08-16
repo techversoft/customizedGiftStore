@@ -18,7 +18,14 @@ const defaultCategories = [
 
 const connectDB = async () => {
   try {
-    const conn = await mongoose.connect(process.env.MONGO_URI || 'mongodb://localhost:27017/surprizo');
+    const options = {
+      maxPoolSize: 15,
+      minPoolSize: 2,
+      serverSelectionTimeoutMS: 5000,
+      socketTimeoutMS: 45000,
+      family: 4
+    };
+    const conn = await mongoose.connect(process.env.MONGO_URI || 'mongodb://localhost:27017/evrly', options);
     console.log(`MongoDB Connected: ${conn.connection.host}`);
 
     // Seed if collection count is low

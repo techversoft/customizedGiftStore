@@ -34,9 +34,9 @@ export default function ProfilePage() {
   const [profileName, setProfileName] = useState('');
   const [profileEmail, setProfileEmail] = useState('');
   const [profilePhone, setProfilePhone] = useState('');
-  const [profilePassword, setProfilePassword] = useState('');
   const [profileLoading, setProfileLoading] = useState(false);
   const [profileMessage, setProfileMessage] = useState({ type: '', text: '' });
+  const [showProfileModal, setShowProfileModal] = useState(false);
 
   // Addresses State
   const [addresses, setAddresses] = useState([]);
@@ -125,12 +125,8 @@ export default function ProfilePage() {
     try {
       const payload = {
         name: profileName,
-        email: profileEmail,
-        phoneNumber: profilePhone,
+        email: profileEmail
       };
-      if (profilePassword.trim()) {
-        payload.password = profilePassword;
-      }
 
       const { data } = await api.put('/auth/profile', payload);
 
@@ -139,17 +135,16 @@ export default function ProfilePage() {
         ...session,
         user: {
           ...session.user,
-          name: data.name,
-          email: data.email,
-          phoneNumber: data.phoneNumber
+          name: data.name
         }
       });
 
-      setProfilePassword('');
       setProfileMessage({ type: 'success', text: 'Profile details updated successfully.' });
+      setShowProfileModal(true);
     } catch (err) {
       const msg = err.response?.data?.message || 'Failed to update profile details.';
       setProfileMessage({ type: 'error', text: msg });
+      setShowProfileModal(true);
     } finally {
       setProfileLoading(false);
     }
@@ -254,7 +249,7 @@ export default function ProfilePage() {
         {/* Left Side: Sidebar navigation */}
         <div className="w-full md:w-64 card-custom-system h-fit space-y-6 text-left">
           <div className="text-center space-y-2 border-b border-gray-50 pb-5">
-            <div className="w-16 h-16 rounded-full bg-gradient-to-tr from-pink-500 to-indigo-600 text-white flex items-center justify-center text-xl font-bold mx-auto shadow-md">
+            <div className="w-16 h-16 rounded-full bg-pink-600 text-white flex items-center justify-center text-xl font-bold mx-auto shadow-xs">
               {session?.user?.name?.charAt(0).toUpperCase()}
             </div>
             <div>
@@ -266,8 +261,7 @@ export default function ProfilePage() {
           <nav className="flex flex-col gap-2">
             {[
               { id: 'profile', label: 'My Profile', icon: User },
-              { id: 'addresses', label: 'Saved Addresses', icon: MapPin },
-              { id: 'wishlist', label: 'My Wishlist', icon: Heart }
+              { id: 'addresses', label: 'Saved Addresses', icon: MapPin }
             ].map((tab) => {
               const Icon = tab.icon;
               return (
@@ -276,7 +270,7 @@ export default function ProfilePage() {
                   onClick={() => setActiveTab(tab.id)}
                   className={`flex items-center gap-3 px-4 py-3 rounded-2xl text-xs font-bold transition-all text-left cursor-pointer ${
                     activeTab === tab.id
-                      ? 'bg-gradient-to-r from-pink-500/10 to-indigo-600/5 text-pink-600 shadow-sm border-l-4 border-pink-500'
+                      ? 'bg-pink-50/50 text-pink-650 shadow-xs border-l-4 border-pink-500'
                       : 'text-gray-500 hover:bg-gray-50'
                   }`}
                 >
@@ -298,17 +292,6 @@ export default function ProfilePage() {
                 <h3 className="text-base font-extrabold text-gray-800">Profile Specifications</h3>
                 <p className="text-xs text-gray-400">Keep your personal contact details up to date</p>
               </div>
-
-              {profileMessage.text && (
-                <div className={`p-4 rounded-xl border text-xs font-bold flex items-center gap-2 ${
-                  profileMessage.type === 'success' 
-                    ? 'bg-green-50 border-green-100 text-green-700' 
-                    : 'bg-red-50 border-red-100 text-red-700'
-                }`}>
-                  <CheckCircle className="h-4.5 w-4.5" />
-                  {profileMessage.text}
-                </div>
-              )}
 
               <form onSubmit={handleProfileSubmit} className="space-y-4 max-w-xl">
                 <div className="space-y-1.5">
@@ -332,39 +315,10 @@ export default function ProfilePage() {
                     <Mail className="absolute left-3 top-3 h-4 w-4 text-gray-400" />
                     <input
                       type="email"
-                      required
+                      disabled
                       placeholder="name@example.com"
                       value={profileEmail}
-                      onChange={(e) => setProfileEmail(e.target.value)}
-                      className="w-full pl-10 pr-4 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-xs focus:bg-white focus:outline-none focus:ring-1 focus:ring-pink-500"
-                    />
-                  </div>
-                </div>
-
-                <div className="space-y-1.5">
-                  <label className="text-xs font-bold text-gray-600">Phone Number</label>
-                  <div className="relative">
-                    <Phone className="absolute left-3 top-3 h-4 w-4 text-gray-400" />
-                    <input
-                      type="tel"
-                      placeholder="10-digit number"
-                      value={profilePhone}
-                      onChange={(e) => setProfilePhone(e.target.value)}
-                      className="w-full pl-10 pr-4 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-xs focus:bg-white focus:outline-none focus:ring-1 focus:ring-pink-500"
-                    />
-                  </div>
-                </div>
-
-                <div className="space-y-1.5">
-                  <label className="text-xs font-bold text-gray-600">Update Password (Leave blank to keep current)</label>
-                  <div className="relative">
-                    <Lock className="absolute left-3 top-3 h-4 w-4 text-gray-400" />
-                    <input
-                      type="password"
-                      placeholder="••••••••"
-                      value={profilePassword}
-                      onChange={(e) => setProfilePassword(e.target.value)}
-                      className="w-full pl-10 pr-4 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-xs focus:bg-white focus:outline-none focus:ring-1 focus:ring-pink-500"
+                      className="w-full pl-10 pr-4 py-2.5 bg-gray-100 border border-gray-200 rounded-xl text-xs opacity-60 cursor-not-allowed select-none focus:outline-none"
                     />
                   </div>
                 </div>
@@ -387,6 +341,53 @@ export default function ProfilePage() {
                   )}
                 </button>
               </form>
+
+              {/* Profile Settings Update Modal */}
+              {showProfileModal && (
+                <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/40 backdrop-blur-sm animate-fade-in">
+                  <div className="bg-white rounded-2xl p-5 max-w-xs w-full border border-slate-100 shadow-xl text-center space-y-4 animate-scale-up">
+                    {profileMessage.type === 'success' ? (
+                      <>
+                        <div className="w-12 h-12 bg-emerald-50 rounded-full flex items-center justify-center mx-auto text-emerald-600">
+                          <CheckCircle className="h-6 w-6" />
+                        </div>
+                        <div className="space-y-1">
+                          <h4 className="text-sm font-bold text-slate-800 font-sans">Settings Saved!</h4>
+                          <p className="text-[11px] text-slate-500 leading-relaxed font-semibold">
+                            {profileMessage.text}
+                          </p>
+                        </div>
+                        <button
+                          type="button; submit"
+                          onClick={() => setShowProfileModal(false)}
+                          className="w-full py-2 bg-slate-800 hover:bg-slate-900 text-white rounded-lg text-xs font-bold transition-colors cursor-pointer"
+                        >
+                          Okay
+                        </button>
+                      </>
+                    ) : (
+                      <>
+                        <div className="w-12 h-12 bg-red-50 rounded-full flex items-center justify-center mx-auto text-red-500">
+                          <X className="h-6 w-6" />
+                        </div>
+                        <div className="space-y-1">
+                          <h4 className="text-sm font-bold text-slate-800 font-sans">Update Failed</h4>
+                          <p className="text-[11px] text-slate-500 leading-relaxed font-semibold font-sans">
+                            {profileMessage.text}
+                          </p>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={() => setShowProfileModal(false)}
+                          className="w-full py-2 bg-red-600 hover:bg-red-700 text-white rounded-lg text-xs font-bold transition-colors cursor-pointer"
+                        >
+                          Try Again
+                        </button>
+                      </>
+                    )}
+                  </div>
+                </div>
+              )}
             </div>
           )}
 
@@ -470,63 +471,7 @@ export default function ProfilePage() {
             </div>
           )}
 
-          {/* Tab 3: Wishlist */}
-          {activeTab === 'wishlist' && (
-            <div className="space-y-6">
-              <div className="border-b border-gray-50 pb-3">
-                <h3 className="text-base font-extrabold text-gray-800">My Wishlist</h3>
-                <p className="text-xs text-gray-400">Items you have saved to buy later</p>
-              </div>
 
-              {wishlistLoading ? (
-                <div className="py-12 flex justify-center items-center">
-                  <Loader2 className="h-7 w-7 animate-spin text-pink-500" />
-                </div>
-              ) : wishlist.length === 0 ? (
-                <div className="p-12 text-center text-xs text-gray-400 italic">
-                  Your wishlist is empty. Add items from the shop pages!
-                </div>
-              ) : (
-                <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
-                  {wishlist.map((prod) => (
-                    <div 
-                      key={prod._id} 
-                      className="bg-white border border-gray-100 hover:border-pink-200/50 rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-all flex flex-col group relative"
-                    >
-                      {/* Image */}
-                      <Link href={`/products/${prod.slug}`} className="block aspect-square relative bg-gray-50 overflow-hidden">
-                        <img 
-                          src={prod.images?.[0]} 
-                          alt={prod.name} 
-                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                        />
-                      </Link>
-
-                      {/* Detail */}
-                      <div className="p-3 flex-grow flex flex-col justify-between space-y-2">
-                        <Link 
-                          href={`/products/${prod.slug}`}
-                          className="text-xs font-bold text-gray-800 hover:text-pink-600 transition-colors line-clamp-1 block"
-                        >
-                          {prod.name}
-                        </Link>
-                        <div className="flex justify-between items-baseline">
-                          <span className="text-xs font-extrabold text-pink-600">{formatPrice(prod.price)}</span>
-                          <button
-                            onClick={() => handleRemoveWishlist(prod._id)}
-                            className="text-gray-400 hover:text-red-500 cursor-pointer p-1"
-                            title="Remove from wishlist"
-                          >
-                            <Trash2 className="h-4 w-4" />
-                          </button>
-                        </div>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              )}
-            </div>
-          )}
 
         </div>
 
@@ -646,9 +591,9 @@ export default function ProfilePage() {
                 >
                   Cancel
                 </button>
-                <button
+                 <button
                   type="submit"
-                  className="px-5 py-2 bg-gradient-to-r from-pink-500 to-indigo-600 text-white rounded-xl text-xs font-bold cursor-pointer shadow-md"
+                  className="px-5 py-2 bg-pink-600 hover:bg-pink-700 text-white rounded-xl text-xs font-bold cursor-pointer shadow-xs transition-colors"
                 >
                   Save Address
                 </button>

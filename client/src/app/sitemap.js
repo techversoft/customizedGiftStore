@@ -7,12 +7,7 @@ export default async function sitemap() {
   // Core static pages
   const staticRoutes = [
     '',
-    '/login',
-    '/register',
     '/products',
-    '/cart',
-    '/checkout',
-    '/orders',
     '/about',
     '/contact',
     '/privacy',

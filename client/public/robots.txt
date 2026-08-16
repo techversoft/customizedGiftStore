@@ -1,0 +1,21 @@
+# Evrly Robots.txt - Guided Indexing Rules
+User-agent: *
+Allow: /
+Allow: /products/
+Allow: /categories/
+Allow: /seller/store/
+
+# Block authentication, private, and transactional areas
+Disallow: /admin/
+Disallow: /seller/
+Disallow: /dashboard/
+Disallow: /cart
+Disallow: /checkout
+Disallow: /login
+Disallow: /signup
+Disallow: /api/
+Disallow: /api/auth/
+Disallow: /session-lock
+
+# Sitemap Location
+Sitemap: https://www.evrly.com/sitemap.xml

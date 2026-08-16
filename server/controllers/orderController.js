@@ -10,44 +10,72 @@ import { createRazorpayOrder, verifyRazorpaySignature } from '../services/razorp
 // @route   POST /api/orders
 // @access  Private
 export const createOrder = async (req, res) => {
-  const { shippingAddress, paymentMethod } = req.body;
+  const { shippingAddress, paymentMethod, items } = req.body;
 
   try {
-    // 1. Get user cart
-    const cart = await Cart.findOne({ user: req.user._id }).populate({
-      path: 'items.product',
-      select: 'name price images seller stock customizationFields'
-    });
-
-    if (!cart || cart.items.length === 0) {
-      return res.status(400).json({ message: 'Your cart is empty' });
-    }
-
-    // 2. Map cart items to order items and calculate total
     let totalAmount = 0;
     const orderItems = [];
 
-    for (const cartItem of cart.items) {
-      const product = cartItem.product;
-      
-      // Stock validation
-      if (product.stock < cartItem.quantity) {
-        return res.status(400).json({ message: `Insufficient stock for product: ${product.name}` });
+    // If direct checkout items are passed, use them. Otherwise read from user cart
+    if (items && items.length > 0) {
+      for (const item of items) {
+        const product = await Product.findById(item.product);
+        if (!product) {
+          return res.status(404).json({ message: `Product not found: ${item.product}` });
+        }
+        if (product.stock < item.quantity) {
+          return res.status(400).json({ message: `Insufficient stock for product: ${product.name}` });
+        }
+        const itemTotal = product.price * item.quantity;
+        totalAmount += itemTotal;
+
+        orderItems.push({
+          product: product._id,
+          seller: product.seller,
+          name: product.name,
+          price: product.price,
+          quantity: item.quantity,
+          images: product.images,
+          customizationValues: item.customizationValues,
+          orderStatus: 'pending_payment',
+          statusHistory: [{ status: 'pending_payment', timestamp: new Date() }],
+        });
+      }
+    } else {
+      // 1. Get user cart
+      const cart = await Cart.findOne({ user: req.user._id }).populate({
+        path: 'items.product',
+        select: 'name price images seller stock customizationFields'
+      });
+
+      if (!cart || cart.items.length === 0) {
+        return res.status(400).json({ message: 'Your cart is empty' });
       }
 
-      const itemTotal = product.price * cartItem.quantity;
-      totalAmount += itemTotal;
+      // 2. Map cart items to order items and calculate total
+      for (const cartItem of cart.items) {
+        const product = cartItem.product;
+        
+        // Stock validation
+        if (product.stock < cartItem.quantity) {
+          return res.status(400).json({ message: `Insufficient stock for product: ${product.name}` });
+        }
 
-      orderItems.push({
-        product: product._id,
-        seller: product.seller,
-        name: product.name,
-        price: product.price,
-        quantity: cartItem.quantity,
-        images: product.images,
-        customizationValues: cartItem.customizationValues,
-        orderStatus: 'pending_payment',
-      });
+        const itemTotal = product.price * cartItem.quantity;
+        totalAmount += itemTotal;
+
+        orderItems.push({
+          product: product._id,
+          seller: product.seller,
+          name: product.name,
+          price: product.price,
+          quantity: cartItem.quantity,
+          images: product.images,
+          customizationValues: cartItem.customizationValues,
+          orderStatus: 'pending_payment',
+          statusHistory: [{ status: 'pending_payment', timestamp: new Date() }],
+        });
+      }
     }
 
     const shippingPrice = totalAmount > 500 ? 0 : 50; // Free shipping above 500 INR
@@ -99,6 +127,9 @@ export const createOrder = async (req, res) => {
     if (order.paymentMethod === 'cod') {
       for (const item of createdOrder.items) {
         item.orderStatus = 'processing';
+        if (!item.statusHistory) item.statusHistory = [];
+        item.statusHistory.push({ status: 'paid', timestamp: new Date() });
+        item.statusHistory.push({ status: 'processing', timestamp: new Date() });
         
         // 1. Decrement stock
         await Product.findByIdAndUpdate(item.product, {
@@ -171,6 +202,9 @@ export const verifyPayment = async (req, res) => {
       // Set items status to processing and adjust product stock/seller earnings
       for (const item of order.items) {
         item.orderStatus = 'processing';
+        if (!item.statusHistory) item.statusHistory = [];
+        item.statusHistory.push({ status: 'paid', timestamp: new Date() });
+        item.statusHistory.push({ status: 'processing', timestamp: new Date() });
         
         // 1. Decrement product stock
         await Product.findByIdAndUpdate(item.product, {
@@ -289,6 +323,8 @@ export const cancelOrderItem = async (req, res) => {
 
     const oldStatus = item.orderStatus;
     item.orderStatus = 'cancelled';
+    if (!item.statusHistory) item.statusHistory = [];
+    item.statusHistory.push({ status: 'cancelled', timestamp: new Date() });
 
     // Increment product stock
     await Product.findByIdAndUpdate(item.product, {
@@ -356,6 +392,8 @@ export const returnOrderItem = async (req, res) => {
     }
 
     item.orderStatus = 'returned';
+    if (!item.statusHistory) item.statusHistory = [];
+    item.statusHistory.push({ status: 'returned', timestamp: new Date() });
     await order.save();
 
     res.json({ message: 'Return requested successfully', order });

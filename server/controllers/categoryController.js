@@ -1,11 +1,19 @@
 import Category from '../models/Category.js';
+import cacheService from '../services/cacheService.js';
 
 // @desc    Get all categories
 // @route   GET /api/categories
 // @access  Public
 export const getCategories = async (req, res) => {
   try {
+    const cacheKey = 'categories_list';
+    const cachedCategories = cacheService.get(cacheKey);
+    if (cachedCategories) {
+      return res.json(cachedCategories);
+    }
+
     const categories = await Category.find({});
+    cacheService.set(cacheKey, categories, 60);
     res.json(categories);
   } catch (error) {
     res.status(500).json({ message: error.message });

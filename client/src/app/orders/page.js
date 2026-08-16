@@ -69,128 +69,107 @@ export default function MyOrdersPage() {
   }
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+    <div className="max-w-7xl mx-auto px-0 sm:px-6 lg:px-8 py-6 space-y-6">
       
       {/* Title Header */}
-      <div className="border-b border-slate-200 pb-4 text-left">
+      <div className="border-b border-slate-200 pb-4 text-left px-4 sm:px-0">
         <h1 className="text-lg sm:text-xl font-extrabold text-slate-800">
           My Gifting Orders
         </h1>
-        <p className="text-xs text-slate-400 mt-0.5">
+        <p className="hidden sm:block text-xs text-slate-500 mt-0.5">
           View shipment status, customize settings, and inspect your order receipt details
         </p>
       </div>
 
-      <div className="space-y-6">
+      <div className="space-y-4 sm:space-y-6">
         {orders.map((order) => {
+          const estDelivery = new Date(new Date(order.createdAt).getTime() + 5 * 24 * 60 * 60 * 1000);
+          const isDelivered = order.status === 'delivered';
+          const hasMultipleItems = order.items.length > 1;
+
           return (
-            <div 
+            <Link
+              href={`/orders/${order._id}`}
               key={order._id}
-              className="bg-white border border-slate-200 rounded-xl overflow-hidden shadow-xs transition-shadow hover:shadow-sm"
+              className="group bg-white border-y border-x-0 sm:border border-slate-200 sm:rounded-xl overflow-hidden hover:shadow-md transition-all flex flex-row items-center relative text-left select-none cursor-pointer w-full p-3 sm:p-5 gap-3 sm:gap-5"
             >
-              {/* Order Header Summary Strip (Amazon/Meesho Style) */}
-              <div className="bg-slate-50 border-b border-slate-200 px-4 py-3 sm:px-5 sm:py-3.5 flex flex-wrap items-center justify-between gap-4 text-xs font-bold text-slate-500 text-left">
-                <div className="flex gap-6 flex-wrap">
-                  <div>
-                    <p className="text-[10px] text-slate-400 uppercase tracking-wide">Order Placed</p>
-                    <p className="text-slate-700 mt-0.5 font-bold">{formatDate(order.createdAt)}</p>
-                  </div>
-                  <div>
-                    <p className="text-[10px] text-slate-400 uppercase tracking-wide">Total Amount</p>
-                    <p className="text-slate-800 mt-0.5 font-extrabold">{formatPrice(order.totalAmount)}</p>
-                  </div>
-                  <div>
-                    <p className="text-[10px] text-slate-400 uppercase tracking-wide">Ship To</p>
-                    <p className="text-slate-700 mt-0.5 font-bold truncate max-w-[150px]" title={order.shippingAddress?.street}>
-                      {order.shippingAddress?.name || 'Customer'}
-                    </p>
-                  </div>
-                  <div>
-                    <p className="text-[10px] text-slate-400 uppercase tracking-wide">Payment Status</p>
-                    <span className={`inline-block mt-0.5 px-2 py-0.5 text-[9.5px] font-extrabold rounded ${
-                      order.paymentStatus === 'paid' 
-                        ? 'bg-green-50 text-green-700 border border-green-100' 
-                        : 'bg-amber-50 text-amber-700 border border-amber-100'
-                    }`}>
-                      {order.paymentStatus === 'paid' ? 'Paid' : 'Pending'}
+              {/* Left Image: Inset with slight padding */}
+              <div className="shrink-0 bg-white">
+                <div className="w-20 h-20 sm:w-28 sm:h-28 rounded-lg overflow-hidden border border-slate-200 bg-slate-50 relative shrink-0">
+                  <img 
+                    src={order.items[0]?.images?.[0] || '/images/products/corporate_gift_set.png'} 
+                    alt={order.items[0]?.name}
+                    className="w-full h-full object-cover group-hover:scale-103 transition-transform duration-500" 
+                  />
+                </div>
+              </div>
+
+              {/* Card Details Column */}
+              <div className="flex flex-col justify-between flex-1 gap-1 min-w-0">
+                <div className="space-y-1.5 text-left">
+                  {/* Delivery Estimate Status */}
+                  <div className="flex items-center gap-1.5 text-[10px] uppercase tracking-wider font-extrabold">
+                    <span className={`w-1.5 h-1.5 rounded-full ${isDelivered ? 'bg-emerald-500' : 'bg-pink-500 animate-pulse'}`} />
+                    <span className={isDelivered ? 'text-emerald-600' : 'text-pink-600'}>
+                      {isDelivered ? 'Delivered' : 'Arriving'}
                     </span>
                   </div>
+
+                  {/* Delivery Estimate Date */}
+                  <p className="text-slate-500 font-bold text-[10.5px] leading-none">
+                    {new Date(isDelivered ? order.updatedAt : estDelivery).toLocaleDateString('en-IN', { weekday: 'short', day: '2-digit', month: 'long', year: 'numeric' })}
+                  </p>
+
+                  {/* Title / Name */}
+                  <h4 className="text-xs sm:text-sm font-bold text-slate-800 truncate pr-4 leading-snug pt-0.5">
+                    {order.items[0]?.name}
+                    {hasMultipleItems && (
+                      <span className="text-[10px] sm:text-xs text-slate-500 font-semibold ml-1.5">
+                        + {order.items.length - 1} more item{order.items.length > 2 ? 's' : ''}
+                      </span>
+                    )}
+                  </h4>
+
+                  {/* Date - For Mobile: Shows inline under title, For Desktop: Handled in metadata row */}
+                  <p className="text-[10.5px] text-slate-500 font-semibold sm:hidden">
+                    Ordered: {formatDate(order.createdAt)}
+                  </p>
+
+                  {/* Desktop Only: Qty & Price info */}
+                  <div className="hidden sm:flex flex-wrap items-center gap-x-4 gap-y-1 pt-0.5 text-[10.5px]">
+                    <div className="flex items-center gap-1.5">
+                      <span className="uppercase text-[9px] text-slate-500 font-extrabold tracking-wider leading-none">Quantity:</span>
+                      <span className="font-bold text-slate-700 leading-none">{order.items[0]?.quantity}</span>
+                    </div>
+                    <div className="flex items-center gap-1.5">
+                      <span className="uppercase text-[9px] text-slate-500 font-extrabold tracking-wider leading-none">Unit Price:</span>
+                      <span className="font-bold text-slate-700 leading-none">{formatPrice(order.items[0]?.price)}</span>
+                    </div>
+                  </div>
                 </div>
-                
-                <div className="text-left sm:text-right">
-                  <p className="text-[10px] text-slate-400 uppercase tracking-wide">Receipt ID: {order._id.substring(12).toUpperCase()}</p>
-                  <div className="mt-0.5 flex gap-2 justify-start sm:justify-end text-slate-400">
-                    <Link href={`/orders/${order._id}`} className="text-pink-500 hover:text-pink-650 hover:underline">
-                      Track Package
-                    </Link>
-                    <span>•</span>
-                    <span className="capitalize">{order.paymentMethod}</span>
+
+                {/* Desktop Only: Footer Metadata row */}
+                <div className="hidden sm:flex flex-wrap items-center gap-x-5 gap-y-2 text-[11px] border-t border-slate-200 pt-3 mt-2">
+                  <div className="flex gap-1.5 items-center">
+                    <span className="uppercase text-[9px] text-slate-500 font-extrabold tracking-wider leading-none">Ordered on:</span>
+                    <span className="font-bold text-slate-700 leading-none">{formatDate(order.createdAt)}</span>
+                  </div>
+                  <div className="flex gap-1.5 items-center">
+                    <span className="uppercase text-[9px] text-slate-500 font-extrabold tracking-wider leading-none">Total Amount:</span>
+                    <span className="font-bold text-slate-800 leading-none">{formatPrice(order.totalAmount)}</span>
+                  </div>
+                  <div className="flex gap-1.5 items-center">
+                    <span className="uppercase text-[9px] text-slate-500 font-extrabold tracking-wider leading-none">Payment:</span>
+                    <span className="uppercase text-[9.5px] font-bold text-slate-600 bg-slate-50 border border-slate-200 px-1.5 py-0.5 rounded leading-none flex items-center justify-center">{order.paymentMethod}</span>
                   </div>
                 </div>
               </div>
 
-              {/* Order Items Body */}
-              <div className="p-4 sm:p-5 space-y-5 text-left bg-white">
-                {order.items.map((item, idx) => (
-                  <div 
-                    key={idx} 
-                    className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-slate-100 last:border-b-0 pb-4 last:pb-0"
-                  >
-                    <div className="flex gap-4 items-start">
-                      <div className="w-16 h-16 rounded-lg overflow-hidden border border-slate-200 bg-slate-50 flex-shrink-0">
-                        <img 
-                          src={item.images?.[0] || 'https://images.unsplash.com/photo-1549465220-1a8b9238cd48?w=800'} 
-                          alt={item.name} 
-                          className="w-full h-full object-cover" 
-                        />
-                      </div>
-                      
-                      <div className="space-y-1">
-                        <h4 className="text-xs sm:text-sm font-bold text-slate-800 line-clamp-1 hover:text-pink-600 transition-colors">
-                          <Link href={`/products/${item.slug || ''}`}>
-                            {item.name}
-                          </Link>
-                        </h4>
-                        <p className="text-[11px] text-slate-450 font-bold">
-                          Quantity: {item.quantity} • Unit Price: {formatPrice(item.price)}
-                        </p>
-                        
-                        {/* Personalization items inline */}
-                        {item.customizationValues?.length > 0 && (
-                          <div className="mt-1.5 text-[10px] bg-slate-50 border border-slate-200/80 p-2 rounded-lg inline-block">
-                            <span className="font-extrabold text-indigo-600 uppercase tracking-wider text-[8.5px] block">
-                              Personalization Inputs
-                            </span>
-                            {item.customizationValues.map((cv, cvIdx) => (
-                              <div key={cvIdx} className="mt-0.5 text-slate-600 font-semibold">
-                                <span className="text-slate-400">{cv.fieldName}:</span> {cv.value}
-                              </div>
-                            ))}
-                          </div>
-                        )}
-                      </div>
-                    </div>
-                    
-                    {/* Action Panel */}
-                    <div className="flex sm:flex-col gap-2 shrink-0 self-start sm:self-auto">
-                      <Link
-                        href={`/orders/${order._id}`}
-                        className="flex-1 sm:flex-none px-4 py-2 bg-pink-500 hover:bg-pink-600 text-white rounded-lg text-xs font-bold text-center transition-colors shadow-xs"
-                      >
-                        Track Package
-                      </Link>
-                      <Link
-                        href={`/products/${item.slug || ''}`}
-                        className="flex-1 sm:flex-none px-4 py-2 border border-slate-200 hover:bg-slate-50 text-slate-700 rounded-lg text-xs font-bold text-center transition-colors"
-                      >
-                        Write Review
-                      </Link>
-                    </div>
-                  </div>
-                ))}
+              {/* Right Arrow */}
+              <div className="flex items-center justify-center text-slate-400 group-hover:text-pink-600 group-hover:translate-x-1 transition-all shrink-0 ml-auto pl-1">
+                <ChevronRight className="h-5 w-5" />
               </div>
-
-            </div>
+            </Link>
           );
         })}
       </div>

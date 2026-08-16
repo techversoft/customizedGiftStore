@@ -9,114 +9,22 @@ import sendEmail from '../utils/sendEmail.js';
 // @route   POST /api/auth/register
 // @access  Public
 export const registerUser = async (req, res) => {
-  let { name, email, password, role, shopName, shopDescription } = req.body;
-
-  // Input Validation
-  if (!name || !email || !password) {
-    return res.status(400).json({ message: 'Name, email, and password are required.' });
-  }
-
-  // Trimming & Sanitization
-  name = name.trim();
-  email = email.trim().toLowerCase();
-  if (shopName) shopName = shopName.trim();
-  if (shopDescription) shopDescription = shopDescription.trim();
-
-  // Validate Email Regex
-  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-  if (!emailRegex.test(email)) {
-    return res.status(400).json({ message: 'Please enter a valid email address.' });
-  }
-
-  // Enforce password length
-  if (password.length < 6) {
-    return res.status(400).json({ message: 'Password must be at least 6 characters long.' });
-  }
-
-  try {
-    const userExists = await User.findOne({ email });
-
-    if (userExists) {
-      return res.status(400).json({ message: 'User already exists' });
-    }
-
-    // Determine role (default to customer if invalid, restrict admin register)
-    const userRole = ['customer', 'seller'].includes(role) ? role : 'customer';
-
-    // Create user
-    const user = await User.create({
-      name,
-      email,
-      password,
-      role: userRole,
-    });
-
-    if (user) {
-      // If seller, create a SellerProfile
-      if (user.role === 'seller') {
-        if (!shopName) {
-          // Delete user if shop name is not provided
-          await User.findByIdAndDelete(user._id);
-          return res.status(400).json({ message: 'Shop name is required for seller registration' });
-        }
-
-        // Verify shop name unique
-        const shopExists = await SellerProfile.findOne({ shopName });
-        if (shopExists) {
-          await User.findByIdAndDelete(user._id);
-          return res.status(400).json({ message: 'Shop name is already taken' });
-        }
-
-        await SellerProfile.create({
-          user: user._id,
-          shopName,
-          shopDescription: shopDescription || '',
-          isApproved: false, // Requires Admin approval
-        });
-      }
-
-      // Initialize empty Cart for the user
-      await Cart.create({ user: user._id, items: [] });
-
-      res.status(201).json({
-        _id: user._id,
-        name: user.name,
-        email: user.email,
-        role: user.role,
-        phoneNumber: user.phoneNumber || '',
-        isVerified: user.isVerified,
-        token: generateToken(user._id),
-      });
-    } else {
-      res.status(400).json({ message: 'Invalid user data' });
-    }
-  } catch (error) {
-    console.error(error);
-    res.status(500).json({ message: error.message });
-  }
+  return res.status(400).json({ message: 'Email/password registration is disabled. Please continue with Google.' });
 };
 
-// @desc    Auth user & get token
+// @desc    Auth user & get token (Restricted to Admin for credentials login)
 // @route   POST /api/auth/login
 // @access  Public
 export const authUser = async (req, res) => {
-  let { email, password } = req.body;
-
-  if (!email || !password) {
-    return res.status(400).json({ message: 'Email and password are required.' });
-  }
-
-  email = email.trim().toLowerCase();
+  const { email, password } = req.body;
 
   try {
     const user = await User.findOne({ email });
 
     if (user && (await user.matchPassword(password))) {
-      // If seller, check if they have a profile
-      let sellerApproved = false;
-      if (user.role === 'seller') {
-        const profile = await SellerProfile.findOne({ user: user._id });
-        sellerApproved = profile ? profile.isApproved : false;
+      // Only permit admin role login via credentials to prevent customer/seller breach
+      if (user.role !== 'admin') {
+        return res.status(403).json({ message: 'Access denied: Administrator role required.' });
       }
 
       res.json({
@@ -124,17 +32,15 @@ export const authUser = async (req, res) => {
         name: user.name,
         email: user.email,
         role: user.role,
-        phoneNumber: user.phoneNumber || '',
-        isVerified: user.isVerified,
-        sellerApproved,
         token: generateToken(user._id),
+        phoneNumber: user.phoneNumber,
       });
     } else {
-      res.status(401).json({ message: 'Invalid email or password' });
+      res.status(401).json({ message: 'Invalid email or password.' });
     }
   } catch (error) {
-    console.error(error);
-    res.status(500).json({ message: error.message });
+    console.error('Credentials login error:', error);
+    res.status(500).json({ message: 'Server error during login.' });
   }
 };
 
@@ -148,12 +54,12 @@ export const googleLogin = async (req, res) => {
     let user = await User.findOne({ email });
 
     if (!user) {
-      // Create user with a random secure password since they log in via Google
-      const randomPassword = Math.random().toString(36).substring(2, 15) + Math.random().toString(36).substring(2, 15);
+      // Use pre-hashed password placeholder to avoid CPU-bound bcrypt hashing during Google OAuth logins
+      const PRE_HASHED_PASSWORD = '$2a$10$L.wV0xXyFq7d2r.JkF1nEe2hC4i.6U0tOQyvK5rW/Ue1z4z8.gO.W';
       user = await User.create({
         name,
         email,
-        password: randomPassword,
+        password: PRE_HASHED_PASSWORD,
         role: 'customer', // Google signup default is customer
         isVerified: true,
       });
@@ -462,98 +368,41 @@ export const removeFromWishlist = async (req, res) => {
 // @route   POST /api/auth/forgot-password
 // @access  Public
 export const forgotPassword = async (req, res) => {
-  const { email } = req.body;
-  try {
-    const user = await User.findOne({ email: email.trim().toLowerCase() });
-    if (!user) {
-      return res.status(404).json({ message: 'There is no user registered with that email address.' });
-    }
-
-    // Generate token
-    const resetToken = crypto.randomBytes(20).toString('hex');
-
-    // Hash token and set to resetPasswordToken field
-    user.resetPasswordToken = crypto
-      .createHash('sha256')
-      .update(resetToken)
-      .digest('hex');
-
-    // Set expire (10 minutes)
-    user.resetPasswordExpire = Date.now() + 10 * 60 * 1000;
-
-    await user.save({ validateBeforeSave: false });
-
-    // Create reset url
-    const frontendUrl = process.env.FRONTEND_URL || 'http://localhost:3000';
-    const resetUrl = `${frontendUrl}/reset-password?token=${resetToken}`;
-
-    const htmlMessage = `
-      <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; border: 1px solid #f0f0f0; border-radius: 8px;">
-        <h2 style="color: #ec4899; text-align: center;">Evrly Password Reset</h2>
-        <p>Hello ${user.name},</p>
-        <p>You requested a password reset for your account. Please click the button below to set a new password. This link is valid for 10 minutes:</p>
-        <div style="text-align: center; margin: 25px 0;">
-          <a href="${resetUrl}" style="background-color: #ec4899; color: white; padding: 12px 24px; text-decoration: none; font-weight: bold; border-radius: 8px; display: inline-block;">
-            Reset Password
-          </a>
-        </div>
-        <p>If you did not request this, please ignore this email and your password will remain unchanged.</p>
-        <hr style="border: none; border-top: 1px solid #eee; margin: 20px 0;" />
-        <p style="font-size: 10px; color: #888;">This is an automated notification. Please do not reply directly to this mail.</p>
-      </div>
-    `;
-
-    try {
-      await sendEmail({
-        email: user.email,
-        subject: 'Evrly Password Reset Request',
-        html: htmlMessage,
-      });
-
-      res.status(200).json({ message: 'Password reset link sent to your email.' });
-    } catch (err) {
-      user.resetPasswordToken = undefined;
-      user.resetPasswordExpire = undefined;
-      await user.save({ validateBeforeSave: false });
-
-      console.error('Nodemailer send email failure:', err);
-      return res.status(500).json({ message: 'Email could not be sent. Please check SMTP app credentials.' });
-    }
-  } catch (error) {
-    res.status(500).json({ message: error.message });
-  }
+  return res.status(400).json({ message: 'Password reset is disabled. Please log in with Google.' });
 };
 
 // @desc    Reset Password - Commit new password
 // @route   POST /api/auth/reset-password/:token
 // @access  Public
 export const resetPassword = async (req, res) => {
-  const { password } = req.body;
+  return res.status(400).json({ message: 'Password reset is disabled. Please log in with Google.' });
+};
+
+// @desc    Check seller email status (Customer, Seller, or New)
+// @route   GET /api/auth/check-seller-email
+// @access  Public
+export const checkSellerEmail = async (req, res) => {
   try {
-    // Hash token
-    const resetPasswordToken = crypto
-      .createHash('sha256')
-      .update(req.params.token)
-      .digest('hex');
-
-    const user = await User.findOne({
-      resetPasswordToken,
-      resetPasswordExpire: { $gt: Date.now() },
-    });
-
-    if (!user) {
-      return res.status(400).json({ message: 'Invalid or expired password reset token.' });
+    const { email } = req.query;
+    if (!email) {
+      return res.status(400).json({ message: 'Email query parameter is required.' });
     }
 
-    // Set new password (will be hashed automatically by userSchema pre-save hook)
-    user.password = password;
-    user.resetPasswordToken = undefined;
-    user.resetPasswordExpire = undefined;
+    const user = await User.findOne({ email: email.toLowerCase().trim() });
+    if (!user) {
+      return res.json({ status: 'new', message: 'Email is available. Please register as a new seller.' });
+    }
 
-    await user.save();
+    if (user.role === 'seller' || user.role === 'admin') {
+      return res.json({ status: 'seller', message: 'This email is already registered as a Seller. Please sign in.' });
+    }
 
-    res.status(200).json({ message: 'Password reset successfully. You can now log in.' });
+    return res.json({
+      status: 'customer',
+      message: 'This email is registered as a Customer. Please fill out your Shop details to register as a Seller.',
+    });
   } catch (error) {
-    res.status(500).json({ message: error.message });
+    console.error('Error checking seller email:', error);
+    return res.status(500).json({ message: 'Server error checking email.' });
   }
 };

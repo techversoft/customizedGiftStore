@@ -19,6 +19,40 @@ function ProductCatalogContent() {
   const [totalProducts, setTotalProducts] = useState(0);
   const [sortBy, setSortBy] = useState('newest');
   const [showMobileFilters, setShowMobileFilters] = useState(false);
+  const [categories, setCategories] = useState([]);
+  const [visibleCount, setVisibleCount] = useState(12);
+
+  // Reset visible count when new products load
+  useEffect(() => {
+    setVisibleCount(12);
+  }, [products]);
+
+  // Scroll listener to lazy render items in the catalog grid
+  useEffect(() => {
+    const handleScroll = () => {
+      if (
+        window.innerHeight + window.scrollY >=
+        document.documentElement.scrollHeight - 800
+      ) {
+        setVisibleCount((prev) => Math.min(prev + 12, products.length));
+      }
+    };
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, [products]);
+
+  // Fetch categories once to prevent redundant API reloading in drawers/popups
+  useEffect(() => {
+    const fetchCategories = async () => {
+      try {
+        const { data } = await api.getCached('/categories');
+        setCategories(data || []);
+      } catch (error) {
+        console.error('Error fetching categories static list:', error);
+      }
+    };
+    fetchCategories();
+  }, []);
 
   // Read search queries and fetch
   const fetchFilteredProducts = async () => {
@@ -109,9 +143,9 @@ function ProductCatalogContent() {
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
 
       {/* Title Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between border-b border-gray-100 pb-5 gap-4">
+      <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
         <div>
-          <h1 className="text-xl sm:text-2xl font-black text-slate-800 flex items-center gap-2">
+          <h1 className="text-[17px] xs:text-lg sm:text-2xl font-black text-slate-800 flex items-center gap-2">
             Explore Personalized Gifts
           </h1>
           <p className="text-xs text-slate-400 mt-1">
@@ -120,7 +154,7 @@ function ProductCatalogContent() {
         </div>
 
         {/* Sorting Dropdown & Mobile Filter Button */}
-        <div className="flex items-center gap-2.5 self-end sm:self-auto">
+        <div className="flex items-center justify-between w-full md:w-auto gap-2.5 self-stretch md:self-auto">
 
           {/* Mobile Filter Trigger */}
           <button
@@ -152,11 +186,11 @@ function ProductCatalogContent() {
       </div>
 
       {/* Main Layout Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-4 gap-6 pt-6">
+      <div className="grid grid-cols-1 md:grid-cols-4 gap-6 pt-3">
 
         {/* Desktop Sidebar Filters */}
         <div className="hidden md:block col-span-1 sticky top-[136px] self-start max-h-[calc(100vh-166px)] overflow-y-auto pr-2">
-          <ProductFilters />
+          <ProductFilters categories={categories} />
         </div>
 
         {/* Product Grid Panel */}
@@ -186,6 +220,11 @@ function ProductCatalogContent() {
                   ★ {searchParams.get('rating')} & Up
                 </span>
               )}
+              {searchParams.get('rule') && (
+                <span className="bg-pink-50 text-pink-700 px-2.5 py-1 rounded-full font-bold capitalize">
+                  Collection: {searchParams.get('rule') === 'best-seller' ? 'Best Seller' : searchParams.get('rule').replace('-', ' ')}
+                </span>
+              )}
             </div>
           )}
 
@@ -205,15 +244,15 @@ function ProductCatalogContent() {
               </div>
               <button
                 onClick={() => router.push('/products')}
-                className="px-6 py-2.5 bg-gradient-to-r from-pink-500 to-indigo-600 text-white text-xs font-bold rounded-xl shadow-md cursor-pointer hover:opacity-95 transition-opacity"
+                className="px-6 py-2.5 bg-pink-600 hover:bg-pink-700 text-white text-xs font-bold rounded-xl shadow-xs cursor-pointer transition-colors"
               >
                 Clear All Filters
               </button>
             </div>
           ) : (
             <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
-              {products.map((prod) => (
-                <ProductCard key={prod._id} product={prod} />
+              {products.slice(0, visibleCount).map((prod) => (
+                <ProductCard key={prod._id} product={prod} variant="catalog" />
               ))}
             </div>
           )}
@@ -270,32 +309,36 @@ function ProductCatalogContent() {
         </div>
       </div>
 
-      {/* Mobile Sidebar Modal Overlay */}
-      {showMobileFilters && (
-        <div className="fixed inset-0 z-50 overflow-hidden md:hidden">
-          <div
-            className="absolute inset-0 bg-black/40 backdrop-blur-sm"
-            onClick={() => setShowMobileFilters(false)}
-          />
-          <div className="absolute right-0 top-0 bottom-0 w-80 bg-white shadow-xl flex flex-col z-50">
-            <div className="p-4 border-b border-gray-50 flex items-center justify-between">
-              <span className="text-sm font-bold text-gray-800">Filter Selection</span>
-              <button
-                onClick={() => setShowMobileFilters(false)}
-                className="text-xs font-bold text-gray-400 hover:text-gray-600"
-              >
-                Close
-              </button>
-            </div>
-            <div className="flex-1 overflow-y-auto p-4">
-              {/* Reset Router on filter apply to hide overlay */}
-              <div onClick={() => setTimeout(() => setShowMobileFilters(false), 300)}>
-                <ProductFilters />
-              </div>
+      {/* Mobile Sidebar Drawer overlay container */}
+      <div className={`fixed inset-0 z-50 overflow-hidden md:hidden transition-opacity duration-300 ${
+        showMobileFilters ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
+      }`}>
+        {/* Backdrop */}
+        <div 
+          className="absolute inset-0 bg-black/40 backdrop-blur-xs transition-opacity duration-300"
+          onClick={() => setShowMobileFilters(false)}
+        />
+        {/* Drawer Body - slides in from right to left */}
+        <div className={`absolute right-0 top-0 bottom-0 w-80 bg-white shadow-xl flex flex-col z-50 transform transition-transform duration-300 ${
+          showMobileFilters ? 'translate-x-0' : 'translate-x-full'
+        }`}>
+          <div className="p-4 border-b border-gray-50 flex items-center justify-between">
+            <span className="text-sm font-bold text-gray-800">Filter Selection</span>
+            <button
+              onClick={() => setShowMobileFilters(false)}
+              className="text-xs font-bold text-gray-400 hover:text-gray-600"
+            >
+              Close
+            </button>
+          </div>
+          <div className="flex-1 overflow-y-auto p-4">
+            {/* Reset Router on filter apply to hide overlay */}
+            <div onClick={() => setTimeout(() => setShowMobileFilters(false), 300)}>
+              <ProductFilters categories={categories} />
             </div>
           </div>
         </div>
-      )}
+      </div>
 
     </div>
   );

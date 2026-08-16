@@ -1,0 +1,766 @@
+{
+  "sellerInfo": {
+    "shopName": "AuraCraft Custom Gifts",
+    "name": "Rajesh Sharma",
+    "email": "rajesh@auracraftgifts.in",
+    "phoneNumber": "+919876543210",
+    "address": {
+      "street": "Shop 12, Ground Floor, Galleria Market, DLF Phase 4",
+      "city": "Gurugram",
+      "state": "Haryana",
+      "zipCode": "122009",
+      "country": "India"
+    },
+    "gstin": "06ABCDE1234F1Z5",
+    "shopDescription": "AuraCraft Custom Gifts specializes in bespoke everyday essentials and premium corporate customized accessories. We print, engrave, and embroider high-quality personalized drinkware, executive leather wallets, stylish travel bags, and custom corporate stationery. Every item is detailed with precision to make your gifts memorable.",
+    "profileImage": "https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?w=300",
+    "shopBanner": "https://images.unsplash.com/photo-1513542789411-b6a5d4f31634?w=1200"
+  },
+  "credentials": {
+    "email": "rajesh@auracraftgifts.in",
+    "password": "AuraCraftPass2026!"
+  },
+  "products": [
+    {
+      "name": "Name Printed Matte Black Water Bottle",
+      "description": "Sleek, double-walled stainless steel bottle, laser-engraved with your name. Keep beverages hot or cold for up to 24 hours. The vacuum insulation prevents condensation on the exterior, and the leak-proof loop cap makes it easy to carry for fitness, travel, or work.",
+      "price": 799,
+      "compareAtPrice": 999,
+      "stock": 50,
+      "sku": "AC-BOT-01",
+      "tags": [
+        "water bottle",
+        "matte black",
+        "laser engraved",
+        "personalized bottle"
+      ],
+      "features": [
+        "High-grade 304 food-grade stainless steel",
+        "Double-walled vacuum insulation",
+        "Leak-proof and condensation-free design",
+        "Laser-etched lettering that will never fade"
+      ],
+      "status": "Active",
+      "deliveryTime": "3-5 business days",
+      "customizationAvailable": true,
+      "slug": "name-printed-matte-black-water-bottle",
+      "customizationFields": [
+        {
+          "fieldName": "Name to be printed on gift",
+          "fieldType": "text",
+          "isRequired": true,
+          "placeholder": "Enter name (Max 15 chars)"
+        }
+      ],
+      "images": [
+        "/images/products/matte_black_bottle.png"
+      ]
+    },
+    {
+      "name": "Personalized Tan Leather Men's Wallet",
+      "description": "Genuine top-grain leather wallet featuring 6 card slots, a secure coin pocket, dual currency compartments, and custom-engraved name on the front flap. Slim profile that fits comfortably in your pocket without bulking.",
+      "price": 1299,
+      "compareAtPrice": 1599,
+      "stock": 30,
+      "sku": "AC-WAL-02",
+      "tags": [
+        "leather wallet",
+        "mens wallet",
+        "tan wallet",
+        "personalized wallet"
+      ],
+      "features": [
+        "100% genuine top-grain cowhide leather",
+        "RFID blocking security layer built-in",
+        "Compact bi-fold design with rich tan finish",
+        "Precision laser monogramming on the front corner"
+      ],
+      "status": "Active",
+      "deliveryTime": "4-6 business days",
+      "customizationAvailable": true,
+      "slug": "personalized-tan-leather-mens-wallet",
+      "customizationFields": [
+        {
+          "fieldName": "Name to be printed on gift",
+          "fieldType": "text",
+          "isRequired": true,
+          "placeholder": "Enter name or initials"
+        }
+      ],
+      "images": [
+        "/images/products/tan_leather_wallet.png"
+      ]
+    },
+    {
+      "name": "Customized Canvas Tote Bag with Name",
+      "description": "Premium cotton canvas bag with heavy-duty reinforced shoulder straps, custom printed with your initials or full name in a stylish, modern script font. Perfect for grocery runs, beach days, or daily commutes.",
+      "price": 499,
+      "compareAtPrice": 699,
+      "stock": 100,
+      "sku": "AC-TOTE-03",
+      "tags": [
+        "canvas tote",
+        "tote bag",
+        "eco-friendly bag",
+        "personalized tote"
+      ],
+      "features": [
+        "12oz heavy-duty natural cotton canvas",
+        "Reinforced cross-stitch handle attachments",
+        "Internal zip pocket for keys and phone",
+        "Eco-friendly, long-lasting fabric ink printing"
+      ],
+      "status": "Active",
+      "deliveryTime": "3-5 business days",
+      "customizationAvailable": true,
+      "slug": "customized-canvas-tote-bag-with-name",
+      "customizationFields": [
+        {
+          "fieldName": "Name to be printed on gift",
+          "fieldType": "text",
+          "isRequired": true,
+          "placeholder": "Enter name or message"
+        }
+      ],
+      "images": [
+        "/images/products/canvas_tote_bag.png"
+      ]
+    },
+    {
+      "name": "Couple Monogram Ceramic Coffee Mugs",
+      "description": "Set of two high-gloss ceramic mugs printed with couple names, custom monograms, and a memorable date. The elegant design is printed on both sides using premium sublimation inks for a vibrant finish. Microwave and dishwasher safe.",
+      "price": 599,
+      "compareAtPrice": 799,
+      "stock": 40,
+      "sku": "AC-MUG-04",
+      "tags": [
+        "couple mug",
+        "coffee mugs",
+        "anniversary mug",
+        "custom mug set"
+      ],
+      "features": [
+        "Set of 2 high-quality 11oz ceramic mugs",
+        "Scratch-resistant high-gloss coating",
+        "Sublimation print that won't fade or peel",
+        "Comfortable C-handle grip"
+      ],
+      "status": "Active",
+      "deliveryTime": "3-4 business days",
+      "customizationAvailable": true,
+      "slug": "couple-monogram-ceramic-coffee-mugs",
+      "customizationFields": [
+        {
+          "fieldName": "Name to be printed on gift",
+          "fieldType": "text",
+          "isRequired": true,
+          "placeholder": "Enter Name 1 & Name 2"
+        },
+        {
+          "fieldName": "Custom message",
+          "fieldType": "text",
+          "isRequired": false,
+          "placeholder": "Enter anniversary date (e.g. 24.10.2025)"
+        }
+      ],
+      "images": [
+        "/images/products/couple_ceramic_mugs.png"
+      ]
+    },
+    {
+      "name": "Personalized Vegan Leather Diary",
+      "description": "Elegant textured faux-leather journal with 200 high-grade ruled ivory pages, a built-in satin ribbon bookmark, magnetic closure, and your name embossed in shiny gold foil. Ideal for journal writing, executive notes, or creative sketches.",
+      "price": 649,
+      "compareAtPrice": 899,
+      "stock": 60,
+      "sku": "AC-DRY-05",
+      "tags": [
+        "vegan leather diary",
+        "journal",
+        "personalized notebook",
+        "office notebook"
+      ],
+      "features": [
+        "Premium water-resistant vegan leather cover",
+        "200 pages of 80 GSM bleed-proof ruled ivory paper",
+        "Sleek magnetic clasp closure",
+        "Custom hot-stamp gold foil embossing"
+      ],
+      "status": "Active",
+      "deliveryTime": "3-5 business days",
+      "customizationAvailable": true,
+      "slug": "personalized-vegan-leather-diary",
+      "customizationFields": [
+        {
+          "fieldName": "Name to be printed on gift",
+          "fieldType": "text",
+          "isRequired": true,
+          "placeholder": "Enter name to emboss"
+        }
+      ],
+      "images": [
+        "/images/products/leather_diary.png"
+      ]
+    },
+    {
+      "name": "Custom Metal Loop Keychain",
+      "description": "High-grade stainless steel keychain with a thick, genuine brown leather loop, custom engraved with a name, date, or contact number. Built to withstand daily wear and tear while keeping your keys secure and organized.",
+      "price": 249,
+      "compareAtPrice": 399,
+      "stock": 150,
+      "sku": "AC-KEY-06",
+      "tags": [
+        "metal keychain",
+        "leather loop",
+        "personalized keychain",
+        "engraved keychain"
+      ],
+      "features": [
+        "Heavy-duty rustproof stainless steel tag",
+        "Genuine full-grain leather loop strap",
+        "Flat split key ring fits multiple keys",
+        "Deep fiber laser engraving"
+      ],
+      "status": "Active",
+      "deliveryTime": "2-4 business days",
+      "customizationAvailable": true,
+      "slug": "custom-metal-loop-keychain",
+      "customizationFields": [
+        {
+          "fieldName": "Name to be printed on gift",
+          "fieldType": "text",
+          "isRequired": true,
+          "placeholder": "Enter text to engrave"
+        }
+      ],
+      "images": [
+        "/images/products/metal_keychain.png"
+      ]
+    },
+    {
+      "name": "Premium Engraved Metal Ballpoint Pen",
+      "description": "Professional twisting metal pen with polished gold accents, customized with a laser-etched name on the barrel. Filled with smooth-flow blue German document ink, and packaged in a velvet-lined matte presentation case.",
+      "price": 349,
+      "compareAtPrice": 499,
+      "stock": 80,
+      "sku": "AC-PEN-07",
+      "tags": [
+        "metal pen",
+        "engraved pen",
+        "ballpoint pen",
+        "personalized pen"
+      ],
+      "features": [
+        "Weighted brass barrel with glossy lacquer coating",
+        "0.7mm fine tip twist mechanism",
+        "Refillable with standard Parker-style refills",
+        "Precision gold-reveal laser etching"
+      ],
+      "status": "Active",
+      "deliveryTime": "2-4 business days",
+      "customizationAvailable": true,
+      "slug": "premium-engraved-metal-ballpoint-pen",
+      "customizationFields": [
+        {
+          "fieldName": "Name to be printed on gift",
+          "fieldType": "text",
+          "isRequired": true,
+          "placeholder": "Enter name (Max 20 chars)"
+        }
+      ],
+      "images": [
+        "/images/products/metal_ballpoint_pen.png"
+      ]
+    },
+    {
+      "name": "Executive 3-in-1 Desk Gift Set",
+      "description": "Curated office gift set containing a custom-printed vegan leather diary, a matching laser-engraved metal ballpoint pen, and a sleek metal cardholder. The perfect welcome kit for new hires, executive gifts, or corporate promotions.",
+      "price": 1499,
+      "compareAtPrice": 1999,
+      "stock": 25,
+      "sku": "AC-SET-08",
+      "tags": [
+        "corporate gift set",
+        "executive pack",
+        "diary pen set",
+        "office combo"
+      ],
+      "features": [
+        "Includes personalized diary, pen, and cardholder",
+        "Matching uniform aesthetic in classic navy blue",
+        "Presented in a premium foam-padded gift box",
+        "Custom engraving/printing on all three products"
+      ],
+      "status": "Active",
+      "deliveryTime": "4-6 business days",
+      "customizationAvailable": true,
+      "slug": "executive-3-in-1-desk-gift-set",
+      "customizationFields": [
+        {
+          "fieldName": "Name to be printed on gift",
+          "fieldType": "text",
+          "isRequired": true,
+          "placeholder": "Enter name for the set"
+        }
+      ],
+      "images": [
+        "/images/products/corporate_gift_set.png"
+      ]
+    },
+    {
+      "name": "Personalized Saffiano Passport Cover",
+      "description": "Premium textured Saffiano leatherette passport holder with handy slots for boarding passes, cards, and visas. Customized with a gold-plated metal name strip and an metallic travel charm of your choice (e.g. plane, camera, anchor).",
+      "price": 449,
+      "compareAtPrice": 599,
+      "stock": 90,
+      "sku": "AC-PASS-09",
+      "tags": [
+        "passport cover",
+        "travel holder",
+        "saffiano cover",
+        "custom passport"
+      ],
+      "features": [
+        "Premium scratch-resistant Saffiano vegan leather",
+        "4 card slots and 1 side pocket for travel documents",
+        "Metal name strip with clear uppercase engraving",
+        "Secure stitch boundaries for durability"
+      ],
+      "status": "Active",
+      "deliveryTime": "3-5 business days",
+      "customizationAvailable": true,
+      "slug": "personalized-saffiano-passport-cover",
+      "customizationFields": [
+        {
+          "fieldName": "Name to be printed on gift",
+          "fieldType": "text",
+          "isRequired": true,
+          "placeholder": "Enter name on metal strip"
+        }
+      ],
+      "images": [
+        "/images/products/passport_cover.png"
+      ]
+    },
+    {
+      "name": "Custom Travel Tech Organizer Kit",
+      "description": "Durable water-resistant nylon zippered pouch with multiple elastic loops, mesh pockets, and divider compartments to store chargers, cords, power banks, and SSDs. Personalized with your initials stitched or printed on the front.",
+      "price": 899,
+      "compareAtPrice": 1199,
+      "stock": 45,
+      "sku": "AC-TECH-10",
+      "tags": [
+        "tech pouch",
+        "travel organizer",
+        "cable bag",
+        "personalized tech kit"
+      ],
+      "features": [
+        "Water-repellent heavy duty polyester shell",
+        "Double-layer organizer partition layout",
+        "Sturdy YKK zipper track closures",
+        "Elegant heat-transfer vinyl monogram print"
+      ],
+      "status": "Active",
+      "deliveryTime": "4-5 business days",
+      "customizationAvailable": true,
+      "slug": "custom-travel-tech-organizer-kit",
+      "customizationFields": [
+        {
+          "fieldName": "Name to be printed on gift",
+          "fieldType": "text",
+          "isRequired": true,
+          "placeholder": "Enter initials (Max 4)"
+        }
+      ],
+      "images": [
+        "/images/products/travel_tech_organizer.png"
+      ]
+    },
+    {
+      "name": "Personalized Smart LED Thermal Flask",
+      "description": "Smart insulated flask featuring an LED touch temperature display screen on the cap. Made of food-grade double-walled stainless steel to keep your drinks hot or cold. Personalized with your laser-engraved name printed vertically.",
+      "price": 999,
+      "compareAtPrice": 1299,
+      "stock": 70,
+      "sku": "AC-TEMP-11",
+      "tags": [
+        "led flask",
+        "smart bottle",
+        "thermal bottle",
+        "custom flask"
+      ],
+      "features": [
+        "LED cap touch sensor showing temperature in Celsius",
+        "No charging needed - battery lasts up to 2 years",
+        "Double-wall vacuum insulation (hot/cold up to 12h)",
+        "Includes removable stainless steel tea infuser filter"
+      ],
+      "status": "Active",
+      "deliveryTime": "3-5 business days",
+      "customizationAvailable": true,
+      "slug": "personalized-smart-led-thermal-flask",
+      "customizationFields": [
+        {
+          "fieldName": "Name to be printed on gift",
+          "fieldType": "text",
+          "isRequired": true,
+          "placeholder": "Enter name to engrave"
+        }
+      ],
+      "images": [
+        "/images/products/led_thermal_flask.png"
+      ]
+    },
+    {
+      "name": "Customized Laptop Sleeve with Handle",
+      "description": "Water-resistant padded neoprene laptop sleeve with soft velvet interior lining and a retracting carry handle. Fits up to 14 or 15.6 inch laptops, protecting against dust, scratches, and drops. Custom vinyl name printed on front.",
+      "price": 749,
+      "compareAtPrice": 999,
+      "stock": 55,
+      "sku": "AC-LAP-12",
+      "tags": [
+        "laptop sleeve",
+        "laptop bag",
+        "neoprene sleeve",
+        "custom laptop case"
+      ],
+      "features": [
+        "Show-absorbing soft bubble padding inside",
+        "Front accessory pocket with zipper",
+        "Slim design fits easily inside backpacks",
+        "Durable wear-resistant letter print"
+      ],
+      "status": "Active",
+      "deliveryTime": "3-5 business days",
+      "customizationAvailable": true,
+      "slug": "customized-laptop-sleeve-with-handle",
+      "customizationFields": [
+        {
+          "fieldName": "Name to be printed on gift",
+          "fieldType": "text",
+          "isRequired": true,
+          "placeholder": "Enter name or custom text"
+        }
+      ],
+      "images": [
+        "/images/products/laptop_sleeve.png"
+      ]
+    },
+    {
+      "name": "Elegant Metal Card Holder with Name",
+      "description": "Sleek stainless steel card case wrapped in premium faux leather. Holds up to 15 business cards or 6 credit cards securely. Pocket-friendly slim build, featuring a laser-engraved name across the leather segment.",
+      "price": 299,
+      "compareAtPrice": 449,
+      "stock": 120,
+      "sku": "AC-CARD-13",
+      "tags": [
+        "card holder",
+        "business card case",
+        "wallet card",
+        "engraved cardholder"
+      ],
+      "features": [
+        "Premium quality stainless steel frame",
+        "Magnetic flap cover wrapped in soft leatherette",
+        "Smooth edges to protect clothes and pockets",
+        "Laser-carved name print with metallic highlights"
+      ],
+      "status": "Active",
+      "deliveryTime": "2-4 business days",
+      "customizationAvailable": true,
+      "slug": "elegant-metal-card-holder-with-name",
+      "customizationFields": [
+        {
+          "fieldName": "Name to be printed on gift",
+          "fieldType": "text",
+          "isRequired": true,
+          "placeholder": "Enter name"
+        }
+      ],
+      "images": [
+        "/images/products/metal_card_holder.png"
+      ]
+    },
+    {
+      "name": "Luxury Corporate Gift Combo Box",
+      "description": "An elite gift hamper containing a personalized smart thermal flask, a leatherette notebook, matching cardholder, and a premium keychain. Neatly arranged in a matte black presentation box, custom engraved with the recipient's name.",
+      "price": 2299,
+      "compareAtPrice": 2999,
+      "stock": 15,
+      "sku": "AC-LHAM-14",
+      "tags": [
+        "corporate hamper",
+        "luxury gift set",
+        "premium combo",
+        "custom gift box"
+      ],
+      "features": [
+        "4 personalized premium accessories in one set",
+        "Includes Smart Temperature Flask, Notebook, Cardholder, and Keychain",
+        "Packaged in a luxurious custom-branded box",
+        "Perfect corporate milestone or festive holiday gift"
+      ],
+      "status": "Active",
+      "deliveryTime": "4-7 business days",
+      "customizationAvailable": true,
+      "slug": "luxury-corporate-gift-combo-box",
+      "customizationFields": [
+        {
+          "fieldName": "Name to be printed on gift",
+          "fieldType": "text",
+          "isRequired": true,
+          "placeholder": "Enter name for customization"
+        }
+      ],
+      "images": [
+        "/images/products/corporate_gift_set.png"
+      ]
+    },
+    {
+      "name": "Personalized Gym Duffle Bag",
+      "description": "Lightweight water-resistant gym bag featuring a dedicated shoe compartment, a wet-dry separator pocket, and an adjustable shoulder strap. Customized with your name or initials printed on the front webbing strap.",
+      "price": 1199,
+      "compareAtPrice": 1599,
+      "stock": 35,
+      "sku": "AC-GYM-15",
+      "tags": [
+        "gym bag",
+        "duffle bag",
+        "sports bag",
+        "custom duffle"
+      ],
+      "features": [
+        "Waterproof durable Oxford polyester fabric",
+        "Separate side-access shoe storage space",
+        "Comfortable padded handles and shoulder strap",
+        "Washable and wear-resistant custom print"
+      ],
+      "status": "Active",
+      "deliveryTime": "3-5 business days",
+      "customizationAvailable": true,
+      "slug": "personalized-gym-duffle-bag",
+      "customizationFields": [
+        {
+          "fieldName": "Name to be printed on gift",
+          "fieldType": "text",
+          "isRequired": true,
+          "placeholder": "Enter name or phrase"
+        }
+      ],
+      "images": [
+        "/images/products/gym_duffle_bag.png"
+      ]
+    },
+    {
+      "name": "Custom Photo Printed Ceramic Mug",
+      "description": "High-quality 11oz white ceramic mug printed with your favorite high-resolution photo. Using advanced dye-sublimation, your photo is printed edge-to-edge around the mug, creating a vibrant, dishwasher-safe personal souvenir.",
+      "price": 299,
+      "compareAtPrice": 399,
+      "stock": 200,
+      "sku": "AC-PHOTO-16",
+      "tags": [
+        "photo mug",
+        "printed mug",
+        "custom picture mug",
+        "picture gift"
+      ],
+      "features": [
+        "A-Grade durable ceramic base",
+        "Edge-to-edge wrap-around color sublimation",
+        "Microwave-safe and fade-resistant",
+        "Double-sided printing option"
+      ],
+      "status": "Active",
+      "deliveryTime": "2-4 business days",
+      "customizationAvailable": true,
+      "slug": "custom-photo-printed-ceramic-mug",
+      "customizationFields": [
+        {
+          "fieldName": "Custom message",
+          "fieldType": "text",
+          "isRequired": false,
+          "placeholder": "Enter message to print (optional)"
+        }
+      ],
+      "images": [
+        "/images/products/photo_printed_mug.png"
+      ]
+    },
+    {
+      "name": "Personalized Stainless Steel Beer Mug",
+      "description": "Heavy-duty double-walled stainless steel beer mug with a large, comfortable handle. The double-wall insulation keeps your beverage chilled for hours while avoiding sweat. Laser engraved with a custom monogram or name.",
+      "price": 849,
+      "compareAtPrice": 1199,
+      "stock": 40,
+      "sku": "AC-BEER-17",
+      "tags": [
+        "beer mug",
+        "stainless steel mug",
+        "beer stein",
+        "personalized cup"
+      ],
+      "features": [
+        "Food-grade 304 stainless steel lining",
+        "Vacuum insulation keeps drinks cold longer",
+        "Generous 500ml capacity structure",
+        "Laser-engraved lettering is dishwasher-safe"
+      ],
+      "status": "Active",
+      "deliveryTime": "3-5 business days",
+      "customizationAvailable": true,
+      "slug": "personalized-stainless-steel-beer-mug",
+      "customizationFields": [
+        {
+          "fieldName": "Name to be printed on gift",
+          "fieldType": "text",
+          "isRequired": true,
+          "placeholder": "Enter name or year (e.g. EST. 1990)"
+        }
+      ],
+      "images": [
+        "https://images.unsplash.com/photo-1538256909204-a77fa9fa97f5?w=800"
+      ]
+    },
+    {
+      "name": "Customized Women's Crossbody Sling Bag",
+      "description": "Trendy vegan leather crossbody bag featuring dual zippered compartments, a front magnetic pocket, and an adjustable chain strap. Completed with an elegant custom-engraved metal name plate affixed to the front.",
+      "price": 1399,
+      "compareAtPrice": 1899,
+      "stock": 25,
+      "sku": "AC-SLING-18",
+      "tags": [
+        "sling bag",
+        "crossbody bag",
+        "womens bag",
+        "personalized purse"
+      ],
+      "features": [
+        "High-quality scratch-resistant vegan leather",
+        "Polyester inner lining with mobile slots",
+        "Golden metallic hardware and chain accents",
+        "Engraved metal tag with custom name"
+      ],
+      "status": "Active",
+      "deliveryTime": "4-6 business days",
+      "customizationAvailable": true,
+      "slug": "customized-womens-crossbody-sling-bag",
+      "customizationFields": [
+        {
+          "fieldName": "Name to be printed on gift",
+          "fieldType": "text",
+          "isRequired": true,
+          "placeholder": "Enter name for metal plate"
+        }
+      ],
+      "images": [
+        "https://images.unsplash.com/photo-1590874103328-eac38a683ce7?w=800"
+      ]
+    },
+    {
+      "name": "Personalized Travel Toiletry Organizer",
+      "description": "Spacious leatherette washbag featuring a main compartment with organization slots, a side zipper for quick access, and a water-resistant interior lining. Customized with your initials laser-engraved onto the leather surface.",
+      "price": 599,
+      "compareAtPrice": 799,
+      "stock": 80,
+      "sku": "AC-WASH-19",
+      "tags": [
+        "toiletry bag",
+        "wash bag",
+        "travel organizer",
+        "custom kit"
+      ],
+      "features": [
+        "Durable, easy-to-clean synthetic leather",
+        "Waterproof inner lining guards against spills",
+        "Sturdy side carry strap for easy hanging",
+        "Laser-burned dark initials embossing"
+      ],
+      "status": "Active",
+      "deliveryTime": "3-5 business days",
+      "customizationAvailable": true,
+      "slug": "personalized-travel-toiletry-organizer",
+      "customizationFields": [
+        {
+          "fieldName": "Name to be printed on gift",
+          "fieldType": "text",
+          "isRequired": true,
+          "placeholder": "Enter initials (e.g. R.S.)"
+        }
+      ],
+      "images": [
+        "/images/products/travel_tech_organizer.png"
+      ]
+    },
+    {
+      "name": "Custom Name Embossed Luggage Tag",
+      "description": "Heavy-duty vegan leather luggage tag featuring a secure buckle strap and a transparent privacy flap over the address card. Personalized with your initials or last name beautifully debossed onto the front.",
+      "price": 199,
+      "compareAtPrice": 299,
+      "stock": 150,
+      "sku": "AC-LUG-20",
+      "tags": [
+        "luggage tag",
+        "travel tag",
+        "bag tag",
+        "custom luggage"
+      ],
+      "features": [
+        "Durable leatherette material with reinforced stitching",
+        "Heavy metal buckle attachment loop",
+        "Standard business card size slot with privacy cover",
+        "Elegant heat-debossed letter monograms"
+      ],
+      "status": "Active",
+      "deliveryTime": "2-4 business days",
+      "customizationAvailable": true,
+      "slug": "custom-name-embossed-luggage-tag",
+      "customizationFields": [
+        {
+          "fieldName": "Name to be printed on gift",
+          "fieldType": "text",
+          "isRequired": true,
+          "placeholder": "Enter initials/name"
+        }
+      ],
+      "images": [
+        "https://images.unsplash.com/photo-1600857544200-b2f666a9a2ec?w=800"
+      ]
+    },
+    {
+      "name": "Personalized Copper Wellness Water Bottle",
+      "description": "Handcrafted pure copper water bottle featuring joint-less leak-proof design and threaded copper cap. Storing water in copper bottles offers Ayurvedic health benefits. Engraved with a classic personalized monogram.",
+      "price": 1149,
+      "compareAtPrice": 1499,
+      "stock": 30,
+      "sku": "AC-COP-21",
+      "tags": [
+        "copper bottle",
+        "pure copper",
+        "wellness bottle",
+        "engraved copper"
+      ],
+      "features": [
+        "Made of 100% certified pure copper material",
+        "Joint-free construction prevents any leakage",
+        "BPA-free Ayurvedic wellness container",
+        "Elegant central monogram engraving"
+      ],
+      "status": "Active",
+      "deliveryTime": "4-6 business days",
+      "customizationAvailable": true,
+      "slug": "personalized-copper-wellness-water-bottle",
+      "customizationFields": [
+        {
+          "fieldName": "Name to be printed on gift",
+          "fieldType": "text",
+          "isRequired": true,
+          "placeholder": "Enter name or initials"
+        }
+      ],
+      "images": [
+        "https://images.unsplash.com/photo-1616401784845-180882ba9ba8?w=800"
+      ]
+    }
+  ]
+}

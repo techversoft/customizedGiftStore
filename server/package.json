@@ -1,5 +1,5 @@
 {
-  "name": "surprizo-backend",
+  "name": "evrly-backend",
   "version": "1.0.0",
   "description": "Multi-vendor customized gifting platform Express backend",
   "main": "server.js",

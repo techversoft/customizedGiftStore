@@ -19,7 +19,7 @@ if (process.env.CLOUDINARY_CLOUD_NAME && process.env.CLOUDINARY_API_KEY && proce
  * @param {String} folder 
  * @returns {Promise<String>} Image URL
  */
-export const uploadToCloudinary = (fileBuffer, folder = 'surprizo') => {
+export const uploadToCloudinary = (fileBuffer, folder = 'evrly') => {
   return new Promise((resolve, reject) => {
     if (!process.env.CLOUDINARY_CLOUD_NAME || !process.env.CLOUDINARY_API_KEY || !process.env.CLOUDINARY_API_SECRET) {
       if (process.env.NODE_ENV === 'production') {

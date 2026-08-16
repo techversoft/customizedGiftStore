@@ -1,9 +1,7 @@
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import Providers from "../components/common/Providers";
-import Navbar from "../components/common/Navbar";
-import Footer from "../components/common/Footer";
-import PwaShellWrapper from "../components/common/PwaShellWrapper";
+import ConditionalShell from "../components/common/ConditionalShell";
 import { Suspense } from "react";
 import Script from "next/script";
 
@@ -90,15 +88,7 @@ export default function RootLayout({ children }) {
         )}
 
         <Providers>
-          <Suspense fallback={<div className="h-20 bg-white border-b border-gray-100 shadow-sm" />}>
-            <Navbar />
-          </Suspense>
-          <PwaShellWrapper>
-            <main className="flex-grow w-full">
-              {children}
-            </main>
-          </PwaShellWrapper>
-          <Footer />
+          <ConditionalShell>{children}</ConditionalShell>
         </Providers>
         <Script id="register-sw" strategy="afterInteractive">
           {`

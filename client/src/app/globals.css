@@ -128,15 +128,15 @@ body {
   font-size: 0.875rem;
   border-radius: 0.75rem;
   color: #ffffff;
-  background: linear-gradient(135deg, var(--primary-pink), var(--primary-indigo));
-  box-shadow: 0 4px 6px -1px rgba(236, 72, 153, 0.2);
+  background: var(--primary-pink);
+  box-shadow: 0 2px 4px rgba(236, 72, 153, 0.1);
   transition: opacity 0.15s ease, box-shadow 0.15s ease;
   cursor: pointer;
 }
 
 .btn-primary-custom:hover {
   opacity: 0.95;
-  box-shadow: 0 10px 15px -3px rgba(236, 72, 153, 0.3);
+  box-shadow: 0 4px 12px rgba(236, 72, 153, 0.2);
 }
 
 .btn-primary-custom:disabled {

@@ -1,16 +1,20 @@
 import NextAuth from 'next-auth';
-import CredentialsProvider from 'next-auth/providers/credentials';
 import GoogleProvider from 'next-auth/providers/google';
+import CredentialsProvider from 'next-auth/providers/credentials';
 import axios from 'axios';
 
 const backendUrl = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000/api';
 
 export const authOptions = {
   providers: [
+    GoogleProvider({
+      clientId: process.env.GOOGLE_CLIENT_ID,
+      clientSecret: process.env.GOOGLE_CLIENT_SECRET,
+    }),
     CredentialsProvider({
       name: 'Credentials',
       credentials: {
-        email: { label: 'Email', type: 'email', placeholder: 'user@example.com' },
+        email: { label: 'Email', type: 'text' },
         password: { label: 'Password', type: 'password' },
       },
       async authorize(credentials) {
@@ -22,20 +26,19 @@ export const authOptions = {
 
           if (data && data.token) {
             return {
-              ...data,
               id: data._id,
+              name: data.name,
+              email: data.email,
+              role: data.role,
+              token: data.token,
+              phoneNumber: data.phoneNumber,
             };
           }
           return null;
         } catch (error) {
-          const message = error.response?.data?.message || 'Invalid credentials';
-          throw new Error(message);
+          throw new Error(error.response?.data?.message || 'Invalid email or password.');
         }
       },
-    }),
-    GoogleProvider({
-      clientId: process.env.GOOGLE_CLIENT_ID,
-      clientSecret: process.env.GOOGLE_CLIENT_SECRET,
     }),
   ],
   callbacks: {
@@ -84,6 +87,16 @@ export const authOptions = {
         session.user.phoneNumber = token.phoneNumber;
       }
       return session;
+    },
+    // Prevent NextAuth from appending ?callbackUrl to /admin/login
+    async redirect({ url, baseUrl }) {
+      // If redirecting to admin login, strip any callbackUrl to avoid loops
+      if (url.includes('/admin/login')) return `${baseUrl}/admin/login`;
+      // Allow relative URLs
+      if (url.startsWith('/')) return `${baseUrl}${url}`;
+      // Allow same-origin URLs
+      if (url.startsWith(baseUrl)) return url;
+      return baseUrl;
     },
   },
   pages: {

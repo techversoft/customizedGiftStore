@@ -5,29 +5,38 @@ import { useRouter, useSearchParams } from 'next/navigation';
 import { SlidersHorizontal, RotateCcw, Star, ChevronRight } from 'lucide-react';
 import api from '../../utils/api';
 
-export default function ProductFilters() {
+export default function ProductFilters({ categories: propCategories }) {
   const router = useRouter();
   const searchParams = useSearchParams();
 
-  const [categories, setCategories] = useState([]);
+  const [categories, setCategories] = useState(propCategories || []);
   const [selectedCategory, setSelectedCategory] = useState('');
   const [minPrice, setMinPrice] = useState('');
   const [maxPrice, setMaxPrice] = useState('');
   const [rating, setRating] = useState('');
   const [customizable, setCustomizable] = useState('');
+  const [rule, setRule] = useState('');
 
-  // Fetch categories for filter list
+  // Sync state if propCategories changes
   useEffect(() => {
+    if (propCategories) {
+      setCategories(propCategories);
+    }
+  }, [propCategories]);
+
+  // Fetch categories only as fallback if not provided in props
+  useEffect(() => {
+    if (categories.length > 0) return;
     const fetchCategories = async () => {
       try {
-        const { data } = await api.get('/categories');
-        setCategories(data);
+        const { data } = await api.getCached('/categories');
+        setCategories(data || []);
       } catch (error) {
         console.error('Error fetching filter categories:', error);
       }
     };
     fetchCategories();
-  }, []);
+  }, [categories]);
 
   // Sync state with URL query parameters
   useEffect(() => {
@@ -36,6 +45,7 @@ export default function ProductFilters() {
     setMaxPrice(searchParams.get('maxPrice') || '');
     setRating(searchParams.get('rating') || '');
     setCustomizable(searchParams.get('customizable') || '');
+    setRule(searchParams.get('rule') || '');
   }, [searchParams]);
 
   const applyFilters = (updates = {}) => {
@@ -46,6 +56,7 @@ export default function ProductFilters() {
     const maxVal = updates.maxPrice !== undefined ? updates.maxPrice : maxPrice;
     const rateVal = updates.rating !== undefined ? updates.rating : rating;
     const customVal = updates.customizable !== undefined ? updates.customizable : customizable;
+    const ruleVal = updates.rule !== undefined ? updates.rule : rule;
 
     if (catVal) params.set('category', catVal);
     else params.delete('category');
@@ -61,6 +72,9 @@ export default function ProductFilters() {
 
     if (customVal) params.set('customizable', customVal);
     else params.delete('customizable');
+
+    if (ruleVal) params.set('rule', ruleVal);
+    else params.delete('rule');
 
     params.set('page', '1'); // Reset to first page
     router.push(`/products?${params.toString()}`);
@@ -81,6 +95,12 @@ export default function ProductFilters() {
     const newVal = rating === String(num) ? '' : String(num);
     setRating(newVal);
     applyFilters({ rating: newVal });
+  };
+
+  const handleRuleSelect = (val) => {
+    const newVal = rule === val ? '' : val;
+    setRule(newVal);
+    applyFilters({ rule: newVal });
   };
 
   const clearFilters = () => {
@@ -113,13 +133,37 @@ export default function ProductFilters() {
         </button>
       </div>
 
-      {/* Categories */}
+      {/* Collections */}
       <div className="space-y-2.5">
-        <h4 className="text-xs font-extrabold text-slate-400 uppercase tracking-wider">Categories</h4>
+        <h4 className="text-xs font-extrabold text-slate-400 uppercase tracking-wider">Collections</h4>
         <div className="flex flex-col gap-1.5">
+          {[
+            { id: 'featured', name: 'Featured Picks' },
+            { id: 'trending', name: 'Trending Now' },
+            { id: 'best-seller', name: 'Best Sellers' }
+          ].map((item) => (
+            <button
+              key={item.id}
+              onClick={() => handleRuleSelect(item.id)}
+              className={`text-left text-xs py-2 px-3 rounded-xl transition-all ${
+                rule === item.id
+                  ? 'bg-pink-50 text-pink-600 font-bold'
+                  : 'text-slate-600 hover:bg-slate-50 font-semibold'
+              }`}
+            >
+              {item.name}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {/* Categories */}
+      <div className="space-y-2.5 pt-2 border-t border-gray-50">
+        <h4 className="text-xs font-extrabold text-slate-400 uppercase tracking-wider">Categories</h4>
+        <div className="flex flex-col gap-1.5 max-h-48 overflow-y-auto scrollbar-thin">
           <button
             onClick={() => handleCategorySelect('')}
-            className={`text-left text-xs py-2 px-3 rounded-xl transition-all ${selectedCategory === ''
+            className={`text-left text-xs py-2 px-3 rounded-xl transition-all ${selectedCategory === '' && !rule
                 ? 'bg-pink-50 text-pink-600 font-bold'
                 : 'text-slate-600 hover:bg-slate-50 font-semibold'
               }`}
@@ -147,7 +191,7 @@ export default function ProductFilters() {
         <button
           onClick={handleCustomizableToggle}
           className={`w-full text-center py-2.5 text-xs font-bold rounded-xl border transition-all cursor-pointer ${customizable === 'true'
-              ? 'bg-gradient-to-r from-pink-500 to-indigo-600 text-white border-transparent shadow-sm'
+              ? 'bg-pink-600 text-white border-transparent shadow-xs'
               : 'border-gray-200 text-slate-600 hover:bg-gray-50'
             }`}
         >

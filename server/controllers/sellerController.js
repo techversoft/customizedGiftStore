@@ -1,3 +1,4 @@
+import User from '../models/User.js';
 import Order from '../models/Order.js';
 import Product from '../models/Product.js';
 import SellerProfile from '../models/SellerProfile.js';
@@ -120,6 +121,8 @@ export const updateOrderItemStatus = async (req, res) => {
 
     const oldStatus = item.orderStatus;
     item.orderStatus = status;
+    if (!item.statusHistory) item.statusHistory = [];
+    item.statusHistory.push({ status, timestamp: new Date() });
 
     // Shift or revert funds on delivery/cancellation/refund
     const sellerProfile = await SellerProfile.findOne({ user: req.user._id });
@@ -243,6 +246,65 @@ export const createPayoutRequest = async (req, res) => {
 
     res.status(201).json({ message: 'Payout request submitted successfully', payoutRequest, balance });
   } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
+};
+
+// @desc    Update seller profile & account details
+// @route   PUT /api/seller/profile
+// @access  Private/Seller
+export const updateSellerProfile = async (req, res) => {
+  const { name, email, shopName, shopDescription, password } = req.body;
+
+  try {
+    const sellerId = req.user._id;
+
+    // 1. Update User Details
+    const user = await User.findById(sellerId);
+    if (!user) {
+      return res.status(404).json({ message: 'User not found' });
+    }
+
+    if (name) user.name = name;
+    if (email) {
+      const emailExists = await User.findOne({ email, _id: { $ne: sellerId } });
+      if (emailExists) {
+        return res.status(400).json({ message: 'Email is already in use' });
+      }
+      user.email = email;
+    }
+    if (password) {
+      user.password = password; // mongoose schema pre-save hook handles hashing
+    }
+    await user.save();
+
+    // 2. Update SellerProfile details
+    const profile = await SellerProfile.findOne({ user: sellerId });
+    if (profile) {
+      if (shopName) {
+        const shopExists = await SellerProfile.findOne({ shopName, user: { $ne: sellerId } });
+        if (shopExists) {
+          return res.status(400).json({ message: 'Shop name is already taken' });
+        }
+        profile.shopName = shopName;
+      }
+      if (shopDescription !== undefined) profile.shopDescription = shopDescription;
+      await profile.save();
+    }
+
+    res.json({
+      message: 'Seller Profile updated successfully',
+      user: {
+        _id: user._id,
+        name: user.name,
+        email: user.email,
+        role: user.role,
+      },
+      profile
+    });
+
+  } catch (error) {
+    console.error(error);
     res.status(500).json({ message: error.message });
   }
 };

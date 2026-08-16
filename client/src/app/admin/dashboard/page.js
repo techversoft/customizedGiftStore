@@ -16,6 +16,7 @@ import {
   ChevronRight,
   Loader2 
 } from 'lucide-react';
+import EvrlyLoader from '../../../components/common/EvrlyLoader';
 
 export default function AdminDashboardPage() {
   const { data: session, status } = useSession();
@@ -54,8 +55,8 @@ export default function AdminDashboardPage() {
 
   if (status === 'loading' || loading) {
     return (
-      <div className="max-w-7xl mx-auto px-4 py-16 flex justify-center items-center">
-        <Loader2 className="h-8 w-8 animate-spin text-pink-500" />
+      <div className="w-full min-h-screen flex justify-center items-center bg-white">
+        <EvrlyLoader />
       </div>
     );
   }
@@ -70,105 +71,180 @@ export default function AdminDashboardPage() {
   }
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+    <div className="space-y-6 text-left">
       
-      {/* Welcome banner */}
-      <div className="bg-gradient-to-r from-slate-900 to-slate-950 rounded-3xl p-6 sm:p-8 text-white flex justify-between items-center shadow-xl">
-        <div className="space-y-1">
-          <div className="flex items-center gap-1.5 text-pink-400">
-            <ShieldAlert className="h-4.5 w-4.5" />
-            <span className="text-[10px] font-extrabold uppercase tracking-widest">Platform Administration</span>
-          </div>
-          <h1 className="text-xl sm:text-2xl font-black">Control Dashboard</h1>
-          <p className="text-xs text-slate-400 font-medium">Moderate products, verify vendors, and manage orders</p>
-        </div>
+      {/* Welcome banner — aligned with Seller welcome style */}
+      <div className="space-y-1 pt-1">
+        <h1 className="text-2xl font-semibold text-gray-900 tracking-tight">
+          Welcome back, {session?.user?.name ? session.user.name.split(' ')[0] : 'Admin'}!
+        </h1>
+        <p className="text-xs text-gray-400">
+          Control Dashboard — Moderate products, verify vendors &amp; manage orders
+        </p>
       </div>
 
       {/* KPI stats blocks */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
         {[
           {
             label: 'Total Platform Sales',
             value: formatPrice(stats.totalSales),
             icon: IndianRupee,
-            color: 'text-green-600 bg-green-50 border-green-100',
+            isSolid: true,
           },
           {
             label: 'Total Users Registered',
             value: stats.totalUsers,
             icon: Users,
-            color: 'text-indigo-600 bg-indigo-50 border-indigo-100',
           },
           {
             label: 'Active Vendor Shops',
             value: stats.totalSellers,
             icon: Store,
-            color: 'text-amber-600 bg-amber-50 border-amber-100',
           },
           {
-            label: 'Platform Products Count',
+            label: 'Platform Products',
             value: stats.totalProducts,
             icon: ShoppingBag,
-            color: 'text-pink-600 bg-pink-50 border-pink-100',
           },
         ].map((card, idx) => {
           const Icon = card.icon;
+          if (card.isSolid) {
+            return (
+              <div key={idx} style={{
+                background: 'linear-gradient(135deg, #ec4899, #db2777)',
+                borderRadius: 12,
+                padding: '20px',
+                color: '#fff',
+                display: 'flex',
+                flexDirection: 'column',
+                justifyContent: 'space-between',
+                height: 120,
+                boxShadow: '0 2px 8px rgba(0,0,0,0.02)',
+              }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
+                  <span style={{ fontSize: 10, fontWeight: 700, color: 'rgba(255,255,255,0.8)', textTransform: 'uppercase', letterSpacing: '0.07em' }}>{card.label}</span>
+                  <div style={{
+                    width: 32, height: 32, borderRadius: '50%', background: 'rgba(255,255,255,0.2)',
+                    display: 'flex', alignItems: 'center', justifyContent: 'center',
+                    color: '#fff', flexShrink: 0, marginLeft: 8,
+                  }}>
+                    <Icon style={{ width: 16, height: 16 }} />
+                  </div>
+                </div>
+                <p style={{ fontSize: 24, fontWeight: 900, color: '#ffffff', letterSpacing: '-0.03em', lineHeight: 1, margin: 0 }}>{card.value}</p>
+              </div>
+            );
+          }
           return (
-            <div key={idx} className="card-custom-system space-y-4">
-              <div className="flex justify-between items-center">
-                <span className="text-[10px] font-extrabold text-gray-400 uppercase tracking-wider">{card.label}</span>
-                <div className={`p-2 rounded-xl border ${card.color}`}>
-                  <Icon className="h-4 w-4" />
+            <div key={idx} style={{
+              background: '#fff',
+              borderRadius: 12,
+              padding: '20px',
+              border: '1px solid #f1f5f9',
+              display: 'flex',
+              flexDirection: 'column',
+              justifyContent: 'space-between',
+              height: 120,
+              boxShadow: '0 2px 8px rgba(0,0,0,0.02)',
+            }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
+                <span style={{ fontSize: 10, fontWeight: 700, color: '#64748b', textTransform: 'uppercase', letterSpacing: '0.07em' }}>{card.label}</span>
+                <div style={{
+                  width: 32, height: 32, borderRadius: '50%', border: '1px solid #e2e8f0',
+                  display: 'flex', alignItems: 'center', justifyContent: 'center',
+                  color: '#94a3b8', flexShrink: 0, marginLeft: 8,
+                }}>
+                  <Icon style={{ width: 16, height: 16 }} />
                 </div>
               </div>
-              <h3 className="text-xl sm:text-2xl font-black text-gray-800">{card.value}</h3>
+              <p style={{ fontSize: 24, fontWeight: 900, color: '#1e293b', letterSpacing: '-0.03em', lineHeight: 1, margin: 0 }}>{card.value}</p>
             </div>
           );
         })}
       </div>
 
       {/* Payouts & Financials KPI Grid */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
         {[
           {
             label: 'Commission Earnings',
             value: formatPrice(stats.commissionEarnings),
             icon: IndianRupee,
-            color: 'text-emerald-600 bg-emerald-50 border-emerald-100',
+            isSolid: true,
           },
           {
             label: 'Total Settled Payouts',
             value: formatPrice(stats.totalPayouts),
             icon: IndianRupee,
-            color: 'text-indigo-600 bg-indigo-50 border-indigo-100',
           },
           {
             label: 'Pending Payout Requests',
             value: `${stats.pendingPayoutsCount} requests`,
             icon: PackageOpen,
-            color: 'text-amber-600 bg-amber-50 border-amber-100',
           },
           {
             label: 'Pending Payout Amount',
             value: formatPrice(stats.pendingPayoutsAmount),
             icon: IndianRupee,
-            color: 'text-pink-600 bg-pink-50 border-pink-100',
           },
         ].map((card, idx) => {
           const Icon = card.icon;
+          if (card.isSolid) {
+            return (
+              <div key={idx} style={{
+                background: 'linear-gradient(135deg, #ec4899, #db2777)',
+                borderRadius: 12,
+                padding: '20px',
+                color: '#fff',
+                display: 'flex',
+                flexDirection: 'column',
+                justifyContent: 'space-between',
+                height: 120,
+                boxShadow: '0 2px 8px rgba(0,0,0,0.02)',
+              }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
+                  <span style={{ fontSize: 10, fontWeight: 700, color: 'rgba(255,255,255,0.8)', textTransform: 'uppercase', letterSpacing: '0.07em' }}>{card.label}</span>
+                  <div style={{
+                    width: 32, height: 32, borderRadius: '50%', background: 'rgba(255,255,255,0.2)',
+                    display: 'flex', alignItems: 'center', justifyContent: 'center',
+                    color: '#fff', flexShrink: 0, marginLeft: 8,
+                  }}>
+                    <Icon style={{ width: 16, height: 16 }} />
+                  </div>
+                </div>
+                <p style={{ fontSize: 24, fontWeight: 900, color: '#ffffff', letterSpacing: '-0.03em', lineHeight: 1, margin: 0 }}>{card.value}</p>
+              </div>
+            );
+          }
           return (
-            <div key={idx} className="card-custom-system space-y-4">
-              <div className="flex justify-between items-center">
-                <span className="text-[10px] font-extrabold text-gray-400 uppercase tracking-wider">{card.label}</span>
-                <div className={`p-2 rounded-xl border ${card.color}`}>
-                  <Icon className="h-4 w-4" />
+            <div key={idx} style={{
+              background: '#fff',
+              borderRadius: 12,
+              padding: '20px',
+              border: '1px solid #f1f5f9',
+              display: 'flex',
+              flexDirection: 'column',
+              justifyContent: 'space-between',
+              height: 120,
+              boxShadow: '0 2px 8px rgba(0,0,0,0.02)',
+            }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
+                <span style={{ fontSize: 10, fontWeight: 700, color: '#64748b', textTransform: 'uppercase', letterSpacing: '0.07em' }}>{card.label}</span>
+                <div style={{
+                  width: 32, height: 32, borderRadius: '50%', border: '1px solid #e2e8f0',
+                  display: 'flex', alignItems: 'center', justifyContent: 'center',
+                  color: '#94a3b8', flexShrink: 0, marginLeft: 8,
+                }}>
+                  <Icon style={{ width: 16, height: 16 }} />
                 </div>
               </div>
-              <h3 className="text-xl sm:text-2xl font-black text-gray-800">{card.value}</h3>
+              <p style={{ fontSize: 24, fontWeight: 900, color: '#1e293b', letterSpacing: '-0.03em', lineHeight: 1, margin: 0 }}>{card.value}</p>
             </div>
           );
         })}
       </div>
+
 
       {/* Admin Quick Moderation Hub link lists */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">

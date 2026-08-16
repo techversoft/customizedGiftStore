@@ -34,7 +34,7 @@ export default function CustomizationForm({ fields, onChange, nameError, message
   }, [nameText, messageText, instructions]);
 
   return (
-    <div className="bg-gradient-to-br from-slate-50 to-indigo-50/30 border border-slate-200/60 rounded-2xl p-5 space-y-4 shadow-sm">
+    <div className="bg-slate-50 border border-slate-200/60 rounded-2xl p-5 space-y-4 shadow-xs">
       
       {/* Header */}
       <div className="border-b border-slate-100 pb-3 flex items-center gap-2">

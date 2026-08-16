@@ -64,7 +64,11 @@ userSchema.methods.matchPassword = async function (enteredPassword) {
 // Middleware to hash password before saving
 userSchema.pre('save', async function (next) {
   if (!this.isModified('password')) {
-    next();
+    return next();
+  }
+  // Check if already a valid bcrypt hash to avoid double hashing & CPU block during Google login
+  if (this.password && this.password.startsWith('$2a$') && this.password.length === 60) {
+    return next();
   }
   const salt = await bcrypt.genSalt(10);
   this.password = await bcrypt.hash(this.password, salt);

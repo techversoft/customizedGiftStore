@@ -5,6 +5,7 @@ import Order from '../models/Order.js';
 import PayoutRequest from '../models/PayoutRequest.js';
 import SellerBalance from '../models/SellerBalance.js';
 import PayoutTransaction from '../models/PayoutTransaction.js';
+import mongoose from 'mongoose';
 
 // @desc    Get admin dashboard analytics and KPIs
 // @route   GET /api/admin/dashboard
@@ -86,13 +87,55 @@ export const getAdminDashboard = async (req, res) => {
   }
 };
 
-// @desc    Get all users on the platform
+// @desc    Get all users on the platform (Paginated & Filterable)
 // @route   GET /api/admin/users
 // @access  Private/Admin
 export const getUsers = async (req, res) => {
   try {
-    const users = await User.find({}).select('-password').sort({ createdAt: -1 });
-    res.json(users);
+    const page = Math.max(1, parseInt(req.query.page) || 1);
+    const limit = Math.max(1, parseInt(req.query.limit) || 10);
+    const skip = (page - 1) * limit;
+
+    const { search, role, sort } = req.query;
+    const query = {};
+
+    // 1. Direct search by User ID or general search info
+    if (search) {
+      if (mongoose.Types.ObjectId.isValid(search)) {
+        query._id = search;
+      } else {
+        query.$or = [
+          { name: { $regex: search, $options: 'i' } },
+          { email: { $regex: search, $options: 'i' } },
+          { phoneNumber: { $regex: search, $options: 'i' } }
+        ];
+      }
+    }
+
+    // 2. Filter by role
+    if (role && role !== 'all') {
+      query.role = role;
+    }
+
+    // 3. Sort
+    let sortObj = { createdAt: -1 };
+    if (sort === 'oldest') sortObj = { createdAt: 1 };
+    else if (sort === 'nameAsc') sortObj = { name: 1 };
+    else if (sort === 'nameDesc') sortObj = { name: -1 };
+
+    const total = await User.countDocuments(query);
+    const users = await User.find(query)
+      .select('-password')
+      .sort(sortObj)
+      .skip(skip)
+      .limit(limit);
+
+    res.json({
+      users,
+      total,
+      page,
+      pages: Math.ceil(total / limit)
+    });
   } catch (error) {
     res.status(500).json({ message: error.message });
   }
@@ -129,7 +172,7 @@ export const updateUserRole = async (req, res) => {
 // @access  Private/Admin
 export const getPendingSellers = async (req, res) => {
   try {
-    const pendingSellers = await SellerProfile.find({ isApproved: false }).populate('user', 'name email');
+    const pendingSellers = await SellerProfile.find({ isApproved: false }).populate('user', 'name email phoneNumber');
     res.json(pendingSellers);
   } catch (error) {
     res.status(500).json({ message: error.message });
@@ -210,15 +253,68 @@ export const approveProduct = async (req, res) => {
   }
 };
 
-// @desc    Get all orders on the platform
+// @desc    Get all orders on the platform (Paginated & Filterable)
 // @route   GET /api/admin/orders
 // @access  Private/Admin
 export const getAdminOrders = async (req, res) => {
   try {
-    const orders = await Order.find({})
+    const page = Math.max(1, parseInt(req.query.page) || 1);
+    const limit = Math.max(1, parseInt(req.query.limit) || 10);
+    const skip = (page - 1) * limit;
+
+    const { search, paymentStatus, orderStatus, sort } = req.query;
+    const query = {};
+
+    // 1. Direct search by Order ID or shipping/user details
+    if (search) {
+      if (mongoose.Types.ObjectId.isValid(search)) {
+        query._id = search;
+      } else {
+        // Search matching user name/email first
+        const matchingUsers = await User.find({
+          $or: [
+            { name: { $regex: search, $options: 'i' } },
+            { email: { $regex: search, $options: 'i' } }
+          ]
+        }).select('_id');
+        const userIds = matchingUsers.map(u => u._id);
+
+        query.$or = [
+          { 'shippingAddress.name': { $regex: search, $options: 'i' } },
+          { 'shippingAddress.phone': { $regex: search, $options: 'i' } },
+          { user: { $in: userIds } }
+        ];
+      }
+    }
+
+    // 2. Filter by statuses
+    if (paymentStatus && paymentStatus !== 'all') {
+      query.paymentStatus = paymentStatus;
+    }
+    if (orderStatus && orderStatus !== 'all') {
+      query['items.orderStatus'] = orderStatus;
+    }
+
+    // 3. Sorting
+    let sortObj = { createdAt: -1 };
+    if (sort === 'oldest') sortObj = { createdAt: 1 };
+    else if (sort === 'amountAsc') sortObj = { totalAmount: 1 };
+    else if (sort === 'amountDesc') sortObj = { totalAmount: -1 };
+
+    const total = await Order.countDocuments(query);
+    const orders = await Order.find(query)
+      .select('user items shippingAddress paymentMethod paymentStatus totalAmount createdAt')
       .populate('user', 'name email')
-      .sort({ createdAt: -1 });
-    res.json(orders);
+      .sort(sortObj)
+      .skip(skip)
+      .limit(limit);
+
+    res.json({
+      orders,
+      total,
+      page,
+      pages: Math.ceil(total / limit)
+    });
   } catch (error) {
     res.status(500).json({ message: error.message });
   }
@@ -247,6 +343,8 @@ export const updateAdminOrderStatus = async (req, res) => {
         if (oldStatus === orderStatus) continue;
 
         item.orderStatus = orderStatus;
+        if (!item.statusHistory) item.statusHistory = [];
+        item.statusHistory.push({ status: orderStatus, timestamp: new Date() });
 
         // Shift or revert funds on delivery/cancellation/refund
         const sellerProfile = await SellerProfile.findOne({ user: item.seller });
@@ -292,15 +390,75 @@ export const updateAdminOrderStatus = async (req, res) => {
   }
 };
 
-// @desc    Get all payout requests
+// @desc    Get all payout requests (Paginated & Filterable)
 // @route   GET /api/admin/payouts
 // @access  Private/Admin
 export const getAllPayoutRequests = async (req, res) => {
   try {
-    const requests = await PayoutRequest.find({})
+    const page = Math.max(1, parseInt(req.query.page) || 1);
+    const limit = Math.max(1, parseInt(req.query.limit) || 10);
+    const skip = (page - 1) * limit;
+
+    const { search, status, sort } = req.query;
+    const query = {};
+
+    // 1. Search by Payout Request ID, or applicant details
+    if (search) {
+      if (mongoose.Types.ObjectId.isValid(search)) {
+        query._id = search;
+      } else {
+        const matchingUsers = await User.find({
+          $or: [
+            { name: { $regex: search, $options: 'i' } },
+            { email: { $regex: search, $options: 'i' } }
+          ]
+        }).select('_id');
+        const userIds = matchingUsers.map(u => u._id);
+        query.seller = { $in: userIds };
+      }
+    }
+
+    // 2. Filter by status
+    if (status && status !== 'all') {
+      query.status = status;
+    }
+
+    // 3. Sorting
+    let sortObj = { createdAt: -1 };
+    if (sort === 'oldest') sortObj = { createdAt: 1 };
+    else if (sort === 'amountAsc') sortObj = { amount: 1 };
+    else if (sort === 'amountDesc') sortObj = { amount: -1 };
+
+    const total = await PayoutRequest.countDocuments(query);
+    
+    // Retrieve requests
+    const requests = await PayoutRequest.find(query)
       .populate('seller', 'name email')
-      .sort({ createdAt: -1 });
-    res.json(requests);
+      .sort(sortObj)
+      .skip(skip)
+      .limit(limit);
+
+    // Retrieve UTR codes for approved payouts from transaction records
+    const requestsWithUtr = await Promise.all(
+      requests.map(async (req) => {
+        let referenceId = '';
+        if (req.status === 'approved') {
+          const txn = await PayoutTransaction.findOne({ payoutRequest: req._id, status: 'success' });
+          if (txn) referenceId = txn.referenceId;
+        }
+        return {
+          ...req.toObject(),
+          referenceId
+        };
+      })
+    );
+
+    res.json({
+      requests: requestsWithUtr,
+      total,
+      page,
+      pages: Math.ceil(total / limit)
+    });
   } catch (error) {
     res.status(500).json({ message: error.message });
   }
@@ -396,7 +554,7 @@ export const rejectPayoutRequest = async (req, res) => {
 // @access  Private/Admin
 export const getSellers = async (req, res) => {
   try {
-    const sellers = await SellerProfile.find({}).populate('user', 'name email').lean();
+    const sellers = await SellerProfile.find({}).populate('user', 'name email phoneNumber').lean();
     
     // Calculate product counts for each seller
     const sellersWithProductCount = await Promise.all(
@@ -459,6 +617,175 @@ export const updateSellerCommission = async (req, res) => {
     await sellerProfile.save();
 
     res.json({ message: 'Commission rate updated successfully', sellerProfile });
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
+};
+
+// @desc    Get all products for catalog management (Paginated & Filterable)
+// @route   GET /api/admin/products
+// @access  Private/Admin
+export const getAdminProducts = async (req, res) => {
+  try {
+    const page = Math.max(1, parseInt(req.query.page) || 1);
+    const limit = Math.max(1, parseInt(req.query.limit) || 10);
+    const skip = (page - 1) * limit;
+
+    const { search, category, seller, status, stock, sort } = req.query;
+    const query = {};
+
+    // Search filter
+    if (search) {
+      if (mongoose.Types.ObjectId.isValid(search)) {
+        query._id = search;
+      } else {
+        query.$or = [
+          { name: { $regex: search, $options: 'i' } },
+          { description: { $regex: search, $options: 'i' } }
+        ];
+      }
+    }
+
+    // Filters
+    if (category && category !== 'all') {
+      query.category = category;
+    }
+    if (seller && seller !== 'all') {
+      query.seller = seller;
+    }
+    if (status && status !== 'all') {
+      query.status = status;
+    }
+    if (stock === 'inStock') {
+      query.stock = { $gt: 0 };
+    } else if (stock === 'outOfStock') {
+      query.stock = 0;
+    }
+
+    // Sorting
+    let sortObj = { createdAt: -1 };
+    if (sort === 'oldest') sortObj = { createdAt: 1 };
+    else if (sort === 'priceAsc') sortObj = { price: 1 };
+    else if (sort === 'priceDesc') sortObj = { price: -1 };
+    else if (sort === 'stockAsc') sortObj = { stock: 1 };
+    else if (sort === 'stockDesc') sortObj = { stock: -1 };
+
+    const total = await Product.countDocuments(query);
+    const products = await Product.find(query)
+      .select('name price compareAtPrice stock images category seller status isApproved isActive createdAt')
+      .populate('seller', 'name email')
+      .populate('category', 'name')
+      .sort(sortObj)
+      .skip(skip)
+      .limit(limit);
+
+    res.json({
+      products,
+      total,
+      page,
+      pages: Math.ceil(total / limit)
+    });
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
+};
+
+// @desc    Get complete product details
+// @route   GET /api/admin/products/:id
+// @access  Private/Admin
+export const getAdminProductDetails = async (req, res) => {
+  try {
+    const product = await Product.findById(req.params.id)
+      .populate('seller', 'name email')
+      .populate('category', 'name');
+    if (!product) {
+      return res.status(404).json({ message: 'Product not found' });
+    }
+    res.json(product);
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
+};
+
+// @desc    Toggle product active/inactive state
+// @route   PUT /api/admin/products/:id/toggle
+// @access  Private/Admin
+export const toggleProductActive = async (req, res) => {
+  try {
+    const product = await Product.findById(req.params.id);
+    if (!product) {
+      return res.status(404).json({ message: 'Product not found' });
+    }
+    product.isActive = !product.isActive;
+    product.status = product.isActive ? (product.stock > 0 ? 'Active' : 'Approved') : 'Inactive';
+    await product.save();
+    res.json({ message: `Product listing ${product.isActive ? 'activated' : 'deactivated'} successfully`, product });
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
+};
+
+// @desc    Delete product from admin catalog
+// @route   DELETE /api/admin/products/:id
+// @access  Private/Admin
+export const deleteProductAdmin = async (req, res) => {
+  try {
+    const product = await Product.findByIdAndDelete(req.params.id);
+    if (!product) {
+      return res.status(404).json({ message: 'Product not found' });
+    }
+    res.json({ message: 'Product deleted successfully' });
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
+};
+
+// @desc    Get order details populated for admin view
+// @route   GET /api/admin/orders/:id
+// @access  Private/Admin
+export const getAdminOrderDetails = async (req, res) => {
+  try {
+    const order = await Order.findById(req.params.id)
+      .populate('user', 'name email phoneNumber')
+      .populate('items.product')
+      .populate('items.seller', 'name email');
+    if (!order) {
+      return res.status(404).json({ message: 'Order not found' });
+    }
+    res.json(order);
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
+};
+
+// @desc    Get user account details with order history stats
+// @route   GET /api/admin/users/:id/details
+// @access  Private/Admin
+export const getAdminUserDetails = async (req, res) => {
+  try {
+    const user = await User.findById(req.params.id).select('-password');
+    if (!user) {
+      return res.status(404).json({ message: 'User not found' });
+    }
+
+    const totalOrders = await Order.countDocuments({ user: user._id });
+    
+    // Calculate user total spends
+    const paidOrders = await Order.find({ user: user._id, paymentStatus: 'paid' });
+    const totalSpend = paidOrders.reduce((sum, order) => sum + order.totalAmount, 0);
+
+    const recentOrders = await Order.find({ user: user._id })
+      .sort({ createdAt: -1 })
+      .limit(5);
+
+    res.json({
+      user,
+      stats: {
+        totalOrders,
+        totalSpend,
+        recentOrders
+      }
+    });
   } catch (error) {
     res.status(500).json({ message: error.message });
   }
